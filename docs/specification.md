@@ -79,6 +79,7 @@ The user is a student in higher education, 18 or older, who wants to study toget
 
 ### Location and privacy
 
+- The map uses Leaflet and OpenStreetMap, see [decision 0001](decisions/0001-map-library.md).
 - The user picks a point on the map. The app never asks for an address.
 - The home point is never shown on another profile, and neither is the distance to it.
 - The radius is a whole number from 1 to 50 km.
@@ -181,7 +182,3 @@ A session has a match, a date, a start and end time, a course, a place or app, a
 - Every wrong or empty input gives a clear message next to the field.
 - Everything works with the keyboard.
 - Animations are short, and are turned off if the user prefers reduced motion.
-
-## 8. Open questions
-
-1. Which map do we use: a library with real map tiles, or our own drawn map?
