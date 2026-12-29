@@ -1,0 +1,14 @@
+# Dependencies
+node_modules/
+
+# Secrets
+.env
+.env.*
+
+# Work log: handed in separately, never part of the repository
+*werklog*
+
+# Editor and system files
+.vscode/
+.DS_Store
+Thumbs.db
