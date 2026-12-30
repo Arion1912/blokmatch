@@ -38,7 +38,8 @@ This runs all files in `tests/` with `node:test`, the test tool that is part of 
 |---|---|---|
 | `index.html` | the screens and their sections | `css/style.css`, `js/main.js` |
 | `css/style.css` | the layout | |
-| `assets/demo/` | drawings for the demo profile | |
+| `assets/demo/` | drawings for the demo profile and the pictures of students | |
+| `assets/students/` | drawn portraits of the fictional students | |
 | `assets/flags/` | flags for the languages | |
 | `lib/leaflet/` | the map library, with its license | |
 | `assets/icons/` | the icons in one file, with their license | |
@@ -66,6 +67,7 @@ This runs all files in `tests/` with `node:test`, the test tool that is part of 
 | `js/form-fields.js` | helpers for fields and their messages | |
 | `js/picture-file.js` | turns a picture file into a small JPEG | `js/logic/picture-rules.js` |
 | `js/demo-profile.js` | the fictional demo profile | `assets/demo/` |
+| `js/students.js` | the 30 fictional students | `assets/students/`, `assets/demo/` |
 | `js/storage.js` | saves and loads the data | `js/logic/older-profile.js`, and the four files with rules for the profile |
 | `js/logic/checks.js` | small checks that several rule files use | |
 | `js/logic/account-rules.js` | checks the account fields | `js/logic/checks.js` |
@@ -84,7 +86,7 @@ This runs all files in `tests/` with `node:test`, the test tool that is part of 
 | `js/logic/crop-rules.js` | calculates the part that is cut out of a picture | |
 | `js/logic/older-profile.js` | makes a profile from an older version fit | |
 | `js/logic/picture-rules.js` | checks a picture file, and calculates its new size | |
-| `tests/` | tests for `js/logic/`, `js/storage.js`, `js/demo-profile.js` and the icons | the files they test |
+| `tests/` | tests for `js/logic/`, `js/storage.js`, `js/demo-profile.js`, `js/students.js` and the icons | the files they test |
 | `package.json` | the command for the tests | |
 | `AGENTS.md` | instructions for coding agents | |
 | `CLAUDE.md` | makes Claude Code read `AGENTS.md` | `AGENTS.md` |
@@ -97,7 +99,7 @@ Blokmatch is a demo that runs completely in the browser. All other students in t
 
 ## Sources
 
-- The drawings in `assets/demo/`, the flags in `assets/flags/` and the face in `index.html` were made for this project with AI (Claude Opus 5.6). They fall under the license of this project.
+- The drawings in `assets/demo/` and `assets/students/`, the flags in `assets/flags/` and the face in `index.html` were made for this project with AI (Claude Opus 5.6). They fall under the license of this project.
 - The icons in `assets/icons/` come from [Lucide](https://lucide.dev) 1.97.0 (ISC License, a part under the MIT License). The full text is in `assets/icons/LICENSE.txt`.
 - The map uses [Leaflet](https://leafletjs.com) 1.9.4 (BSD 2-Clause License, see `lib/leaflet/LICENSE`). It is copied into this project, so nothing has to be installed.
 - The map pictures, and the names and positions of the libraries in `js/logic/places.js`, come from [OpenStreetMap](https://www.openstreetmap.org/copyright), © OpenStreetMap contributors (Open Database License). Where OpenStreetMap only says "Bibliotheek", the name of the town was added by hand.
