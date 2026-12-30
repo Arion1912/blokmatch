@@ -2,6 +2,7 @@
 // The storage is a parameter, so that tests can use a fake one.
 
 import { findAccountErrors } from "./logic/account-rules.js";
+import { findLocationErrors } from "./logic/location-rules.js";
 import { upgradeProfile } from "./logic/older-profile.js";
 import { findPreferenceErrors } from "./logic/preference-rules.js";
 import { findStudyErrors } from "./logic/study-rules.js";
@@ -19,7 +20,7 @@ function isPart(part, findErrors) {
 
 // Wrong types can make a rule throw an error. loadData catches that.
 function isProfile(profile) {
-  const { username, age, profilePicture, pictures, studies, preferences } = profile;
+  const { username, age, profilePicture, pictures, studies, preferences, location } = profile;
   const hasRightTypes =
     typeof username === "string" &&
     typeof age === "string" &&
@@ -30,7 +31,8 @@ function isProfile(profile) {
     hasRightTypes &&
     Object.keys(findAccountErrors(profile)).length === 0 &&
     isPart(studies, findStudyErrors) &&
-    isPart(preferences, findPreferenceErrors)
+    isPart(preferences, findPreferenceErrors) &&
+    isPart(location, findLocationErrors)
   );
 }
 

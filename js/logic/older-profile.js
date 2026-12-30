@@ -9,7 +9,8 @@ function upgradeLanguages(languages) {
 }
 
 export function upgradeProfile(savedProfile) {
-  const profile = { studies: null, preferences: null, isAdult: true, ...savedProfile };
+  const newParts = { studies: null, preferences: null, location: null, isAdult: true };
+  const profile = { ...newParts, ...savedProfile };
   const languages = profile.preferences?.languages;
   if (!languages) return profile;
   return { ...profile, preferences: { ...profile.preferences, languages: upgradeLanguages(languages) } };

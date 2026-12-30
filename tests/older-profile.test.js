@@ -7,6 +7,7 @@ test("missing parts become null, and the age counts as confirmed", () => {
     username: "noor",
     studies: null,
     preferences: null,
+    location: null,
     isAdult: true,
   });
 });

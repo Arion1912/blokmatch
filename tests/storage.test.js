@@ -22,6 +22,7 @@ const profile = {
     knowledge: [],
   },
   preferences: demoProfile.preferences,
+  location: demoProfile.location,
 };
 
 // Behaves like localStorage, but lives only in memory.
@@ -51,11 +52,12 @@ test("a profile without studies and preferences is valid", () => {
 });
 
 test("an older profile gets null for the missing parts", () => {
-  const { studies, preferences, isAdult, ...oldProfile } = profile;
+  const { studies, preferences, location, isAdult, ...oldProfile } = profile;
   const { profile: loaded, damaged } = loadData(fakeStorage(JSON.stringify({ profile: oldProfile, loggedIn: true })));
   assert.equal(damaged, false);
   assert.equal(loaded.studies, null);
   assert.equal(loaded.preferences, null);
+  assert.equal(loaded.location, null);
 });
 
 test("damaged data gives no profile and says so", () => {
@@ -71,6 +73,9 @@ test("damaged data gives no profile and says so", () => {
     JSON.stringify({ profile: { ...profile, studies: {} }, loggedIn: true }),
     JSON.stringify({ profile: { ...profile, preferences: {} }, loggedIn: true }),
     JSON.stringify({ profile: { ...profile, preferences: { ...profile.preferences, moments: "monday" } }, loggedIn: true }),
+    JSON.stringify({ profile: { ...profile, location: {} }, loggedIn: true }),
+    JSON.stringify({ profile: { ...profile, location: { ...profile.location, places: "x" } }, loggedIn: true }),
+    JSON.stringify({ profile: { ...profile, location: { ...profile.location, home: "x" } }, loggedIn: true }),
     JSON.stringify({ profile: { ...profile, studies: { ...profile.studies, courses: "x" } }, loggedIn: true }),
     JSON.stringify({ profile: { ...profile, studies: { ...profile.studies, knowledge: [null] } }, loggedIn: true }),
   ];

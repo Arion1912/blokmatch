@@ -46,4 +46,12 @@ export const demoProfile = {
     moments: ["monday-evening", "wednesday-afternoon", "saturday-morning"],
     bio: "I study best with a clear plan and good snacks.",
   },
+  location: {
+    way: "both",
+    apps: ["discord", "teams"],
+    // A public square in the middle of Brussels.
+    home: { lat: 50.8467, lon: 4.3525 },
+    radius: 10,
+    places: ["muntpunt", "de-boekenmolen"],
+  },
 };
