@@ -3,6 +3,7 @@
 import { fillAccountForm, showAccountStatus, startAccountForm } from "./account-form.js";
 import { showAvatar } from "./avatar.js";
 import { demoProfile } from "./demo-profile.js";
+import { fillLocationForm, showLocationStatus, startLocationForm } from "./location-form.js";
 import { lockScreen, startNavigation, unlockScreens } from "./navigation.js";
 import {
   fillPreferenceForm,
@@ -30,6 +31,7 @@ function prepareProfileScreen() {
   fillAccountForm(profile);
   fillStudyForm(profile?.studies ?? null);
   fillPreferenceForm(profile?.preferences ?? null);
+  fillLocationForm(profile?.location ?? null);
 }
 
 function openStart() {
@@ -65,7 +67,7 @@ function saveProfile(changedProfile) {
 
 function saveAccount(account) {
   const isNew = profile === null;
-  if (!saveProfile({ studies: null, preferences: null, ...profile, ...account })) {
+  if (!saveProfile({ studies: null, preferences: null, location: null, ...profile, ...account })) {
     showAccountStatus(STORAGE_FULL);
     return;
   }
@@ -82,6 +84,11 @@ function saveStudies(studies) {
 function savePreferences(preferences) {
   const isSaved = saveProfile({ ...profile, preferences });
   showPreferenceStatus(isSaved ? "Your preferences are saved." : STORAGE_FULL);
+}
+
+function saveLocation(location) {
+  const isSaved = saveProfile({ ...profile, location });
+  showLocationStatus(isSaved ? "Your study places are saved." : STORAGE_FULL);
 }
 
 function continueWithProfile() {
@@ -105,6 +112,7 @@ startStartScreen({ onCreate: openCreate, onDemo: useDemo, onContinue: continueWi
 startAccountForm(saveAccount);
 startStudyForm(saveStudies);
 startPreferenceForm(savePreferences);
+startLocationForm(saveLocation);
 cancelButton.addEventListener("click", openStart);
 document.querySelector("#log-out").addEventListener("click", logOut);
 document.querySelector("#delete-profile").addEventListener("click", deleteProfile);

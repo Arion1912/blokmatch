@@ -10,7 +10,7 @@ I am building it as a portfolio project for the course AI in Programming.
 
 ## Status
 
-You can create, edit and delete a profile with an account, your studies and how you like to study, or try a demo profile. The other screens are still empty.
+You can create, edit and delete a profile with an account, your studies, how you like to study and where, or try a demo profile. The other screens are still empty.
 
 What the app must do is in the [specification](docs/specification.md).
 
@@ -40,8 +40,9 @@ This runs all files in `tests/` with `node:test`, the test tool that is part of 
 | `css/style.css` | the layout | |
 | `assets/demo/` | drawings for the demo profile | |
 | `assets/flags/` | flags for the languages | |
+| `lib/leaflet/` | the map library, with its license | |
 | `assets/icons/` | the icons in one file, with their license | |
-| `js/main.js` | starts the app and connects its parts | `js/navigation.js`, `js/start-screen.js`, `js/avatar.js`, the three forms, `js/demo-profile.js`, `js/storage.js` |
+| `js/main.js` | starts the app and connects its parts | `js/navigation.js`, `js/start-screen.js`, `js/avatar.js`, the four forms, `js/demo-profile.js`, `js/storage.js` |
 | `js/navigation.js` | shows one screen at a time | |
 | `js/start-screen.js` | the buttons on the start screen | |
 | `js/account-form.js` | the form for the account | `js/age-slider.js`, `js/picture-fields.js`, `js/crop-dialog.js`, `js/form-fields.js`, `js/logic/account-rules.js` |
@@ -56,19 +57,25 @@ This runs all files in `tests/` with `node:test`, the test tool that is part of 
 | `js/knowledge-list.js` | the knowledge topics in the studies form | `js/row-list.js`, `js/form-fields.js`, `js/logic/study-options.js`, `js/logic/study-rules.js` |
 | `js/preference-form.js` | the form for how you study | `js/choice-cards.js`, `js/icons.js`, `js/language-sliders.js`, `js/choice-list.js`, `js/moment-table.js`, `js/form-fields.js`, `js/logic/preference-options.js`, `js/logic/preference-rules.js` |
 | `js/language-sliders.js` | the language sliders with a flag and a face | `assets/flags/`, `js/logic/preference-options.js` |
+| `js/location-form.js` | the form for where you study | `js/study-map.js`, `js/place-list.js`, `js/choice-cards.js`, `js/choice-list.js`, `js/form-fields.js`, `js/logic/location-rules.js` |
+| `js/study-map.js` | draws the map | `lib/leaflet/`, `js/logic/places.js` |
+| `js/place-list.js` | the list of places inside the radius | `js/logic/location-rules.js` |
 | `js/choice-list.js` | choices with checkboxes, plus typed ones | `js/row-list.js`, `js/form-fields.js`, `js/logic/checks.js` |
 | `js/moment-table.js` | the table with study moments | `js/logic/preference-options.js` |
 | `js/row-list.js` | a list in a form where rows can be added and removed | |
 | `js/form-fields.js` | helpers for fields and their messages | |
 | `js/picture-file.js` | turns a picture file into a small JPEG | `js/logic/picture-rules.js` |
 | `js/demo-profile.js` | the fictional demo profile | `assets/demo/` |
-| `js/storage.js` | saves and loads the data | `js/logic/older-profile.js`, `js/logic/account-rules.js`, `js/logic/study-rules.js`, `js/logic/preference-rules.js` |
+| `js/storage.js` | saves and loads the data | `js/logic/older-profile.js`, and the four files with rules for the profile |
 | `js/logic/checks.js` | small checks that several rule files use | |
 | `js/logic/account-rules.js` | checks the account fields | `js/logic/checks.js` |
 | `js/logic/study-options.js` | the levels, years, fields and course suggestions | |
 | `js/logic/study-rules.js` | checks the studies fields | `js/logic/checks.js`, `js/logic/study-options.js` |
 | `js/logic/preference-options.js` | the languages, goals, difficulties, habits and study moments | |
 | `js/logic/preference-rules.js` | checks how you study | `js/logic/checks.js`, `js/logic/preference-options.js` |
+| `js/logic/places.js` | the study places | |
+| `js/logic/distance.js` | calculates distances | |
+| `js/logic/location-rules.js` | checks where you study | `js/logic/checks.js`, `js/logic/distance.js`, `js/logic/places.js` |
 | `js/logic/crop-rules.js` | calculates the part that is cut out of a picture | |
 | `js/logic/older-profile.js` | makes a profile from an older version fit | |
 | `js/logic/picture-rules.js` | checks a picture file, and calculates its new size | |
@@ -87,8 +94,8 @@ Blokmatch is a demo that runs completely in the browser. All other students in t
 
 - The drawings in `assets/demo/`, the flags in `assets/flags/` and the face in `index.html` were made for this project with AI (Claude Opus 5.6). They fall under the license of this project.
 - The icons in `assets/icons/` come from [Lucide](https://lucide.dev) 1.97.0 (ISC License, a part under the MIT License). The full text is in `assets/icons/LICENSE.txt`.
-
-No libraries are used yet.
+- The map uses [Leaflet](https://leafletjs.com) 1.9.4 (BSD 2-Clause License, see `lib/leaflet/LICENSE`). It is copied into this project, so nothing has to be installed.
+- The map pictures, and the names and positions of the libraries in `js/logic/places.js`, come from [OpenStreetMap](https://www.openstreetmap.org/copyright), © OpenStreetMap contributors (Open Database License). Where OpenStreetMap only says "Bibliotheek", the name of the town was added by hand.
 
 ## AI use
 

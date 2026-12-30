@@ -6,7 +6,9 @@
   <title>Blokmatch</title>
   <meta name="description" content="Find a study partner who fits your courses, habits and location.">
   <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="lib/leaflet/leaflet.css">
   <link rel="stylesheet" href="css/style.css">
+  <script src="lib/leaflet/leaflet.js" defer></script>
   <script type="module" src="js/main.js"></script>
 </head>
 <body>
@@ -262,7 +264,53 @@
         </section>
         <section>
           <h2>Where you study</h2>
-          <p class="placeholder">Online apps, and the map with your radius and study places.</p>
+          <form id="location-form" novalidate>
+            <div class="field">
+              <p id="way-title" class="field-title">Way of studying</p>
+              <div id="way-cards" class="cards" role="radiogroup" tabindex="-1" data-field="way" aria-labelledby="way-title" aria-describedby="way-error"></div>
+              <p id="way-error" class="error"></p>
+            </div>
+
+            <fieldset id="app-part" class="field">
+              <legend>Apps I use to study online (1 to 5)</legend>
+              <div id="app-choices"></div>
+              <ul id="app-list" class="rows"></ul>
+              <button type="button" id="add-app" data-field="apps" aria-describedby="apps-error">Add another app</button>
+              <p id="apps-error" class="error"></p>
+            </fieldset>
+
+            <div id="place-part">
+              <div class="field">
+                <p class="field-title">Home point</p>
+                <p class="hint">Click on the map. Other students never see this point or your distance to it. It does not have to be your exact address.</p>
+                <p id="map-problem" class="error" hidden>The map does not load completely. Check your internet connection and reload the page.</p>
+                <div id="study-map" data-field="home" role="region" aria-label="Map with study places" aria-describedby="home-error"></div>
+                <button type="button" id="home-middle">Use the middle of the map</button>
+                <p id="home-error" class="error"></p>
+              </div>
+
+              <div class="field">
+                <label for="radius">How far I want to travel</label>
+                <output id="radius-value" class="slider-value" for="radius"></output>
+                <div class="slider">
+                  <input type="range" id="radius" name="radius" data-field="radius" aria-describedby="radius-error">
+                </div>
+                <p id="radius-error" class="error"></p>
+              </div>
+
+              <fieldset class="field">
+                <legend>Study places inside my radius (1 to 5)</legend>
+                <p id="place-note" role="status"></p>
+                <ul id="place-list" tabindex="-1" data-field="places" aria-describedby="places-error"></ul>
+                <p id="places-error" class="error"></p>
+              </fieldset>
+            </div>
+
+            <div class="buttons">
+              <button type="submit">Save study places</button>
+            </div>
+            <p id="location-status" role="status"></p>
+          </form>
         </section>
         <div class="buttons">
           <button type="button" id="log-out">Log out</button>
