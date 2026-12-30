@@ -1,6 +1,6 @@
 # Specification: Blokmatch
 
-Version 0.9, 30 December 2026.
+Version 0.10, 30 December 2026.
 
 ## 1. Goal and users
 
@@ -234,12 +234,15 @@ A session has a match, a date, a start and end time, a course, a place or app, a
 - The session ends at 22:00 at the latest.
 - The place is reachable for both, or the app is shared.
 - Two sessions may not overlap. A session may start at the moment another one ends.
+- The course is a choice from the courses of both students together.
+- A session is past when its end is over. Past sessions stay visible. The user can delete them, but not edit them.
+- A planned session stays if the user changes the profile, even if it no longer fits. The app only checks it again when the user edits it.
 
 ## 5. Chat
 
 - It is only available after a match.
 - A message has 1 to 200 characters. A message with only spaces is refused.
-- "Share contact" puts an app and a username in the chat.
+- "Share contact" puts an app and a username in the chat. The username has 2 to 60 characters.
 - Replies are simulated, and the page says so.
 
 ## 6. Data

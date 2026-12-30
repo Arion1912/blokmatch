@@ -30,6 +30,8 @@ Students type their knowledge and their courses themselves. "Can help you with" 
 
 ## Decision
 
+My reason, in my own words (translated from Dutch): "I chose counting letters in the same order because, in my head, it was the most logical way to compare abstract words and names of courses. There are too many courses to make a list to choose from."
+
 We use option 2, with a limit of 80%. A typing mistake must not hide a student who can help. The app compared all 88 courses that it suggests with each other: the closest pair, Photography and Typography, is 73%. So no two suggestions match by mistake.
 
 ## Consequences
