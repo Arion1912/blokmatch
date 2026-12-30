@@ -76,6 +76,11 @@ This runs all files in `tests/` with `node:test`, the test tool that is part of 
 | `js/logic/places.js` | the study places | |
 | `js/logic/distance.js` | calculates distances | |
 | `js/logic/location-rules.js` | checks where you study | `js/logic/checks.js`, `js/logic/distance.js`, `js/logic/places.js` |
+| `js/logic/title-match.js` | compares two titles, at least 80% the same is a match | |
+| `js/logic/shared.js` | finds what two students have in common | `js/logic/title-match.js`, `js/logic/distance.js` and the rules and options above |
+| `js/logic/exclusion.js` | decides who cannot study together, and why | |
+| `js/logic/score.js` | calculates the score from 0 to 100 | |
+| `js/logic/ranking.js` | the order on the swipe page, and what is a match | `js/logic/shared.js`, `js/logic/exclusion.js`, `js/logic/score.js` |
 | `js/logic/crop-rules.js` | calculates the part that is cut out of a picture | |
 | `js/logic/older-profile.js` | makes a profile from an older version fit | |
 | `js/logic/picture-rules.js` | checks a picture file, and calculates its new size | |
