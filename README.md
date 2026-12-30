@@ -51,9 +51,10 @@ This runs all files in `tests/` with `node:test`, the test tool that is part of 
 | `js/picture-file.js` | turns a picture file into a small JPEG | `js/logic/picture-rules.js` |
 | `js/demo-profile.js` | the fictional demo profile | `assets/demo/` |
 | `js/storage.js` | saves and loads the data | `js/logic/account-rules.js`, `js/logic/study-rules.js` |
-| `js/logic/account-rules.js` | checks the account fields | |
+| `js/logic/checks.js` | small checks that several rule files use | |
+| `js/logic/account-rules.js` | checks the account fields | `js/logic/checks.js` |
 | `js/logic/study-options.js` | the levels, years, fields and course suggestions | |
-| `js/logic/study-rules.js` | checks the studies fields | `js/logic/study-options.js` |
+| `js/logic/study-rules.js` | checks the studies fields | `js/logic/checks.js`, `js/logic/study-options.js` |
 | `js/logic/picture-rules.js` | checks a picture file, and calculates its new size | |
 | `tests/` | tests for `js/logic/`, `js/storage.js` and `js/demo-profile.js` | the files they test |
 | `package.json` | the command for the tests | |

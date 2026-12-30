@@ -4,7 +4,6 @@ import {
   findCourseErrors,
   findKnowledgeErrors,
   findStudyErrors,
-  isSameCourse,
   parseChapters,
 } from "../js/logic/study-rules.js";
 
@@ -148,9 +147,4 @@ test("the text of the chapter fields becomes numbers", () => {
   assert.deepEqual(parseChapters("1", " 4 "), { from: 1, to: 4 });
   assert.deepEqual(parseChapters("1", ""), { from: 1, to: NaN });
   assert.deepEqual(parseChapters("Ch. 1", "2.5"), { from: NaN, to: NaN });
-});
-
-test("course names are compared without capitals and outer spaces", () => {
-  assert.equal(isSameCourse("Databases", " databases "), true);
-  assert.equal(isSameCourse("Databases", "Database"), false);
 });

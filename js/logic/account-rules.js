@@ -1,6 +1,8 @@
 // The rules for the account part of a profile (specification, section 3).
 // Only checks values: this file does not know the page or the storage.
 
+import { onlyErrors } from "./checks.js";
+
 export const MIN_AGE = 18;
 export const MAX_AGE = 99;
 export const MIN_PICTURES = 4;
@@ -40,14 +42,11 @@ function checkPictures(pictures) {
 // Returns an object with a message for each wrong field.
 // An empty object means that everything is right.
 export function findAccountErrors(account) {
-  const messages = {
+  return onlyErrors({
     username: checkUsername(account.username),
     age: checkAge(account.age),
     gender: GENDERS.includes(account.gender) ? null : "Choose your gender.",
     studyWith: STUDY_WITH.includes(account.studyWith) ? null : "Choose who you want to study with.",
     pictures: checkPictures(account.pictures),
-  };
-
-  const wrongFields = Object.entries(messages).filter(([, message]) => message !== null);
-  return Object.fromEntries(wrongFields);
+  });
 }

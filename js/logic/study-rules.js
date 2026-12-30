@@ -1,41 +1,23 @@
 // The rules for the studies part of a profile (specification, section 3).
 // Only checks values: this file does not know the page or the storage.
 
+import { checkChoice, checkName, hasDoubles, onlyErrors } from "./checks.js";
 import { KNOWLEDGE_LEVELS, LEVELS, getFields, getYears } from "./study-options.js";
 
 export const MAX_COURSES = 8;
 export const MAX_KNOWLEDGE = 8;
 export const MAX_CHAPTER = 50;
 
-const MIN_NAME_LENGTH = 2;
-const MAX_NAME_LENGTH = 60;
 const MAX_TEXT_LENGTH = 80;
 const MAX_DESCRIPTION_LENGTH = 300;
-
-// Keeps only the fields that have a message.
-function onlyErrors(messages) {
-  return Object.fromEntries(Object.entries(messages).filter(([, message]) => message !== null));
-}
 
 function hasErrors(errors) {
   return Object.keys(errors).length > 0;
 }
 
-function checkChoice(options, id, message) {
-  return options.some((option) => option.id === id) ? null : message;
-}
-
 function checkRequiredText(text, name) {
   if (text.trim() === "") return `Enter your ${name}.`;
   if (text.trim().length > MAX_TEXT_LENGTH) return `Use at most ${MAX_TEXT_LENGTH} characters.`;
-  return null;
-}
-
-function checkName(name) {
-  const { length } = name.trim();
-  if (length < MIN_NAME_LENGTH || length > MAX_NAME_LENGTH) {
-    return `Use ${MIN_NAME_LENGTH} to ${MAX_NAME_LENGTH} characters.`;
-  }
   return null;
 }
 
@@ -60,11 +42,6 @@ export function parseChapters(fromText, toText) {
   return { from: toNumber(fromText), to: toNumber(toText) };
 }
 
-// "Databases" and " databases " are the same course.
-export function isSameCourse(nameA, nameB) {
-  return nameA.trim().toLowerCase() === nameB.trim().toLowerCase();
-}
-
 export function findCourseErrors(course) {
   return onlyErrors({
     name: checkName(course.name),
@@ -82,17 +59,11 @@ export function findKnowledgeErrors(topic) {
   });
 }
 
-function hasDoubleCourse(courses) {
-  return courses.some((course, index) =>
-    courses.slice(index + 1).some((other) => isSameCourse(course.name, other.name))
-  );
-}
-
 function checkCourses(courses) {
   if (courses.length === 0) return "Add at least 1 course.";
   if (courses.length > MAX_COURSES) return `Use at most ${MAX_COURSES} courses.`;
   if (courses.some((course) => hasErrors(findCourseErrors(course)))) return "Check the courses above.";
-  if (hasDoubleCourse(courses)) return "You added the same course twice.";
+  if (hasDoubles(courses.map((course) => course.name))) return "You added the same course twice.";
   return null;
 }
 
