@@ -272,6 +272,71 @@ input[type="range"] {
   }
 }
 
+/* Icons, and cards to choose one option */
+
+.icon {
+  width: 1.5rem;
+  height: 1.5rem;
+  flex: none;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.field > label .icon {
+  margin-right: 0.5rem;
+  vertical-align: middle;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+  gap: 0.75rem;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1rem 0.5rem;
+  border: 2px solid var(--line);
+  border-radius: 1rem;
+  cursor: pointer;
+  text-align: center;
+  overflow-wrap: anywhere;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.card .icon {
+  width: 2rem;
+  height: 2rem;
+}
+
+/* The radio button stays usable with the keyboard, but the card shows the choice. */
+.card input {
+  position: absolute;
+  opacity: 0;
+}
+
+.card:hover,
+.card:has(:checked) {
+  border-color: var(--accent);
+}
+
+.card:has(:checked) {
+  background: var(--accent-soft);
+  font-weight: 700;
+}
+
+.card:has(:focus-visible) {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
 /* Several small fields next to each other, if there is room. */
 .choices {
   display: grid;

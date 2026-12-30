@@ -156,8 +156,9 @@
             </div>
 
             <div class="field">
-              <label for="field">Field of study</label>
-              <select id="field" name="field" data-field="field" aria-describedby="field-error"></select>
+              <p id="field-title" class="field-title">Field of study</p>
+              <p id="field-hint" class="hint">Choose a level first.</p>
+              <div id="field-cards" class="cards" role="radiogroup" tabindex="-1" data-field="field" aria-labelledby="field-title" aria-describedby="field-error"></div>
               <p id="field-error" class="error"></p>
             </div>
 
@@ -236,8 +237,8 @@
             </fieldset>
 
             <div class="field">
-              <label for="contact">Contact while studying</label>
-              <select id="contact" name="contact" data-field="contact" aria-describedby="contact-error"></select>
+              <p id="contact-title" class="field-title">Contact while studying</p>
+              <div id="contact-cards" class="cards" role="radiogroup" tabindex="-1" data-field="contact" aria-labelledby="contact-title" aria-describedby="contact-error"></div>
               <p id="contact-error" class="error"></p>
             </div>
 

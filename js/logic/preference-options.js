@@ -32,14 +32,14 @@ export const DIFFICULTIES = [
 ];
 
 export const HABITS = [
-  { id: "music", label: "Music" },
-  { id: "talking", label: "Talking" },
-  { id: "jokes", label: "Jokes" },
-  { id: "background-noise", label: "Background noise" },
-  { id: "snacks", label: "Snacks" },
-  { id: "breaks", label: "Frequent breaks" },
-  { id: "outdoors", label: "Studying outdoors" },
-  { id: "calls", label: "Calls" },
+  { id: "music", label: "Music", icon: "music" },
+  { id: "talking", label: "Talking", icon: "message-circle" },
+  { id: "jokes", label: "Jokes", icon: "laugh" },
+  { id: "background-noise", label: "Background noise", icon: "volume-2" },
+  { id: "snacks", label: "Snacks", icon: "cookie" },
+  { id: "breaks", label: "Frequent breaks", icon: "coffee" },
+  { id: "outdoors", label: "Studying outdoors", icon: "trees" },
+  { id: "calls", label: "Calls", icon: "phone" },
 ];
 
 export const HABIT_CHOICES = [
@@ -52,9 +52,9 @@ export const HABIT_CHOICES = [
 export const SILENCE_HABITS = ["music", "talking", "background-noise"];
 
 export const CONTACT_CHOICES = [
-  { id: "call", label: "Call" },
-  { id: "text", label: "Text" },
-  { id: "questions", label: "Only when there is a question" },
+  { id: "call", label: "Call", icon: "phone" },
+  { id: "text", label: "Text", icon: "message-square" },
+  { id: "questions", label: "Only when there is a question", icon: "circle-question-mark" },
 ];
 
 export const DAYS = [

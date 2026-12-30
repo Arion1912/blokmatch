@@ -1,5 +1,6 @@
 // The form for the studies part of the profile.
 
+import { fillCards, readCards } from "./choice-cards.js";
 import { courseList } from "./course-list.js";
 import { fillSelect, showFieldError } from "./form-fields.js";
 import { knowledgeList } from "./knowledge-list.js";
@@ -12,10 +13,12 @@ const ALL_FIELDS = ["level", "year", "field", ...TEXT_FIELDS, "courses", "knowle
 const form = document.querySelector("#study-form");
 const status = document.querySelector("#study-status");
 const suggestions = document.querySelector("#course-suggestions");
-const { level, year, field } = form.elements;
+const fieldCards = document.querySelector("#field-cards");
+const fieldHint = document.querySelector("#field-hint");
+const { level, year } = form.elements;
 
 function showSuggestions() {
-  const options = getCourseSuggestions(field.value).map((name) => new Option(name, name));
+  const options = getCourseSuggestions(readCards(fieldCards)).map((name) => new Option(name, name));
   suggestions.replaceChildren(...options);
 }
 
@@ -24,7 +27,8 @@ function showSuggestions() {
 function showLevelOptions(yearId, fieldId) {
   const hasLevel = level.value !== "";
   fillSelect(year, getYears(level.value), yearId, hasLevel ? "Choose a year" : "Choose a level first");
-  fillSelect(field, getFields(level.value), fieldId, hasLevel ? "Choose a field" : "Choose a level first");
+  fillCards(fieldCards, "field", getFields(level.value), fieldId);
+  fieldHint.hidden = hasLevel;
   showSuggestions();
 }
 
@@ -38,7 +42,7 @@ function readStudies() {
   const studies = {
     level: level.value,
     year: year.value,
-    field: field.value,
+    field: readCards(fieldCards),
     courses: courseList.read(),
     knowledge: knowledgeList.read(),
   };
@@ -67,8 +71,8 @@ export function showStudyStatus(text) {
 
 // onSave gets the studies, only if everything in them is right.
 export function startStudyForm(onSave) {
-  level.addEventListener("change", () => showLevelOptions(year.value, field.value));
-  field.addEventListener("change", showSuggestions);
+  level.addEventListener("change", () => showLevelOptions(year.value, readCards(fieldCards)));
+  fieldCards.addEventListener("change", showSuggestions);
   form.addEventListener("submit", (event) => {
     event.preventDefault();
     const studies = readStudies();

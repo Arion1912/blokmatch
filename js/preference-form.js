@@ -1,7 +1,9 @@
 // The form for how the user likes to study.
 
+import { fillCards, readCards } from "./choice-cards.js";
 import { difficultyList } from "./difficulty-list.js";
 import { createField, fillSelect, showFieldError } from "./form-fields.js";
+import { createIcon } from "./icons.js";
 import { createLanguageSliders, fillLanguages, readLanguages } from "./language-sliders.js";
 import {
   CONTACT_CHOICES,
@@ -19,17 +21,20 @@ const FIELDS = ["languages", "goal", "difficulties", "habits", "contact", "momen
 const form = document.querySelector("#preference-form");
 const status = document.querySelector("#preference-status");
 const difficultyChoices = document.querySelector("#difficulty-choices");
-const { goal, contact, bio } = form.elements;
+const contactCards = document.querySelector("#contact-cards");
+const { goal, bio } = form.elements;
 
 // The select of each habit, by the id of the habit.
 const habitSelects = {};
 
 function createHabitSelects() {
-  for (const { id, label } of HABITS) {
+  for (const { id, label, icon } of HABITS) {
     const select = document.createElement("select");
     select.append(...HABIT_CHOICES.map((choice) => new Option(choice.label, choice.id)));
     habitSelects[id] = select;
-    document.querySelector("#habit-choices").append(createField(label, select).element);
+    const { element } = createField(label, select);
+    element.querySelector("label").prepend(createIcon(icon));
+    document.querySelector("#habit-choices").append(element);
   }
   // The message about the habits belongs to the first select.
   habitSelects[HABITS[0].id].dataset.field = "habits";
@@ -88,7 +93,7 @@ function readPreferences() {
     goal: goal.value,
     difficulties: readDifficulties(),
     habits: readHabits(),
-    contact: contact.value,
+    contact: readCards(contactCards),
     moments: readMoments(),
     bio: bio.value.trim(),
   };
@@ -100,7 +105,7 @@ export function fillPreferenceForm(preferences) {
   fillSelect(goal, GOALS, preferences?.goal ?? "", "Choose a goal");
   fillDifficulties(preferences?.difficulties ?? []);
   fillHabits(preferences?.habits);
-  fillSelect(contact, CONTACT_CHOICES, preferences?.contact ?? "", "Choose the contact");
+  fillCards(contactCards, "contact", CONTACT_CHOICES, preferences?.contact);
   fillMoments(preferences?.moments ?? []);
   bio.value = preferences?.bio ?? "";
   status.textContent = "";

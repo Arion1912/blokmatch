@@ -40,6 +40,7 @@ This runs all files in `tests/` with `node:test`, the test tool that is part of 
 | `css/style.css` | the layout | |
 | `assets/demo/` | drawings for the demo profile | |
 | `assets/flags/` | flags for the languages | |
+| `assets/icons/` | the icons in one file, with their license | |
 | `js/main.js` | starts the app and connects its parts | `js/navigation.js`, `js/start-screen.js`, `js/avatar.js`, the three forms, `js/demo-profile.js`, `js/storage.js` |
 | `js/navigation.js` | shows one screen at a time | |
 | `js/start-screen.js` | the buttons on the start screen | |
@@ -48,10 +49,12 @@ This runs all files in `tests/` with `node:test`, the test tool that is part of 
 | `js/crop-dialog.js` | the window to cut a circle out of a picture | `js/picture-file.js`, `js/logic/crop-rules.js` |
 | `js/avatar.js` | the round picture next to "Profile" | |
 | `js/age-slider.js` | the slider for the age | `js/logic/account-rules.js` |
-| `js/study-form.js` | the form for the studies | `js/course-list.js`, `js/knowledge-list.js`, `js/form-fields.js`, `js/logic/study-options.js`, `js/logic/study-rules.js` |
+| `js/icons.js` | makes an icon | `assets/icons/` |
+| `js/choice-cards.js` | cards with an icon to choose one option | `js/icons.js` |
+| `js/study-form.js` | the form for the studies | `js/choice-cards.js`, `js/course-list.js`, `js/knowledge-list.js`, `js/form-fields.js`, `js/logic/study-options.js`, `js/logic/study-rules.js` |
 | `js/course-list.js` | the courses in the studies form | `js/row-list.js`, `js/form-fields.js`, `js/logic/study-rules.js` |
 | `js/knowledge-list.js` | the knowledge topics in the studies form | `js/row-list.js`, `js/form-fields.js`, `js/logic/study-options.js`, `js/logic/study-rules.js` |
-| `js/preference-form.js` | the form for how you study | `js/language-sliders.js`, `js/difficulty-list.js`, `js/moment-table.js`, `js/form-fields.js`, `js/logic/preference-options.js`, `js/logic/preference-rules.js` |
+| `js/preference-form.js` | the form for how you study | `js/choice-cards.js`, `js/icons.js`, `js/language-sliders.js`, `js/difficulty-list.js`, `js/moment-table.js`, `js/form-fields.js`, `js/logic/preference-options.js`, `js/logic/preference-rules.js` |
 | `js/language-sliders.js` | the language sliders with a flag and a face | `assets/flags/`, `js/logic/preference-options.js` |
 | `js/difficulty-list.js` | the typed difficulties in the preferences form | `js/row-list.js`, `js/form-fields.js`, `js/logic/checks.js`, `js/logic/preference-rules.js` |
 | `js/moment-table.js` | the table with study moments | `js/logic/preference-options.js` |
@@ -69,7 +72,7 @@ This runs all files in `tests/` with `node:test`, the test tool that is part of 
 | `js/logic/crop-rules.js` | calculates the part that is cut out of a picture | |
 | `js/logic/older-profile.js` | makes a profile from an older version fit | |
 | `js/logic/picture-rules.js` | checks a picture file, and calculates its new size | |
-| `tests/` | tests for `js/logic/`, `js/storage.js` and `js/demo-profile.js` | the files they test |
+| `tests/` | tests for `js/logic/`, `js/storage.js`, `js/demo-profile.js` and the icons | the files they test |
 | `package.json` | the command for the tests | |
 | `AGENTS.md` | instructions for coding agents | |
 | `CLAUDE.md` | makes Claude Code read `AGENTS.md` | `AGENTS.md` |
@@ -83,6 +86,7 @@ Blokmatch is a demo that runs completely in the browser. All other students in t
 ## Sources
 
 - The drawings in `assets/demo/`, the flags in `assets/flags/` and the face in `index.html` were made for this project with AI (Claude Opus 5.6). They fall under the license of this project.
+- The icons in `assets/icons/` come from [Lucide](https://lucide.dev) 1.97.0 (ISC License, a part under the MIT License). The full text is in `assets/icons/LICENSE.txt`.
 
 No libraries are used yet.
 
