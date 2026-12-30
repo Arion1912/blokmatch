@@ -45,6 +45,8 @@ function showNextCard() {
 function showMatch({ username, profilePicture }) {
   matchText.textContent = `You and ${username} want to study together.`;
   matchPicture.src = profilePicture;
+  // Closing with Escape keeps the empty value, so the user stays here.
+  matchDialog.returnValue = "";
   matchDialog.showModal();
 }
 
@@ -99,4 +101,7 @@ export function startSwipePage(onSwipe) {
   document.querySelector("#swipe-left").addEventListener("click", () => swipe(false));
   document.querySelector("#swipe-right").addEventListener("click", () => swipe(true));
   document.addEventListener("keydown", swipeWithKeys);
+  matchDialog.addEventListener("close", () => {
+    if (matchDialog.returnValue === "matches") window.location.hash = "matches";
+  });
 }

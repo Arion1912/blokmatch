@@ -566,13 +566,16 @@ input[type="range"] {
   border-radius: 1.25rem;
   background: white;
   box-shadow: 0 6px 24px rgb(0 0 0 / 0.12);
-  cursor: grab;
-  touch-action: pan-y;
-  user-select: none;
   transition: transform 0.25s ease-out;
 }
 
-.student-card.is-dragging {
+#swipe-card .student-card {
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+#swipe-card .student-card.is-dragging {
   cursor: grabbing;
   transition: none;
 }
@@ -725,6 +728,10 @@ input[type="range"] {
   text-align: center;
 }
 
+.match .buttons {
+  justify-content: center;
+}
+
 .match img {
   border-radius: 50%;
 }
@@ -746,6 +753,86 @@ input[type="range"] {
   .student-card {
     transition: none;
   }
+}
+
+/* Matches and chat */
+
+.match-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.match-list button {
+  width: 8.5rem;
+  height: 100%;
+  padding: 0.75rem 0.5rem;
+  border: 2px solid var(--line);
+  border-radius: 1rem;
+  background: white;
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+
+.match-list button[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  font-weight: 700;
+}
+
+.match-list img {
+  display: block;
+  width: 4rem;
+  margin: 0 auto 0.5rem;
+  border-radius: 50%;
+}
+
+.match-detail {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr));
+  gap: 0 2rem;
+  margin-top: 1rem;
+}
+
+.messages {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-height: 20rem;
+  min-height: 6rem;
+  margin: 0 0 1rem;
+  padding: 0.75rem;
+  overflow-y: auto;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  list-style: none;
+}
+
+.message {
+  align-self: flex-start;
+  max-width: 85%;
+  padding: 0.5rem 0.875rem;
+  border-radius: 1rem;
+  background: var(--accent-soft);
+  overflow-wrap: anywhere;
+}
+
+.from-me {
+  align-self: flex-end;
+  background: var(--accent);
+  color: white;
+}
+
+/* Only for screen readers. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
 }
 
 .start-students {

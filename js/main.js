@@ -4,12 +4,14 @@ import { fillAccountForm, showAccountStatus, startAccountForm } from "./account-
 import { showAvatar } from "./avatar.js";
 import { demoProfile } from "./demo-profile.js";
 import { fillLocationForm, showLocationStatus, startLocationForm } from "./location-form.js";
+import { showMatchesPage, startMatchesPage } from "./matches-page.js";
 import { lockScreen, startNavigation, unlockScreens } from "./navigation.js";
 import {
   fillPreferenceForm,
   showPreferenceStatus,
   startPreferenceForm,
 } from "./preference-form.js";
+import { planSessionWith, showSessionsPage, startSessionsPage } from "./sessions-page.js";
 import { fillStartScreen, startStartScreen } from "./start-screen.js";
 import { deleteData, loadData, saveData } from "./storage.js";
 import { showSwipePage, startSwipePage } from "./swipe-page.js";
@@ -21,10 +23,28 @@ const profileTitle = document.querySelector("#profile-title");
 const cancelButton = document.querySelector("#cancel-create");
 const nextSteps = document.querySelector("#profile-next-steps");
 
-let { profile, loggedIn, swipes, damaged } = loadData();
+// data has everything that is saved: profile, loggedIn, swipes, sessions and chats.
+let { damaged, ...data } = loadData();
+
+// Returns false if the browser cannot save the changes. The old data then stays.
+function save(changes) {
+  const changedData = { ...data, ...changes };
+  const isSaved = saveData(changedData);
+  if (isSaved) data = changedData;
+  return isSaved;
+}
+
+// Shows the screens that depend on the profile and the swipes.
+function showPages() {
+  showAvatar(data.profile);
+  showSwipePage(data.profile, data.swipes);
+  showMatchesPage(data);
+  showSessionsPage(data);
+}
 
 // The profile screen has two uses: creating a new profile and editing your own.
 function prepareProfileScreen() {
+  const { profile } = data;
   const isNew = profile === null;
   profileTitle.textContent = isNew ? "Create your profile" : "Your profile";
   cancelButton.hidden = !isNew;
@@ -36,7 +56,7 @@ function prepareProfileScreen() {
 }
 
 function openStart() {
-  fillStartScreen(profile);
+  fillStartScreen(data.profile);
   lockScreen("start");
 }
 
@@ -46,8 +66,7 @@ function openCreate() {
 }
 
 function openApp(screen) {
-  showAvatar(profile);
-  showSwipePage(profile, swipes);
+  showPages();
   prepareProfileScreen();
   unlockScreens(screen);
 }
@@ -61,63 +80,76 @@ function useDemo() {
 }
 
 // Returns false if the browser cannot save it. The old profile then stays.
-function saveProfile(changedProfile) {
-  const isSaved = saveData({ profile: changedProfile, loggedIn: true, swipes });
-  if (isSaved) {
-    profile = changedProfile;
-    showSwipePage(profile, swipes);
-  }
+function saveProfile(profile) {
+  const isSaved = save({ profile, loggedIn: true });
+  if (isSaved) showPages();
   return isSaved;
 }
 
 function saveAccount(account) {
-  const isNew = profile === null;
-  if (!saveProfile({ studies: null, preferences: null, location: null, ...profile, ...account })) {
+  const isNew = data.profile === null;
+  const newParts = { studies: null, preferences: null, location: null };
+  if (!saveProfile({ ...newParts, ...data.profile, ...account })) {
     showAccountStatus(STORAGE_FULL);
     return;
   }
   if (isNew) openApp("profile");
-  showAvatar(profile);
   showAccountStatus(isNew ? "Your account is saved. Now add your studies below." : "Your profile is saved.");
 }
 
 function saveStudies(studies) {
-  const isSaved = saveProfile({ ...profile, studies });
+  const isSaved = saveProfile({ ...data.profile, studies });
   showStudyStatus(isSaved ? "Your studies are saved." : STORAGE_FULL);
 }
 
 function savePreferences(preferences) {
-  const isSaved = saveProfile({ ...profile, preferences });
+  const isSaved = saveProfile({ ...data.profile, preferences });
   showPreferenceStatus(isSaved ? "Your preferences are saved." : STORAGE_FULL);
 }
 
 function saveLocation(location) {
-  const isSaved = saveProfile({ ...profile, location });
+  const isSaved = saveProfile({ ...data.profile, location });
   showLocationStatus(isSaved ? "Your study places are saved." : STORAGE_FULL);
 }
 
 function saveSwipe(studentId, result) {
-  const changedSwipes = { ...swipes, [studentId]: result };
-  const isSaved = saveData({ profile, loggedIn: true, swipes: changedSwipes });
-  if (isSaved) swipes = changedSwipes;
+  const isSaved = save({ swipes: { ...data.swipes, [studentId]: result } });
+  if (isSaved && result === "match") {
+    showMatchesPage(data);
+    showSessionsPage(data);
+  }
   return isSaved;
 }
 
+function saveMessages(studentId, messages) {
+  return save({ chats: { ...data.chats, [studentId]: messages } });
+}
+
+function saveSessions(sessions) {
+  const isSaved = save({ sessions });
+  if (isSaved) showSessionsPage(data);
+  return isSaved;
+}
+
+function planSession(studentId) {
+  planSessionWith(studentId);
+  window.location.hash = "sessions";
+}
+
 function continueWithProfile() {
-  saveData({ profile, loggedIn: true, swipes });
+  save({ loggedIn: true });
   openApp("discover");
 }
 
 function logOut() {
-  saveData({ profile, loggedIn: false, swipes });
+  save({ loggedIn: false });
   openStart();
 }
 
 function deleteProfile() {
-  if (!window.confirm("Delete your profile? You cannot undo this.")) return;
+  if (!window.confirm("Delete your profile, matches, sessions and messages? You cannot undo this.")) return;
   deleteData();
-  profile = null;
-  swipes = {};
+  ({ damaged, ...data } = loadData());
   openStart();
 }
 
@@ -127,16 +159,17 @@ startStudyForm(saveStudies);
 startPreferenceForm(savePreferences);
 startLocationForm(saveLocation);
 startSwipePage(saveSwipe);
+startMatchesPage({ onMessages: saveMessages, onPlan: planSession });
+startSessionsPage(saveSessions);
 cancelButton.addEventListener("click", openStart);
 document.querySelector("#log-out").addEventListener("click", logOut);
 document.querySelector("#delete-profile").addEventListener("click", deleteProfile);
 
-if (loggedIn) {
-  showAvatar(profile);
-  showSwipePage(profile, swipes);
+if (data.loggedIn) {
+  showPages();
   prepareProfileScreen();
   startNavigation();
 } else {
-  fillStartScreen(profile, damaged ? "Your saved data was damaged, so you start again." : "");
+  fillStartScreen(data.profile, damaged ? "Your saved data was damaged, so you start again." : "");
   startNavigation("start");
 }

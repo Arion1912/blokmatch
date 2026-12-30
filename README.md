@@ -10,7 +10,7 @@ I am building it as a portfolio project for the course AI in Programming.
 
 ## Status
 
-You can create, edit and delete a profile with an account, your studies, how you like to study and where, or try a demo profile. On Discover you swipe on fictional students, with a score and the reasons why you fit. Matches and sessions are still empty.
+You can create, edit and delete a profile with an account, your studies, how you like to study and where, or try a demo profile. On Discover you swipe on fictional students, with a score and the reasons why you fit. With a match you can plan, edit and delete study sessions, and send messages in a small chat with simulated replies.
 
 What the app must do is in the [specification](docs/specification.md).
 
@@ -43,10 +43,15 @@ This runs all files in `tests/` with `node:test`, the test tool that is part of 
 | `assets/flags/` | flags for the languages | |
 | `lib/leaflet/` | the map library, with its license | |
 | `assets/icons/` | the icons in one file, with their license | |
-| `js/main.js` | starts the app and connects its parts | `js/navigation.js`, `js/start-screen.js`, `js/avatar.js`, the four forms, `js/swipe-page.js`, `js/demo-profile.js`, `js/storage.js` |
+| `js/main.js` | starts the app and connects its parts | `js/navigation.js`, `js/start-screen.js`, `js/avatar.js`, the four forms, `js/swipe-page.js`, `js/matches-page.js`, `js/sessions-page.js`, `js/demo-profile.js`, `js/storage.js` |
 | `js/navigation.js` | shows one screen at a time | |
 | `js/start-screen.js` | the start screen | `js/students.js` |
 | `js/swipe-page.js` | the Discover screen | `js/student-card.js`, `js/card-drag.js`, `js/students.js`, `js/logic/ranking.js` |
+| `js/matches-page.js` | the Matches screen | `js/chat.js`, `js/student-card.js`, `js/students.js`, `js/logic/ranking.js` |
+| `js/chat.js` | the chat with one match | `js/form-fields.js`, `js/logic/chat-rules.js`, `js/logic/location-rules.js` |
+| `js/sessions-page.js` | the Sessions screen | `js/session-form.js`, `js/session-list.js`, `js/students.js`, `js/logic/ranking.js`, `js/logic/session-rules.js` |
+| `js/session-form.js` | the form to plan or edit a session | `js/form-fields.js`, `js/logic/session-rules.js` |
+| `js/session-list.js` | shows sessions in a list | `js/logic/session-rules.js` |
 | `js/student-card.js` | makes the card of a student | `js/icons.js`, `js/logic/reasons.js`, `js/logic/score.js`, `js/logic/study-options.js` |
 | `js/card-drag.js` | drags a card with a finger or a mouse | |
 | `js/account-form.js` | the form for the account | `js/age-slider.js`, `js/picture-fields.js`, `js/crop-dialog.js`, `js/form-fields.js`, `js/logic/account-rules.js` |
@@ -71,7 +76,7 @@ This runs all files in `tests/` with `node:test`, the test tool that is part of 
 | `js/picture-file.js` | turns a picture file into a small JPEG | `js/logic/picture-rules.js` |
 | `js/demo-profile.js` | the fictional demo profile | `assets/demo/` |
 | `js/students.js` | the 30 fictional students | `assets/students/`, `assets/demo/` |
-| `js/storage.js` | saves and loads the data | `js/logic/older-profile.js`, `js/logic/ranking.js`, and the four files with rules for the profile |
+| `js/storage.js` | saves and loads the data | `js/logic/older-profile.js`, and the files in `js/logic/` with rules for the saved data |
 | `js/logic/checks.js` | small checks that several rule files use | |
 | `js/logic/account-rules.js` | checks the account fields | `js/logic/checks.js` |
 | `js/logic/study-options.js` | the levels, years, fields and course suggestions | |
@@ -86,6 +91,8 @@ This runs all files in `tests/` with `node:test`, the test tool that is part of 
 | `js/logic/exclusion.js` | decides who cannot study together, and why | |
 | `js/logic/score.js` | calculates the score from 0 to 100 | |
 | `js/logic/ranking.js` | the order on the swipe page, and what is a match | `js/logic/shared.js`, `js/logic/exclusion.js`, `js/logic/score.js` |
+| `js/logic/session-rules.js` | checks a study session | `js/logic/location-rules.js`, `js/logic/preference-options.js` |
+| `js/logic/chat-rules.js` | checks a message and chooses a reply | `js/logic/checks.js` |
 | `js/logic/reasons.js` | explains what two students have in common | `js/logic/location-rules.js`, `js/logic/preference-options.js` |
 | `js/logic/crop-rules.js` | calculates the part that is cut out of a picture | |
 | `js/logic/older-profile.js` | makes a profile from an older version fit | |
