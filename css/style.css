@@ -547,6 +547,229 @@ input[type="range"] {
   outline: 3px solid var(--accent);
 }
 
+/* Discover */
+
+/* A card that leaves does not make the page wider. */
+#screen-discover {
+  overflow-x: clip;
+}
+
+#swipe-card {
+  max-width: 26rem;
+  margin: 0 auto;
+}
+
+/* pan-y: up and down scrolls the page, left and right moves the card. */
+.student-card {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 1.25rem;
+  background: white;
+  box-shadow: 0 6px 24px rgb(0 0 0 / 0.12);
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  transition: transform 0.25s ease-out;
+}
+
+.student-card.is-dragging {
+  cursor: grabbing;
+  transition: none;
+}
+
+.card-pictures {
+  position: relative;
+}
+
+.card-picture {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.card-arrow {
+  position: absolute;
+  top: calc(50% - 1.375rem);
+  left: 0.5rem;
+  width: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.85);
+}
+
+.card-arrow + .card-arrow {
+  right: 0.5rem;
+  left: auto;
+}
+
+.card-arrow .icon {
+  vertical-align: middle;
+}
+
+.card-counter {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  padding: 0 0.625rem;
+  border-radius: 1rem;
+  background: rgb(0 0 0 / 0.6);
+  color: white;
+  font-size: 0.875rem;
+}
+
+.card-text {
+  position: relative;
+  padding: 1rem;
+  overflow-wrap: anywhere;
+}
+
+.card-text h2,
+.card-text h3,
+.card-text p {
+  margin: 0 0 0.25rem;
+}
+
+.card-text h3 {
+  margin-top: 1rem;
+}
+
+.card-text .card-score {
+  float: right;
+  margin-left: 0.5rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 1rem;
+  background: var(--accent);
+  color: white;
+  font-weight: 700;
+}
+
+.card-programme {
+  font-weight: 700;
+}
+
+.card-study {
+  font-size: 0.875rem;
+}
+
+.card-text .card-bio {
+  margin-top: 0.75rem;
+  font-style: italic;
+}
+
+.card-reasons {
+  margin: 0.5rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card-reasons li {
+  display: flex;
+  gap: 0.625rem;
+  margin-bottom: 0.5rem;
+}
+
+.card-score-details summary {
+  padding: 0.5rem 0;
+  cursor: pointer;
+}
+
+/* Sticky: a card can be longer than the screen, and the buttons stay in view. */
+.swipe-buttons {
+  position: sticky;
+  bottom: 0.75rem;
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+  max-width: 26rem;
+  margin: 1rem auto;
+}
+
+.swipe-buttons button {
+  flex: 1;
+  border: 2px solid var(--accent);
+  border-radius: 1.5rem;
+  background: white;
+  font-weight: 700;
+}
+
+.swipe-buttons .icon {
+  vertical-align: middle;
+}
+
+#swipe-right {
+  background: var(--accent);
+  color: white;
+}
+
+#swipe-right .icon {
+  stroke: white;
+}
+
+.swipe-hint {
+  text-align: center;
+}
+
+#match-dialog {
+  width: min(22rem, calc(100% - 2rem));
+  border: 0;
+  border-radius: 1.25rem;
+}
+
+#match-dialog::backdrop {
+  background: rgb(0 0 0 / 0.6);
+}
+
+.match {
+  text-align: center;
+}
+
+.match img {
+  border-radius: 50%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #match-dialog[open] {
+    animation: appear 0.3s ease-out;
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .student-card {
+    transition: none;
+  }
+}
+
+.start-students {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.start-students li {
+  width: 8.5rem;
+  font-size: 0.875rem;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.start-students img {
+  display: block;
+  width: 6rem;
+  margin: 0 auto 0.5rem;
+  border-radius: 50%;
+}
+
 .site-footer {
   padding: 1rem;
   border-top: 1px solid #cccccc;

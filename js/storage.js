@@ -5,12 +5,13 @@ import { findAccountErrors } from "./logic/account-rules.js";
 import { findLocationErrors } from "./logic/location-rules.js";
 import { upgradeProfile } from "./logic/older-profile.js";
 import { findPreferenceErrors } from "./logic/preference-rules.js";
+import { SWIPE_RESULTS } from "./logic/ranking.js";
 import { findStudyErrors } from "./logic/study-rules.js";
 
 const KEY = "blokmatch";
 
 function emptyData() {
-  return { profile: null, loggedIn: false };
+  return { profile: null, loggedIn: false, swipes: {} };
 }
 
 // A part of the profile is null until the user fills it in.
@@ -36,16 +37,22 @@ function isProfile(profile) {
   );
 }
 
+function isSwipes(swipes) {
+  const isObject = typeof swipes === "object" && swipes !== null && !Array.isArray(swipes);
+  return isObject && Object.values(swipes).every((result) => SWIPE_RESULTS.includes(result));
+}
+
 // Returns the saved data. If it is damaged, returns empty data and damaged: true.
 export function loadData(storage = window.localStorage) {
   const text = storage.getItem(KEY);
   if (text === null) return { ...emptyData(), damaged: false };
 
   try {
-    const { profile: savedProfile, loggedIn } = JSON.parse(text);
+    // Data from an older version has no swipes yet.
+    const { profile: savedProfile, loggedIn, swipes = {} } = JSON.parse(text);
     const profile = upgradeProfile(savedProfile);
-    if (isProfile(profile) && typeof loggedIn === "boolean") {
-      return { profile, loggedIn, damaged: false };
+    if (isProfile(profile) && typeof loggedIn === "boolean" && isSwipes(swipes)) {
+      return { profile, loggedIn, swipes, damaged: false };
     }
   } catch {
     // The text is not JSON, or the profile has wrong types: treated as damaged below.
@@ -55,9 +62,9 @@ export function loadData(storage = window.localStorage) {
 
 // Returns false if the browser refuses, for example because the storage is full.
 // The browser then keeps the data that was already saved.
-export function saveData({ profile, loggedIn }, storage = window.localStorage) {
+export function saveData({ profile, loggedIn, swipes }, storage = window.localStorage) {
   try {
-    storage.setItem(KEY, JSON.stringify({ profile, loggedIn }));
+    storage.setItem(KEY, JSON.stringify({ profile, loggedIn, swipes }));
     return true;
   } catch {
     return false;

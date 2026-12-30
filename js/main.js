@@ -12,6 +12,7 @@ import {
 } from "./preference-form.js";
 import { fillStartScreen, startStartScreen } from "./start-screen.js";
 import { deleteData, loadData, saveData } from "./storage.js";
+import { showSwipePage, startSwipePage } from "./swipe-page.js";
 import { fillStudyForm, showStudyStatus, startStudyForm } from "./study-form.js";
 
 const STORAGE_FULL = "This does not fit in the storage of your browser. Nothing was saved. Try fewer pictures.";
@@ -20,7 +21,7 @@ const profileTitle = document.querySelector("#profile-title");
 const cancelButton = document.querySelector("#cancel-create");
 const nextSteps = document.querySelector("#profile-next-steps");
 
-let { profile, loggedIn, damaged } = loadData();
+let { profile, loggedIn, swipes, damaged } = loadData();
 
 // The profile screen has two uses: creating a new profile and editing your own.
 function prepareProfileScreen() {
@@ -46,6 +47,7 @@ function openCreate() {
 
 function openApp(screen) {
   showAvatar(profile);
+  showSwipePage(profile, swipes);
   prepareProfileScreen();
   unlockScreens(screen);
 }
@@ -60,8 +62,11 @@ function useDemo() {
 
 // Returns false if the browser cannot save it. The old profile then stays.
 function saveProfile(changedProfile) {
-  const isSaved = saveData({ profile: changedProfile, loggedIn: true });
-  if (isSaved) profile = changedProfile;
+  const isSaved = saveData({ profile: changedProfile, loggedIn: true, swipes });
+  if (isSaved) {
+    profile = changedProfile;
+    showSwipePage(profile, swipes);
+  }
   return isSaved;
 }
 
@@ -91,13 +96,20 @@ function saveLocation(location) {
   showLocationStatus(isSaved ? "Your study places are saved." : STORAGE_FULL);
 }
 
+function saveSwipe(studentId, result) {
+  const changedSwipes = { ...swipes, [studentId]: result };
+  const isSaved = saveData({ profile, loggedIn: true, swipes: changedSwipes });
+  if (isSaved) swipes = changedSwipes;
+  return isSaved;
+}
+
 function continueWithProfile() {
-  saveData({ profile, loggedIn: true });
+  saveData({ profile, loggedIn: true, swipes });
   openApp("discover");
 }
 
 function logOut() {
-  saveData({ profile, loggedIn: false });
+  saveData({ profile, loggedIn: false, swipes });
   openStart();
 }
 
@@ -105,6 +117,7 @@ function deleteProfile() {
   if (!window.confirm("Delete your profile? You cannot undo this.")) return;
   deleteData();
   profile = null;
+  swipes = {};
   openStart();
 }
 
@@ -113,12 +126,14 @@ startAccountForm(saveAccount);
 startStudyForm(saveStudies);
 startPreferenceForm(savePreferences);
 startLocationForm(saveLocation);
+startSwipePage(saveSwipe);
 cancelButton.addEventListener("click", openStart);
 document.querySelector("#log-out").addEventListener("click", logOut);
 document.querySelector("#delete-profile").addEventListener("click", deleteProfile);
 
 if (loggedIn) {
   showAvatar(profile);
+  showSwipePage(profile, swipes);
   prepareProfileScreen();
   startNavigation();
 } else {

@@ -34,12 +34,26 @@
       <div id="start-known" class="buttons" hidden>
         <button type="button" id="continue-button"></button>
       </div>
+      <h2>Some of the students</h2>
+      <ul id="start-students" class="start-students"></ul>
       <p class="hint">There is no password: your profile is only saved in this browser.</p>
     </section>
 
     <section class="screen" id="screen-discover" hidden>
       <h1 tabindex="-1">Discover</h1>
-      <p class="placeholder">Study profiles to swipe will appear here.</p>
+      <div id="swipe-area" hidden>
+        <div id="swipe-card"></div>
+        <div class="swipe-buttons">
+          <button type="button" id="swipe-left"><svg class="icon" aria-hidden="true"><use href="assets/icons/icons.svg#x"></use></svg> Not for me</button>
+          <button type="button" id="swipe-right"><svg class="icon" aria-hidden="true"><use href="assets/icons/icons.svg#check"></use></svg> Study together</button>
+        </div>
+        <p class="hint swipe-hint">Drag the card, use the buttons, or press the left and right arrow keys.</p>
+      </div>
+      <div id="swipe-message" class="placeholder" hidden>
+        <p id="swipe-message-text"></p>
+        <a href="#profile">Go to your profile</a>
+      </div>
+      <p id="swipe-status" class="swipe-hint" role="status"></p>
     </section>
 
     <section class="screen" id="screen-matches" hidden>
@@ -335,6 +349,15 @@
       <p class="language-level"></p>
     </div>
   </template>
+
+  <dialog id="match-dialog" aria-labelledby="match-title">
+    <form method="dialog" class="match">
+      <h2 id="match-title">It is a match!</h2>
+      <img id="match-picture" src="data:," alt="" width="160" height="160">
+      <p id="match-text"></p>
+      <button>Keep swiping</button>
+    </form>
+  </dialog>
 
   <dialog id="crop-dialog" aria-labelledby="crop-title">
     <form method="dialog">

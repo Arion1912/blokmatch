@@ -78,6 +78,14 @@ export function getMomentId(dayId, partId) {
   return `${dayId}-${partId}`;
 }
 
+// The text of a study moment, for example "Monday evening".
+export function getMomentLabel(momentId) {
+  const [dayId, partId] = momentId.split("-");
+  const day = DAYS.find(({ id }) => id === dayId);
+  const part = DAY_PARTS.find(({ id }) => id === partId);
+  return `${day.label} ${part.label.toLowerCase()}`;
+}
+
 export const MOMENT_IDS = DAYS.flatMap((day) =>
   DAY_PARTS.map((part) => getMomentId(day.id, part.id))
 );

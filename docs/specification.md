@@ -1,6 +1,6 @@
 # Specification: Blokmatch
 
-Version 0.8, 30 December 2026.
+Version 0.9, 30 December 2026.
 
 ## 1. Goal and users
 
@@ -216,7 +216,9 @@ The score goes from 0 to 100. It is the sum of four parts.
 
 - Excluded students are not shown.
 - The highest score comes first. Equal scores are ordered by username, then by id.
-- A student you already swiped does not come back.
+- A student you already swiped does not come back. A match stays a match, also if you change your profile later.
+- If your profile is not complete, the page says which parts are missing.
+- The card explains the score: what you share, which habits clash, and the points of each part.
 - If nobody is left, the page says so and suggests a larger radius or more study moments.
 
 ### Rule 4: when it is a match
@@ -242,6 +244,7 @@ A session has a match, a date, a start and end time, a course, a place or app, a
 
 ## 6. Data
 
+- There are 30 fictional students, near libraries in Brussels and every province of Flanders. They have drawn portraits.
 - Everything is stored in `localStorage`, in this browser only.
 - On the first visit the start screen shows a few fictional students, and the demo profile is one click away.
 - If the stored data is damaged, the app starts again with the sample data and says so.
