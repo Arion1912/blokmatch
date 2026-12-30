@@ -1,6 +1,6 @@
 # Specification: Blokmatch
 
-Version 0.6, 30 December 2026.
+Version 0.7, 30 December 2026.
 
 Items marked **(proposal)** are not decided yet.
 
@@ -65,7 +65,7 @@ The user is a student of 18 or older, in secondary, higher or adult education in
 | Contact while studying | choice | required: call, text, or only when there is a question |
 | Availability | choice | 1 or more study moments |
 | Way of studying | choice | online, in person, or both |
-| Apps | choice, or "other app" typed | at least 1 if online is possible |
+| Apps | choice, or "other app" typed | 1 to 5 if online is possible, none twice, typed ones of 2 to 60 characters |
 | Home point, radius, places | map | required if in person is possible |
 
 **Choosing or typing:** what the app has to compare is a choice. What only a person reads is typed. The one exception is the title of a knowledge topic, because knowledge is too varied for a fixed list.
@@ -134,11 +134,17 @@ The user is a student of 18 or older, in secondary, higher or adult education in
 ### Location and privacy
 
 - The map uses Leaflet and OpenStreetMap, see [decision 0001](decisions/0001-map-library.md).
+- The study places are public libraries: 6 in Brussels, and 10 in each province of Flanders. Opening hours are not in the app.
 - The user picks a point on the map. The app never asks for an address.
+- The point stays in the user's own browser.
 - The home point is never shown on another profile, and neither is the distance to it.
-- The radius is a whole number from 1 to 50 km.
+- The radius is a whole number from 1 to 50 km. A new profile starts at 10 km.
+- Distances are in a straight line and rounded to 0.1 km, so the rule always fits the number that the user sees.
 - The user picks 1 to 5 study places from a list on the map. A place outside the user's own radius cannot be picked.
-- If the user moves the home point or makes the radius smaller, places that are now outside the radius are removed, and the app says so.
+- If the user moves the home point or makes the radius smaller, places that are now outside the radius are removed, and the app says which ones. With the slider this happens when the user lets go, not while dragging.
+- If there is no place inside the radius, the app names the nearest one and the radius that is needed. If that is more than 50 km, it asks for another point.
+- What does not fit the way of studying is not saved: no home point and places for online only, and no apps for in person only.
+- If the map does not load, the app says so. The rest of the app keeps working.
 
 ## 4. Matching rules
 
