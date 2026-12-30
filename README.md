@@ -30,6 +30,8 @@ You need a browser and a local web server. The app uses JavaScript modules, and 
 | `css/style.css` | the layout | |
 | `js/main.js` | starts the app | `js/navigation.js` |
 | `js/navigation.js` | shows one screen at a time | |
+| `AGENTS.md` | instructions for coding agents | |
+| `CLAUDE.md` | makes Claude Code read `AGENTS.md` | `AGENTS.md` |
 | `docs/specification.md` | what the app must do | |
 | `docs/decisions/` | why we chose something | |
 
