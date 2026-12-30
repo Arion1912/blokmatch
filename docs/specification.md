@@ -1,6 +1,6 @@
 # Specification: Blokmatch
 
-Version 0.5, 30 December 2026.
+Version 0.6, 30 December 2026.
 
 Items marked **(proposal)** are not decided yet.
 
@@ -40,10 +40,11 @@ The user is a student of 18 or older, in secondary, higher or adult education in
 | Field | Input | Rule |
 |---|---|---|
 | Username | typed | required, 3 to 20 characters: letters, digits, dot, hyphen and underscore |
-| Age | typed | required, whole number from 18 to 99 |
+| Age | slider | whole number from 18 to 99, with buttons for one year more or less |
+| I am 18 or older | checkbox | required |
 | Gender | choice | required, woman or man |
 | I want to study with | choice | everyone, only women, or only men |
-| Profile picture | file | optional, separate from the pictures below |
+| Profile picture | file | optional, separate from the pictures below. The user cuts a circle out of it |
 | Pictures | files | required, 4 to 6 |
 | Short bio | typed | optional, at most 200 characters |
 | School and campus | typed | required, at most 80 characters each |
@@ -57,7 +58,7 @@ The user is a student of 18 or older, in secondary, higher or adult education in
 | Knowledge: title | suggestion or typed | 0 to 8 topics, title of 2 to 60 characters |
 | For each topic: description | typed | optional, at most 300 characters |
 | For each topic: level | choice | low, medium or high |
-| Languages | choice for each language | Dutch, French and English: none, low, medium or high. At least one is medium or high |
+| Languages | slider for each language | Dutch, French and English: none, a little, medium, good or fluent. At least one is medium or better |
 | Goal | choice | required: share knowledge, study together, or focus on my own work |
 | Study difficulties | choice, or typed | 0 to 5, none twice, typed ones of 2 to 60 characters |
 | Habits | choice for each habit | "I need this", "this bothers me" or "no preference", which is the default |
@@ -77,6 +78,12 @@ The user is a student of 18 or older, in secondary, higher or adult education in
 
 **Shown on the card but not used in the score:** pictures, age, gender, bio, school, campus, level, year, exact programme, difficulties and contact while studying.
 
+### Saved profiles from an older version
+
+- A part that did not exist yet becomes empty (`null`).
+- "I am 18 or older" becomes yes, because the old form already refused ages under 18.
+- Old language levels change: "low" becomes "a little" and "high" becomes "good". "None" and "medium" stay.
+
 ### Start screen and account
 
 - There is no password. Without a server the app cannot keep a password safe. See [decision 0002](decisions/0002-everything-in-the-browser.md).
@@ -87,12 +94,20 @@ The user is a student of 18 or older, in secondary, higher or adult education in
 
 ### Age, gender and pictures
 
-- Someone younger than 18 cannot create a profile: 17 is refused, 18 is accepted. The app cannot check whether the age is true.
+- Someone younger than 18 cannot create a profile: 17 is refused, 18 is accepted. The slider starts at 18, so it cannot refuse anyone. That is why the user also confirms being 18 or older. The app cannot check whether this is true.
 - Age is only information for the other student. It excludes nobody and does not change the score.
 - "I want to study with" is not shown on the card.
 - A picture can show anything, it does not have to be a face. It makes a profile more personal, but it does not prove who someone is.
 - Pictures are JPEG, PNG or WebP, at most 10 MB each. The app makes them smaller before saving, because `localStorage` has little space. If they still do not fit, the app says so and keeps the old profile.
 - Pictures stay in this browser. The fictional students get drawn or AI-made pictures, never photos of real people.
+
+### Cutting out the profile picture
+
+- The user moves a circle over the picture and changes its size. The circle always stays inside the picture.
+- The largest circle is as wide as the shortest side of the picture. The smallest is 20% of that side.
+- The circle can also be moved with the arrow keys.
+- Only the part inside the circle is saved, not the original picture.
+- The profile picture is visible next to "Profile" on every page. Without a picture, the first letter of the username is there.
 
 ### Studies
 
@@ -131,7 +146,7 @@ The user is a student of 18 or older, in secondary, higher or adult education in
 
 A student is excluded if at least one of these is true:
 
-- **Language:** there is no language that both know at level medium or high.
+- **Language:** there is no language that both know at level medium or better.
 - **Time:** there is no shared study moment.
 - **Subject:** there is no shared field of study, no shared course, and neither can help the other.
 - **Way of studying:** there is no place that both can reach, and no shared online option.
@@ -152,7 +167,7 @@ Definitions:
 | Same field, no shared course | not excluded |
 | Same course, but no shared moment | excluded |
 | Both know English at level medium | not excluded |
-| A knows Dutch high and English low, B knows English high | excluded |
+| A knows Dutch fluent and English a little, B knows English fluent | excluded |
 | Place at 5.0 km, radiuses 5 km and 10 km | reachable |
 | Place at 5.1 km, radiuses 5 km and 10 km | not reachable |
 | No reachable place, but both use Discord and want online | not excluded |
