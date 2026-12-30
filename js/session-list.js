@@ -1,5 +1,6 @@
 // Shows sessions in a list, with buttons to edit and delete them.
 
+import { createIcon } from "./icons.js";
 import { getSpotLabel, toDate } from "./logic/session-rules.js";
 
 function formatDate(dateText) {
@@ -13,8 +14,16 @@ function createLine(tag, text) {
   return line;
 }
 
-function createButton(text, label, onClick) {
-  const button = createLine("button", text);
+function createIconLine(icon, text) {
+  const line = createLine("p", text);
+  line.className = "icon-line";
+  line.prepend(createIcon(icon));
+  return line;
+}
+
+function createButton(icon, text, label, onClick) {
+  const button = createLine("button", ` ${text}`);
+  button.prepend(createIcon(icon));
   button.type = "button";
   button.setAttribute("aria-label", label);
   button.addEventListener("click", onClick);
@@ -27,18 +36,22 @@ function createSessionItem(session, { getName, onEdit, onDelete }) {
   const buttons = document.createElement("div");
   buttons.className = "buttons";
   if (onEdit !== undefined) {
-    buttons.append(createButton("Edit", `Edit the session with ${name} on ${day}`, () => onEdit(session)));
+    buttons.append(createButton("pencil", "Edit", `Edit the session with ${name} on ${day}`, () => onEdit(session)));
   }
-  buttons.append(createButton("Delete", `Delete the session with ${name} on ${day}`, () => onDelete(session)));
+  const deleteLabel = `Delete the session with ${name} on ${day}`;
+  const deleteButton = createButton("trash-2", "Delete", deleteLabel, () => onDelete(session));
+  deleteButton.classList.add("danger");
+  buttons.append(deleteButton);
 
   const item = document.createElement("li");
   item.className = "row";
   item.append(
-    createLine("h3", `${day}, ${session.start} to ${session.end}`),
-    createLine("p", `${session.course} with ${name}`),
-    createLine("p", `Where: ${getSpotLabel(session.spot)}`)
+    createLine("h3", day),
+    createIconLine("clock", `${session.start} to ${session.end}`),
+    createIconLine("book-open", `${session.course} with ${name}`),
+    createIconLine("map-pin", getSpotLabel(session.spot))
   );
-  if (session.note !== "") item.append(createLine("p", session.note));
+  if (session.note !== "") item.append(createIconLine("pencil", session.note));
   item.append(buttons);
   return item;
 }

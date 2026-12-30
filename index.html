@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Blokmatch</title>
   <meta name="description" content="Find a study partner who fits your courses, habits and location.">
+  <meta name="theme-color" content="#335c49">
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="lib/leaflet/leaflet.css">
   <link rel="stylesheet" href="css/base.css">
@@ -22,29 +23,38 @@
 </head>
 <body>
   <header class="site-header">
-    <a class="logo" href="#discover">Blokmatch</a>
+    <a class="logo" href="#discover"><svg class="icon" aria-hidden="true"><use href="assets/icons/icons.svg#book-open"></use></svg> Blokmatch</a>
     <nav class="site-nav" aria-label="Main" hidden>
-      <a href="#discover">Discover</a>
-      <a href="#matches">Matches</a>
-      <a href="#sessions">Sessions</a>
-      <a href="#profile">Profile <span id="avatar" class="avatar"></span></a>
+      <a href="#discover"><svg class="icon" aria-hidden="true"><use href="assets/icons/icons.svg#compass"></use></svg> Discover</a>
+      <a href="#matches"><svg class="icon" aria-hidden="true"><use href="assets/icons/icons.svg#handshake"></use></svg> Matches</a>
+      <a href="#sessions"><svg class="icon" aria-hidden="true"><use href="assets/icons/icons.svg#calendar"></use></svg> Sessions</a>
+      <a href="#profile"><span id="avatar" class="avatar"></span> Profile</a>
     </nav>
   </header>
 
   <main>
     <section class="screen" id="screen-start" hidden>
-      <h1 tabindex="-1">Find your study partner</h1>
-      <p>Swipe on students who fit your courses, habits and location. Not a dating app.</p>
-      <p id="start-message" class="error" role="alert"></p>
-      <div id="start-new" class="buttons">
-        <button type="button" id="create-button">Create profile</button>
-        <button type="button" id="demo-button">Try the demo profile</button>
+      <div class="hero">
+        <h1 tabindex="-1">Find your study partner</h1>
+        <p>Swipe on students who fit your courses, habits and location. Not a dating app.</p>
+        <p id="start-message" class="error" role="alert"></p>
+        <div id="start-new" class="buttons">
+          <button type="button" id="create-button" class="primary">Create profile</button>
+          <button type="button" id="demo-button">Try the demo profile</button>
+        </div>
+        <div id="start-known" class="buttons" hidden>
+          <button type="button" id="continue-button" class="primary"></button>
+        </div>
       </div>
-      <div id="start-known" class="buttons" hidden>
-        <button type="button" id="continue-button"></button>
-      </div>
-      <h2>Some of the students</h2>
-      <ul id="start-students" class="start-students"></ul>
+      <ol class="steps">
+        <li><svg class="icon" aria-hidden="true"><use href="assets/icons/icons.svg#user"></use></svg><h2>1. Make your profile</h2><p>Tell what you study, how you study and when you are free.</p></li>
+        <li><svg class="icon" aria-hidden="true"><use href="assets/icons/icons.svg#compass"></use></svg><h2>2. Swipe on students</h2><p>The app shows who fits you, and explains why.</p></li>
+        <li><svg class="icon" aria-hidden="true"><use href="assets/icons/icons.svg#calendar"></use></svg><h2>3. Plan a session</h2><p>Meet your match in a library, or online in an app.</p></li>
+      </ol>
+      <section class="panel">
+        <h2>Some of the students</h2>
+        <ul id="start-students" class="start-students"></ul>
+      </section>
       <p class="hint">There is no password: your profile is only saved in this browser.</p>
     </section>
 
@@ -54,7 +64,7 @@
         <div id="swipe-card"></div>
         <div class="swipe-buttons">
           <button type="button" id="swipe-left"><svg class="icon" aria-hidden="true"><use href="assets/icons/icons.svg#x"></use></svg> Not for me</button>
-          <button type="button" id="swipe-right"><svg class="icon" aria-hidden="true"><use href="assets/icons/icons.svg#check"></use></svg> Study together</button>
+          <button type="button" id="swipe-right" class="primary"><svg class="icon" aria-hidden="true"><use href="assets/icons/icons.svg#check"></use></svg> Study together</button>
         </div>
         <p class="hint swipe-hint">Drag the card, use the buttons, or press the left and right arrow keys.</p>
       </div>
@@ -67,7 +77,7 @@
 
     <section class="screen" id="screen-matches" hidden>
       <h1 tabindex="-1">Matches</h1>
-      <section>
+      <section class="panel">
         <h2>Your matches</h2>
         <p id="matches-empty" class="placeholder">You have no matches yet. <a href="#discover">Discover students</a></p>
         <ul id="match-list" class="match-list"></ul>
@@ -75,19 +85,19 @@
       <div id="match-detail" class="match-detail" hidden>
         <section>
           <div class="buttons">
-            <button type="button" id="plan-session">Plan a session</button>
-            <button type="button" id="open-chat">Chat</button>
+            <button type="button" id="plan-session" class="primary"><svg class="icon" aria-hidden="true"><use href="assets/icons/icons.svg#calendar-plus"></use></svg> Plan a session</button>
+            <button type="button" id="open-chat"><svg class="icon" aria-hidden="true"><use href="assets/icons/icons.svg#message-circle"></use></svg> Chat</button>
           </div>
           <div id="match-card"></div>
         </section>
-        <section>
+        <section class="panel">
           <h2 id="chat-title">Chat</h2>
           <p class="hint">This is a demo: the replies are simulated, and nobody else reads your messages.</p>
           <ol id="chat-messages" class="messages" role="log" tabindex="0" aria-labelledby="chat-title"></ol>
           <form id="message-form" class="field" novalidate>
             <label for="message">Message</label>
             <input id="message" name="message" data-field="message" autocomplete="off" aria-describedby="message-error">
-            <button type="submit">Send</button>
+            <button type="submit"><svg class="icon" aria-hidden="true"><use href="assets/icons/icons.svg#send"></use></svg> Send</button>
             <p id="message-error" class="error"></p>
           </form>
           <details>
@@ -113,61 +123,61 @@
 
     <section class="screen" id="screen-sessions" hidden>
       <h1 tabindex="-1">Study sessions</h1>
-      <section>
+      <section class="panel">
         <h2>Planned sessions</h2>
         <p id="planned-empty" class="placeholder">You have no planned sessions.</p>
         <ul id="planned-sessions" class="rows"></ul>
       </section>
       <p id="session-status" role="status"></p>
       <p id="sessions-no-matches" class="placeholder">You need a match to plan a session. <a href="#discover">Discover students</a></p>
-      <section id="session-form-part" hidden>
+      <section id="session-form-part" class="panel" hidden>
         <h2 id="session-form-title">Plan a session</h2>
         <form id="session-form" novalidate>
           <div class="field">
-            <label for="session-match">With</label>
+            <label for="session-match"><svg class="icon" aria-hidden="true"><use href="assets/icons/icons.svg#user"></use></svg>With</label>
             <select id="session-match" name="match" data-field="session-match" aria-describedby="session-match-error session-moments"></select>
             <p id="session-match-error" class="error"></p>
             <p id="session-moments" class="hint"></p>
           </div>
           <div class="choices">
             <div class="field">
-              <label for="session-date">Date</label>
+              <label for="session-date"><svg class="icon" aria-hidden="true"><use href="assets/icons/icons.svg#calendar"></use></svg>Date</label>
               <input type="date" id="session-date" name="date" data-field="session-date" aria-describedby="session-date-error">
               <p id="session-date-error" class="error"></p>
             </div>
             <div class="field">
-              <label for="session-start">Start</label>
+              <label for="session-start"><svg class="icon" aria-hidden="true"><use href="assets/icons/icons.svg#clock"></use></svg>Start</label>
               <input type="time" id="session-start" name="start" data-field="session-start" aria-describedby="session-start-error">
               <p id="session-start-error" class="error"></p>
             </div>
             <div class="field">
-              <label for="session-end">End</label>
+              <label for="session-end"><svg class="icon" aria-hidden="true"><use href="assets/icons/icons.svg#clock"></use></svg>End</label>
               <input type="time" id="session-end" name="end" data-field="session-end" aria-describedby="session-end-error">
               <p id="session-end-error" class="error"></p>
             </div>
           </div>
           <div class="field">
-            <label for="session-course">Course</label>
+            <label for="session-course"><svg class="icon" aria-hidden="true"><use href="assets/icons/icons.svg#book-open"></use></svg>Course</label>
             <select id="session-course" name="course" data-field="session-course" aria-describedby="session-course-error"></select>
             <p id="session-course-error" class="error"></p>
           </div>
           <div class="field">
-            <label for="session-spot">Place or app</label>
+            <label for="session-spot"><svg class="icon" aria-hidden="true"><use href="assets/icons/icons.svg#map-pin"></use></svg>Place or app</label>
             <select id="session-spot" name="spot" data-field="session-spot" aria-describedby="session-spot-error"></select>
             <p id="session-spot-error" class="error"></p>
           </div>
           <div class="field">
-            <label for="session-note">Note (optional, at most 200 characters)</label>
+            <label for="session-note"><svg class="icon" aria-hidden="true"><use href="assets/icons/icons.svg#pencil"></use></svg>Note (optional, at most 200 characters)</label>
             <textarea id="session-note" name="note" rows="3" data-field="session-note" aria-describedby="session-note-error"></textarea>
             <p id="session-note-error" class="error"></p>
           </div>
           <div class="buttons">
-            <button type="submit">Save session</button>
+            <button type="submit" class="primary">Save session</button>
             <button type="button" id="cancel-session" hidden>Cancel</button>
           </div>
         </form>
       </section>
-      <section id="past-part" hidden>
+      <section id="past-part" class="panel" hidden>
         <h2>Past sessions</h2>
         <ul id="past-sessions" class="rows"></ul>
       </section>
@@ -175,7 +185,7 @@
 
     <section class="screen" id="screen-profile" hidden>
       <h1 tabindex="-1" id="profile-title">Your profile</h1>
-      <section>
+      <section class="panel">
         <h2>About you</h2>
         <p class="hint">This is a demo. Do not enter real personal data.</p>
         <form id="account-form" novalidate>
@@ -242,14 +252,14 @@
           </div>
 
           <div class="buttons">
-            <button type="submit" id="save-account">Save</button>
+            <button type="submit" id="save-account" class="primary">Save</button>
             <button type="button" id="cancel-create">Cancel</button>
           </div>
           <p id="account-status" role="status"></p>
         </form>
       </section>
       <div id="profile-next-steps">
-        <section>
+        <section class="panel">
           <h2>Your studies</h2>
           <form id="study-form" novalidate>
             <div class="field">
@@ -308,12 +318,12 @@
             <datalist id="course-suggestions"></datalist>
 
             <div class="buttons">
-              <button type="submit">Save studies</button>
+              <button type="submit" class="primary">Save studies</button>
             </div>
             <p id="study-status" role="status"></p>
           </form>
         </section>
-        <section>
+        <section class="panel">
           <h2>How you study</h2>
           <form id="preference-form" novalidate>
             <fieldset class="field" aria-describedby="languages-error">
@@ -364,12 +374,12 @@
             </div>
 
             <div class="buttons">
-              <button type="submit">Save preferences</button>
+              <button type="submit" class="primary">Save preferences</button>
             </div>
             <p id="preference-status" role="status"></p>
           </form>
         </section>
-        <section>
+        <section class="panel">
           <h2>Where you study</h2>
           <form id="location-form" novalidate>
             <div class="field">
@@ -414,14 +424,14 @@
             </div>
 
             <div class="buttons">
-              <button type="submit">Save study places</button>
+              <button type="submit" class="primary">Save study places</button>
             </div>
             <p id="location-status" role="status"></p>
           </form>
         </section>
         <div class="buttons">
           <button type="button" id="log-out">Log out</button>
-          <button type="button" id="delete-profile">Delete profile</button>
+          <button type="button" id="delete-profile" class="danger"><svg class="icon" aria-hidden="true"><use href="assets/icons/icons.svg#trash-2"></use></svg> Delete profile</button>
         </div>
       </div>
     </section>
@@ -450,7 +460,7 @@
       <p id="match-text"></p>
       <div class="buttons">
         <button value="">Keep swiping</button>
-        <button value="matches">See my matches</button>
+        <button value="matches" class="primary">See my matches</button>
       </div>
     </form>
   </dialog>
@@ -465,7 +475,7 @@
       <label for="crop-size">Size of the circle</label>
       <input type="range" id="crop-size" step="any">
       <div class="buttons">
-        <button value="use">Use this part</button>
+        <button value="use" class="primary">Use this part</button>
         <button value="cancel">Cancel</button>
       </div>
     </form>

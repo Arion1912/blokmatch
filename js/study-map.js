@@ -8,7 +8,7 @@ const START_ZOOM = 8;
 const TILES = "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
 const CREDITS = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
 
-const COLORS = { home: "#c8553d", chosen: "#2f5d62", near: "#8ec3b0", far: "#999999" };
+const COLORS = { home: "#c8553d", chosen: "#335c49", near: "#7d9b84", far: "#999999" };
 
 const container = document.querySelector("#study-map");
 

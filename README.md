@@ -60,7 +60,7 @@ This runs all files in `tests/` with `node:test`, the test tool that is part of 
 | `js/chat.js` | the chat with one match | `js/form-fields.js`, `js/logic/chat-rules.js`, `js/logic/location-rules.js` |
 | `js/sessions-page.js` | the Sessions screen | `js/session-form.js`, `js/session-list.js`, `js/students.js`, `js/logic/ranking.js`, `js/logic/session-rules.js` |
 | `js/session-form.js` | the form to plan or edit a session | `js/form-fields.js`, `js/logic/session-rules.js` |
-| `js/session-list.js` | shows sessions in a list | `js/logic/session-rules.js` |
+| `js/session-list.js` | shows sessions in a list | `js/icons.js`, `js/logic/session-rules.js` |
 | `js/student-card.js` | makes the card of a student | `js/icons.js`, `js/logic/reasons.js`, `js/logic/score.js`, `js/logic/study-options.js` |
 | `js/card-drag.js` | drags a card with a finger or a mouse | |
 | `js/account-form.js` | the form for the account | `js/age-slider.js`, `js/picture-fields.js`, `js/crop-dialog.js`, `js/form-fields.js`, `js/logic/account-rules.js` |

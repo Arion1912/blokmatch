@@ -1,7 +1,75 @@
+/* The first screen. */
+
+.hero {
+  margin-bottom: 1.5rem;
+  padding: 2.5rem 1.25rem;
+  border-radius: 1.5rem;
+  background: var(--green);
+  color: white;
+  text-align: center;
+}
+
+.hero h1 {
+  margin: 0;
+  color: var(--yellow);
+  font-size: clamp(2rem, 7vw, 3rem);
+}
+
+.hero p {
+  max-width: 34rem;
+  margin: 1rem auto;
+  font-size: 1.125rem;
+}
+
+.hero .buttons {
+  justify-content: center;
+}
+
+.hero .error {
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  background: white;
+}
+
+.hero :focus-visible {
+  outline-color: white;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 1rem;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.steps li {
+  padding: 1.25rem;
+  border-radius: var(--radius);
+  background: var(--pastel);
+}
+
+.steps .icon {
+  width: 2rem;
+  height: 2rem;
+}
+
+.steps h2 {
+  margin: 0.25rem 0;
+  font-size: 1.125rem;
+}
+
+.steps p {
+  margin: 0;
+}
+
 .start-students {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 1rem;
+  margin: 0;
   padding: 0;
   list-style: none;
 }

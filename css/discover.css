@@ -1,5 +1,9 @@
 /* Discover */
 
+#screen-discover h1 {
+  text-align: center;
+}
+
 /* A card that leaves does not make the page wider. */
 #screen-discover {
   overflow-x: clip;
@@ -10,10 +14,21 @@
   margin: 0 auto;
 }
 
+#swipe-card .student-card {
+  animation: show-card 0.25s ease-out;
+}
+
+@keyframes show-card {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+}
+
 /* Sticky: a card can be longer than the screen, and the buttons stay in view. */
 .swipe-buttons {
   position: sticky;
-  bottom: 0.75rem;
+  bottom: calc(var(--bottom-bar) + 0.75rem);
   display: flex;
   justify-content: center;
   gap: 0.75rem;
@@ -23,23 +38,14 @@
 
 .swipe-buttons button {
   flex: 1;
-  border: 2px solid var(--accent);
-  border-radius: 1.5rem;
-  background: white;
-  font-weight: 700;
+  padding: 0.5rem 0.25rem;
+  box-shadow: var(--shadow);
+  white-space: nowrap;
 }
 
 .swipe-buttons .icon {
-  vertical-align: middle;
-}
-
-#swipe-right {
-  background: var(--accent);
-  color: white;
-}
-
-#swipe-right .icon {
-  stroke: white;
+  width: 1.25rem;
+  height: 1.25rem;
 }
 
 .swipe-hint {
@@ -48,12 +54,13 @@
 
 #match-dialog {
   width: min(22rem, calc(100% - 2rem));
-  border: 0;
-  border-radius: 1.25rem;
+  padding: 1.5rem;
 }
 
-#match-dialog::backdrop {
-  background: rgb(0 0 0 / 0.6);
+#match-title {
+  margin-top: 0;
+  color: var(--green);
+  font-size: 1.75rem;
 }
 
 .match {
@@ -68,21 +75,14 @@
   border-radius: 50%;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  #match-dialog[open] {
-    animation: appear 0.3s ease-out;
-  }
+/* The second number is larger than 1, so the dialog jumps a little too far first. */
+#match-dialog[open] {
+  animation: jump-open 0.45s cubic-bezier(0.3, 1.6, 0.6, 1);
 }
 
-@keyframes appear {
+@keyframes jump-open {
   from {
     opacity: 0;
-    transform: scale(0.8);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .student-card {
-    transition: none;
+    transform: scale(0.6);
   }
 }

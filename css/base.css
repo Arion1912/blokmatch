@@ -1,13 +1,32 @@
-/* Basic layout only. Colours and fonts are chosen in the design phase. */
+/* Colours, text and what every screen uses. */
 
 :root {
-  --accent: #2f5d62;
-  --accent-soft: #e3eeec;
-  --line: #cccccc;
+  /* The colours of Blokmatch, chosen by the author. */
+  --green: #335c49;
+  --sage: #7d9b84;
+  --yellow: #e8b23a;
+  --pastel: #f5e6bc;
+  --paper: #f9f6ee;
+  --ink: #262a28;
+
+  /* Extra tints that go with them. */
+  --sage-soft: #e6ede6;
+  --line: #ddd8c8;
+  --line-strong: #6b7f70;
+  --danger: #a3261f;
+
+  --radius: 1rem;
+  --shadow: 0 2px 10px rgb(38 42 40 / 0.08);
+  /* The space that the navigation takes at the bottom of a small screen. */
+  --bottom-bar: 0rem;
 }
 
 * {
   box-sizing: border-box;
+}
+
+html {
+  scroll-padding: 1rem 0 calc(var(--bottom-bar) + 1rem);
 }
 
 body {
@@ -15,13 +34,118 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  background: var(--paper);
+  color: var(--ink);
   font-family: system-ui, sans-serif;
   line-height: 1.5;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.25;
+}
+
+h1 {
+  color: var(--green);
+}
+
+a {
+  color: var(--green);
+}
+
+:focus-visible {
+  outline: 3px solid var(--green);
+  outline-offset: 2px;
 }
 
 /* Also hides elements that get another display below. */
 [hidden] {
   display: none !important;
+}
+
+.icon {
+  width: 1.5rem;
+  height: 1.5rem;
+  flex: none;
+  fill: none;
+  stroke: var(--green);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.icon-line {
+  display: flex;
+  gap: 0.625rem;
+  margin: 0.375rem 0;
+}
+
+.row h3 {
+  margin: 0 0 0.5rem;
+}
+
+/* A part of a screen in its own frame. */
+.panel {
+  margin-bottom: 1.5rem;
+  padding: 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: white;
+  box-shadow: var(--shadow);
+}
+
+.panel > h2:first-child {
+  margin-top: 0;
+}
+
+.rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  margin-bottom: 1rem;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+  overflow-wrap: anywhere;
+}
+
+.panel > .rows > :last-child {
+  margin-bottom: 0;
+}
+
+.placeholder {
+  padding: 2rem 1rem;
+  border: 2px dashed var(--sage);
+  border-radius: var(--radius);
+  text-align: center;
+}
+
+.hint {
+  font-size: 0.875rem;
+}
+
+/* A message about what just happened looks like a sticky note. */
+[role="status"]:not(:empty) {
+  padding: 0.625rem 1rem;
+  border-left: 4px solid var(--yellow);
+  border-radius: 0.5rem;
+  background: var(--pastel);
+}
+
+dialog {
+  border: 0;
+  border-radius: 1.25rem;
+  background: white;
+  color: var(--ink);
+}
+
+dialog::backdrop {
+  background: rgb(38 42 40 / 0.65);
 }
 
 /* Only for screen readers. */
@@ -31,4 +155,15 @@ body {
   height: 1px;
   overflow: hidden;
   clip-path: inset(50%);
+}
+
+/* Some people get sick from movement and turn it off on their device. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after,
+  *::backdrop {
+    animation: none !important;
+    transition: none !important;
+  }
 }

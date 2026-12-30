@@ -15,14 +15,15 @@
   padding: 0.75rem 0.5rem;
   border: 2px solid var(--line);
   border-radius: 1rem;
-  background: white;
+  color: var(--ink);
   font-size: 0.875rem;
+  font-weight: 400;
   overflow-wrap: anywhere;
 }
 
 .match-list button[aria-pressed="true"] {
-  border-color: var(--accent);
-  background: var(--accent-soft);
+  border-color: var(--green);
+  background: var(--sage-soft);
   font-weight: 700;
 }
 
@@ -36,8 +37,24 @@
 .match-detail {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr));
-  gap: 0 2rem;
+  align-items: start;
+  gap: 1.5rem 2rem;
   margin-top: 1rem;
+}
+
+#message-form {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0 0.5rem;
+}
+
+#message-form label,
+#message-form .error {
+  grid-column: 1 / -1;
+}
+
+#message-form input {
+  width: 100%;
 }
 
 .messages {
@@ -51,6 +68,7 @@
   overflow-y: auto;
   border: 1px solid var(--line);
   border-radius: 1rem;
+  background: var(--paper);
   list-style: none;
 }
 
@@ -59,12 +77,12 @@
   max-width: 85%;
   padding: 0.5rem 0.875rem;
   border-radius: 1rem;
-  background: var(--accent-soft);
+  background: var(--sage-soft);
   overflow-wrap: anywhere;
 }
 
 .from-me {
   align-self: flex-end;
-  background: var(--accent);
+  background: var(--green);
   color: white;
 }
