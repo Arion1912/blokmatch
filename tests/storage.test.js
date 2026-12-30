@@ -9,6 +9,16 @@ const profile = {
   studyWith: "everyone",
   profilePicture: null,
   pictures: ["1", "2", "3", "4"],
+  studies: {
+    level: "master",
+    year: "year-1",
+    field: "health",
+    school: "Example University",
+    campus: "Ghent",
+    programme: "Medicine",
+    courses: [{ name: "Anatomy", needsHelp: true, chapters: null }],
+    knowledge: [],
+  },
 };
 
 // Behaves like localStorage, but lives only in memory.
@@ -31,6 +41,19 @@ test("saved data comes back", () => {
   assert.deepEqual(loadData(storage), { profile, loggedIn: true, damaged: false });
 });
 
+test("a profile without studies is valid", () => {
+  const storage = fakeStorage();
+  saveData({ profile: { ...profile, studies: null }, loggedIn: true }, storage);
+  assert.equal(loadData(storage).damaged, false);
+});
+
+test("a profile from before the studies part gets studies: null", () => {
+  const { studies, ...oldProfile } = profile;
+  const { profile: loaded, damaged } = loadData(fakeStorage(JSON.stringify({ profile: oldProfile, loggedIn: true })));
+  assert.equal(damaged, false);
+  assert.equal(loaded.studies, null);
+});
+
 test("damaged data gives no profile and says so", () => {
   const damagedTexts = [
     "no json",
@@ -41,6 +64,9 @@ test("damaged data gives no profile and says so", () => {
     JSON.stringify({ profile: { ...profile, age: 20 }, loggedIn: true }),
     JSON.stringify({ profile: { ...profile, pictures: "1234" }, loggedIn: true }),
     JSON.stringify({ profile: { ...profile, pictures: [1, 2, 3, 4] }, loggedIn: true }),
+    JSON.stringify({ profile: { ...profile, studies: {} }, loggedIn: true }),
+    JSON.stringify({ profile: { ...profile, studies: { ...profile.studies, courses: "x" } }, loggedIn: true }),
+    JSON.stringify({ profile: { ...profile, studies: { ...profile.studies, knowledge: [null] } }, loggedIn: true }),
   ];
   for (const text of damagedTexts) {
     const expected = { profile: null, loggedIn: false, damaged: true };

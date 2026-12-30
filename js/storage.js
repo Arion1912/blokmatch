@@ -2,6 +2,7 @@
 // The storage is a parameter, so that tests can use a fake one.
 
 import { findAccountErrors } from "./logic/account-rules.js";
+import { findStudyErrors } from "./logic/study-rules.js";
 
 const KEY = "blokmatch";
 
@@ -9,15 +10,17 @@ function emptyData() {
   return { profile: null, loggedIn: false };
 }
 
+// Wrong types can make a rule throw an error. loadData catches that.
 function isProfile(profile) {
-  const { username, age, profilePicture, pictures } = profile;
+  const { username, age, profilePicture, pictures, studies } = profile;
   const hasRightTypes =
     typeof username === "string" &&
     typeof age === "string" &&
     (profilePicture === null || typeof profilePicture === "string") &&
     Array.isArray(pictures) &&
     pictures.every((picture) => typeof picture === "string");
-  return hasRightTypes && Object.keys(findAccountErrors(profile)).length === 0;
+  const hasRightStudies = studies === null || Object.keys(findStudyErrors(studies)).length === 0;
+  return hasRightTypes && hasRightStudies && Object.keys(findAccountErrors(profile)).length === 0;
 }
 
 // Returns the saved data. If it is damaged, returns empty data and damaged: true.
@@ -26,12 +29,14 @@ export function loadData(storage = window.localStorage) {
   if (text === null) return { ...emptyData(), damaged: false };
 
   try {
-    const { profile, loggedIn } = JSON.parse(text);
+    const { profile: savedProfile, loggedIn } = JSON.parse(text);
+    // Profiles from before the studies part have no studies yet.
+    const profile = { studies: null, ...savedProfile };
     if (isProfile(profile) && typeof loggedIn === "boolean") {
       return { profile, loggedIn, damaged: false };
     }
   } catch {
-    // The text is not JSON, or it holds no profile: treated as damaged below.
+    // The text is not JSON, or the profile has wrong types: treated as damaged below.
   }
   return { ...emptyData(), damaged: true };
 }
