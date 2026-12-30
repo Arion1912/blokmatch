@@ -1,8 +1,6 @@
 # Specification: Blokmatch
 
-Version 0.7, 30 December 2026.
-
-Items marked **(proposal)** are not decided yet.
+Version 0.8, 30 December 2026.
 
 ## 1. Goal and users
 
@@ -162,7 +160,7 @@ Definitions:
 
 - **Same course:** the names are equal after removing spaces at the start and end, and ignoring capitals.
 - **Can help:** student A can help student B if B needs help with a course that matches a knowledge topic of A at level medium or high, and A's goal is not "focus on my own work".
-- **Matching titles:** the app compares the title of A's topic with the name of B's course. It ignores capitals and spaces at the start and end. It counts the largest number of characters, spaces included, that appear in both titles in the same order. That number divided by the length of the longest title is the similarity. At 80% or more, the titles match **(proposal for the limit)**. The description is only for people to read.
+- **Matching titles:** the app compares the title of A's topic with the name of B's course. It ignores capitals and spaces at the start and end. It counts the largest number of characters, spaces included, that appear in both titles in the same order. That number divided by the length of the longest title is the similarity. At 80% or more, the titles match. The description is only for people to read.
 - **Reachable place:** both want to study in person, at least one of them picked the place, and it lies inside both radiuses. A distance exactly equal to the radius counts as inside. Distance is measured in a straight line.
 - **Shared online option:** both want to study online and have at least one app in common.
 - **Gender preference:** "everyone" fits every gender. "Only women" fits only women, and "only men" fits only men.
@@ -188,8 +186,9 @@ Definitions:
 | Statistics | Statics | 7 of 10 | 70% | no |
 | Java | JavaScript | 4 of 10 | 40% | no |
 | Mathematics | Math | 4 of 11 | 36% | no |
+| Microeconomics | Macroeconomics | 13 of 14 | 93% | yes |
 
-The last row is a known limit: abbreviations do not match.
+The last two rows are known limits: abbreviations do not match, and different courses with almost the same name do.
 
 ### Rule 2: the score
 
