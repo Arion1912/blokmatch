@@ -16,7 +16,7 @@ const neutralHabits = {
 // Valid preferences. Each test changes only the field it is about.
 function preferences(changes = {}) {
   return {
-    languages: { dutch: "high", french: "low", english: "medium" },
+    languages: { dutch: "fluent", french: "little", english: "medium" },
     goal: "study-together",
     difficulties: ["procrastination"],
     habits: neutralHabits,
@@ -41,17 +41,17 @@ test("complete preferences have no errors", () => {
 
 test("languages: one at medium is enough, only low or none is not", () => {
   assertValid({ languages: { dutch: "none", french: "none", english: "medium" } });
-  assertOnlyError("languages", { languages: { dutch: "low", french: "low", english: "low" } });
+  assertOnlyError("languages", { languages: { dutch: "little", french: "little", english: "little" } });
   assertOnlyError("languages", { languages: { dutch: "none", french: "none", english: "none" } });
 });
 
 test("languages: a missing or unknown level is refused", () => {
-  assertOnlyError("languages", { languages: { dutch: "high" } });
-  assertOnlyError("languages", { languages: { dutch: "high", french: "none", english: "native" } });
+  assertOnlyError("languages", { languages: { dutch: "good" } });
+  assertOnlyError("languages", { languages: { dutch: "good", french: "none", english: "native" } });
 });
 
 test("a good level is medium or high", () => {
-  assert.deepEqual(["none", "low", "medium", "high"].map(isGoodLevel), [false, false, true, true]);
+  assert.deepEqual(["none", "little", "medium", "good", "fluent"].map(isGoodLevel), [false, false, true, true, true]);
 });
 
 test("goal and contact must be chosen", () => {

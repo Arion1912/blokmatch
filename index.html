@@ -208,8 +208,8 @@
           <form id="preference-form" novalidate>
             <fieldset class="field" aria-describedby="languages-error">
               <legend>Languages</legend>
-              <p class="hint">You only see students who share a language with you at medium or high.</p>
-              <div id="language-choices" class="choices"></div>
+              <p class="hint">You only see students who share a language with you at medium or better.</p>
+              <div id="language-choices" class="languages"></div>
               <p id="languages-error" class="error"></p>
             </fieldset>
 
@@ -270,6 +270,22 @@
       </div>
     </section>
   </main>
+
+  <template id="language-slider">
+    <div class="language">
+      <p class="language-title"><img src="" alt="" width="36" height="24"> <span class="language-name"></span></p>
+      <input type="range" min="0" step="1" aria-describedby="languages-error">
+      <svg class="face" viewBox="0 0 64 64" aria-hidden="true">
+        <circle class="face-skin" cx="32" cy="32" r="29"/>
+        <g class="face-blush"><ellipse cx="15" cy="38" rx="6" ry="4"/><ellipse cx="49" cy="38" rx="6" ry="4"/></g>
+        <g class="face-eyes"><circle cx="22" cy="27" r="3.5"/><circle cx="42" cy="27" r="3.5"/></g>
+        <path class="face-brow face-brow-left" d="M16 18h11"/>
+        <path class="face-brow face-brow-right" d="M37 18h11"/>
+        <path class="face-mouth" d="M19 43q13 14 26 0"/>
+      </svg>
+      <p class="language-level"></p>
+    </div>
+  </template>
 
   <dialog id="crop-dialog" aria-labelledby="crop-title">
     <form method="dialog">

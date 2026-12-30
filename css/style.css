@@ -185,6 +185,93 @@ input[type="range"] {
   text-align: center;
 }
 
+/* Languages: a flag, a slider and a face. --mood goes from -1 to 1. */
+
+.languages {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 1rem;
+}
+
+.language {
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  text-align: center;
+}
+
+.language input {
+  width: 100%;
+}
+
+.language-title,
+.language-level {
+  margin: 0;
+  font-weight: 700;
+}
+
+.language-title img {
+  border-radius: 0.25rem;
+  box-shadow: 0 0 0 1px var(--line);
+  vertical-align: middle;
+}
+
+.face {
+  display: block;
+  width: 4.5rem;
+  margin: 0.25rem auto;
+}
+
+.face * {
+  transition: transform 0.4s ease, opacity 0.4s ease;
+}
+
+.face-skin {
+  fill: #ffd45e;
+}
+
+.face-eyes {
+  fill: #3b2a1a;
+  transform: translateY(calc((1 - var(--mood)) * 2px));
+}
+
+/* The cheeks are red when the user is embarrassed. */
+.face-blush {
+  fill: #f0523d;
+  opacity: calc(0.4 - var(--mood) * 0.4);
+}
+
+.face-brow,
+.face-mouth {
+  fill: none;
+  stroke: #3b2a1a;
+  stroke-width: 3;
+  stroke-linecap: round;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.face-brow-left {
+  transform: rotate(calc((var(--mood) - 1) * 10deg));
+}
+
+.face-brow-right {
+  transform: rotate(calc((1 - var(--mood)) * 10deg));
+}
+
+/* Turning the curve upside down makes a sad mouth. At 0 the mouth would disappear,
+   so the middle level gets a small smile. */
+.face-mouth {
+  vector-effect: non-scaling-stroke;
+  transform: scaleY(calc(var(--mood) * 0.8 + 0.2));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .face * {
+    transition: none;
+  }
+}
+
 /* Several small fields next to each other, if there is room. */
 .choices {
   display: grid;

@@ -6,11 +6,13 @@ export const LANGUAGES = [
   { id: "english", label: "English" },
 ];
 
+// From low to high: the sliders use this order.
 export const LANGUAGE_LEVELS = [
   { id: "none", label: "None" },
-  { id: "low", label: "Low" },
+  { id: "little", label: "A little" },
   { id: "medium", label: "Medium" },
-  { id: "high", label: "High" },
+  { id: "good", label: "Good" },
+  { id: "fluent", label: "Fluent" },
 ];
 
 export const GOALS = [

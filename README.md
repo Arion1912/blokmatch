@@ -39,6 +39,7 @@ This runs all files in `tests/` with `node:test`, the test tool that is part of 
 | `index.html` | the screens and their sections | `css/style.css`, `js/main.js` |
 | `css/style.css` | the layout | |
 | `assets/demo/` | drawings for the demo profile | |
+| `assets/flags/` | flags for the languages | |
 | `js/main.js` | starts the app and connects its parts | `js/navigation.js`, `js/start-screen.js`, `js/avatar.js`, the three forms, `js/demo-profile.js`, `js/storage.js` |
 | `js/navigation.js` | shows one screen at a time | |
 | `js/start-screen.js` | the buttons on the start screen | |
@@ -50,7 +51,8 @@ This runs all files in `tests/` with `node:test`, the test tool that is part of 
 | `js/study-form.js` | the form for the studies | `js/course-list.js`, `js/knowledge-list.js`, `js/form-fields.js`, `js/logic/study-options.js`, `js/logic/study-rules.js` |
 | `js/course-list.js` | the courses in the studies form | `js/row-list.js`, `js/form-fields.js`, `js/logic/study-rules.js` |
 | `js/knowledge-list.js` | the knowledge topics in the studies form | `js/row-list.js`, `js/form-fields.js`, `js/logic/study-options.js`, `js/logic/study-rules.js` |
-| `js/preference-form.js` | the form for how you study | `js/difficulty-list.js`, `js/moment-table.js`, `js/form-fields.js`, `js/logic/preference-options.js`, `js/logic/preference-rules.js` |
+| `js/preference-form.js` | the form for how you study | `js/language-sliders.js`, `js/difficulty-list.js`, `js/moment-table.js`, `js/form-fields.js`, `js/logic/preference-options.js`, `js/logic/preference-rules.js` |
+| `js/language-sliders.js` | the language sliders with a flag and a face | `assets/flags/`, `js/logic/preference-options.js` |
 | `js/difficulty-list.js` | the typed difficulties in the preferences form | `js/row-list.js`, `js/form-fields.js`, `js/logic/checks.js`, `js/logic/preference-rules.js` |
 | `js/moment-table.js` | the table with study moments | `js/logic/preference-options.js` |
 | `js/row-list.js` | a list in a form where rows can be added and removed | |
@@ -80,7 +82,7 @@ Blokmatch is a demo that runs completely in the browser. All other students in t
 
 ## Sources
 
-- The drawings in `assets/demo/` were made for this project with AI (Claude Opus 5.6). They fall under the license of this project.
+- The drawings in `assets/demo/`, the flags in `assets/flags/` and the face in `index.html` were made for this project with AI (Claude Opus 5.6). They fall under the license of this project.
 
 No libraries are used yet.
 

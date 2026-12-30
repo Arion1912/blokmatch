@@ -29,7 +29,7 @@ export const demoProfile = {
     ],
   },
   preferences: {
-    languages: { dutch: "high", french: "medium", english: "medium" },
+    languages: { dutch: "fluent", french: "medium", english: "good" },
     goal: "study-together",
     difficulties: ["procrastination", "Reading long texts"],
     habits: {

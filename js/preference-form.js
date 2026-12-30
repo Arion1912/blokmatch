@@ -2,14 +2,13 @@
 
 import { difficultyList } from "./difficulty-list.js";
 import { createField, fillSelect, showFieldError } from "./form-fields.js";
+import { createLanguageSliders, fillLanguages, readLanguages } from "./language-sliders.js";
 import {
   CONTACT_CHOICES,
   DIFFICULTIES,
   GOALS,
   HABITS,
   HABIT_CHOICES,
-  LANGUAGES,
-  LANGUAGE_LEVELS,
   SILENCE_HABITS,
 } from "./logic/preference-options.js";
 import { findPreferenceErrors } from "./logic/preference-rules.js";
@@ -22,29 +21,29 @@ const status = document.querySelector("#preference-status");
 const difficultyChoices = document.querySelector("#difficulty-choices");
 const { goal, contact, bio } = form.elements;
 
-// Makes a select for each item, for example one for each language.
-// Returns an object with the selects, by the id of the item.
-function createSelects(items, choices, container, fieldName) {
-  const selects = {};
-  for (const { id, label } of items) {
+// The select of each habit, by the id of the habit.
+const habitSelects = {};
+
+function createHabitSelects() {
+  for (const { id, label } of HABITS) {
     const select = document.createElement("select");
-    select.replaceChildren(...choices.map((choice) => new Option(choice.label, choice.id)));
-    selects[id] = select;
-    container.append(createField(label, select).element);
+    select.append(...HABIT_CHOICES.map((choice) => new Option(choice.label, choice.id)));
+    habitSelects[id] = select;
+    document.querySelector("#habit-choices").append(createField(label, select).element);
   }
-  selects[items[0].id].dataset.field = fieldName;
-  return selects;
+  // The message about the habits belongs to the first select.
+  habitSelects[HABITS[0].id].dataset.field = "habits";
 }
 
-// Without a saved value, a select gets its first choice: "None" or "No preference".
-function fillSelects(selects, choices, values) {
-  for (const [id, select] of Object.entries(selects)) {
-    select.value = values?.[id] ?? choices[0].id;
+// Without a saved value, a habit gets the first choice: "No preference".
+function fillHabits(habits) {
+  for (const [id, select] of Object.entries(habitSelects)) {
+    select.value = habits?.[id] ?? HABIT_CHOICES[0].id;
   }
 }
 
-function readSelects(selects) {
-  return Object.fromEntries(Object.entries(selects).map(([id, select]) => [id, select.value]));
+function readHabits() {
+  return Object.fromEntries(Object.entries(habitSelects).map(([id, select]) => [id, select.value]));
 }
 
 function createDifficultyChoices() {
@@ -71,19 +70,6 @@ function readDifficulties() {
   return [...checked.map((checkbox) => checkbox.value), ...difficultyList.read()];
 }
 
-const languageSelects = createSelects(
-  LANGUAGES,
-  LANGUAGE_LEVELS,
-  document.querySelector("#language-choices"),
-  "languages"
-);
-const habitSelects = createSelects(
-  HABITS,
-  HABIT_CHOICES,
-  document.querySelector("#habit-choices"),
-  "habits"
-);
-
 function chooseSilence() {
   for (const id of SILENCE_HABITS) {
     habitSelects[id].value = "bothers";
@@ -98,10 +84,10 @@ function showErrors(errors) {
 
 function readPreferences() {
   return {
-    languages: readSelects(languageSelects),
+    languages: readLanguages(),
     goal: goal.value,
     difficulties: readDifficulties(),
-    habits: readSelects(habitSelects),
+    habits: readHabits(),
     contact: contact.value,
     moments: readMoments(),
     bio: bio.value.trim(),
@@ -110,10 +96,10 @@ function readPreferences() {
 
 // Fills the form with saved preferences, or makes it empty if there are none.
 export function fillPreferenceForm(preferences) {
-  fillSelects(languageSelects, LANGUAGE_LEVELS, preferences?.languages);
+  fillLanguages(preferences?.languages);
   fillSelect(goal, GOALS, preferences?.goal ?? "", "Choose a goal");
   fillDifficulties(preferences?.difficulties ?? []);
-  fillSelects(habitSelects, HABIT_CHOICES, preferences?.habits);
+  fillHabits(preferences?.habits);
   fillSelect(contact, CONTACT_CHOICES, preferences?.contact ?? "", "Choose the contact");
   fillMoments(preferences?.moments ?? []);
   bio.value = preferences?.bio ?? "";
@@ -127,7 +113,9 @@ export function showPreferenceStatus(text) {
 
 // onSave gets the preferences, only if everything in them is right.
 export function startPreferenceForm(onSave) {
+  createLanguageSliders();
   createDifficultyChoices();
+  createHabitSelects();
   createMomentTable();
   document.querySelector("#choose-silence").addEventListener("click", chooseSilence);
   form.addEventListener("submit", (event) => {

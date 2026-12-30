@@ -15,10 +15,11 @@ import {
 
 export const MAX_DIFFICULTIES = 5;
 const MAX_BIO_LENGTH = 200;
+const GOOD_LEVELS = ["medium", "good", "fluent"];
 
 // Only from this level can two students study in a language.
 export function isGoodLevel(level) {
-  return level === "medium" || level === "high";
+  return GOOD_LEVELS.includes(level);
 }
 
 function checkLanguages(languages) {
@@ -27,7 +28,7 @@ function checkLanguages(languages) {
     if (problem !== null) return problem;
   }
   const hasGoodLanguage = LANGUAGES.some(({ id }) => isGoodLevel(languages[id]));
-  return hasGoodLanguage ? null : "Choose medium or high for at least 1 language.";
+  return hasGoodLanguage ? null : "Choose medium or better for at least 1 language.";
 }
 
 // A difficulty is the id of a fixed choice, or text that the user typed.
