@@ -8,10 +8,29 @@ I am building it as a portfolio project for the course AI in Programming.
 
 ## Status
 
-The project has just started. There is a first specification, but no app yet.
+The screens and the navigation are there, but they are still empty.
 
 - Online version: not available yet
 - Specification: [docs/specification.md](docs/specification.md)
+
+## Start the project
+
+You need a browser and a local web server. The app uses JavaScript modules, and those do not work if you open `index.html` directly from a folder.
+
+1. Clone the repository: `git clone https://github.com/Arion1912/blokmatch.git`
+2. Open the folder in Visual Studio Code.
+3. Install the extension Live Server, right-click `index.html` and choose "Open with Live Server".
+
+## Project map
+
+| File | Task | Uses |
+|---|---|---|
+| `index.html` | the screens and their sections | `css/style.css`, `js/main.js` |
+| `css/style.css` | the layout | |
+| `js/main.js` | starts the app | `js/navigation.js` |
+| `js/navigation.js` | shows one screen at a time | |
+| `docs/specification.md` | what the app must do | |
+| `docs/decisions/` | why we chose something | |
 
 ## Good to know
 
@@ -23,7 +42,7 @@ No libraries or assets are used yet.
 
 ## AI use
 
-I build this project with an agent: Claude Code (agent harness) with Claude Opus 5.6 (model). The idea and the decisions are mine. The agent wrote the first draft of this README and of the specification, based on my description.
+I build this project with an agent: Claude Code (agent harness) with Claude Opus 5.6 (model). The idea and the decisions are mine. The agent wrote the first draft of the documentation, based on my description, and the code for the screens and the navigation.
 
 ## License
 
