@@ -11,4 +11,20 @@ export const demoProfile = {
     "assets/demo/park.svg",
     "assets/demo/music.svg",
   ],
+  studies: {
+    level: "professional-bachelor",
+    year: "year-2",
+    field: "it",
+    school: "Example University College",
+    campus: "Brussels",
+    programme: "Applied Computer Science",
+    courses: [
+      { name: "Databases", needsHelp: true, chapters: { from: 1, to: 4 } },
+      { name: "Statistics", needsHelp: false, chapters: null },
+    ],
+    knowledge: [
+      { title: "Web Development", description: "HTML, CSS and JavaScript.", level: "high" },
+      { title: "French", description: "", level: "medium" },
+    ],
+  },
 };

@@ -5,12 +5,13 @@ import { demoProfile } from "./demo-profile.js";
 import { lockScreen, startNavigation, unlockScreens } from "./navigation.js";
 import { fillStartScreen, startStartScreen } from "./start-screen.js";
 import { deleteData, loadData, saveData } from "./storage.js";
+import { fillStudyForm, showStudyStatus, startStudyForm } from "./study-form.js";
 
 const STORAGE_FULL = "This does not fit in the storage of your browser. Nothing was saved. Try fewer pictures.";
 
 const profileTitle = document.querySelector("#profile-title");
 const cancelButton = document.querySelector("#cancel-create");
-const accountActions = document.querySelector("#account-actions");
+const nextSteps = document.querySelector("#profile-next-steps");
 
 let { profile, loggedIn, damaged } = loadData();
 
@@ -19,8 +20,9 @@ function prepareProfileScreen() {
   const isNew = profile === null;
   profileTitle.textContent = isNew ? "Create your profile" : "Your profile";
   cancelButton.hidden = !isNew;
-  accountActions.hidden = isNew;
+  nextSteps.hidden = isNew;
   fillAccountForm(profile);
+  fillStudyForm(profile?.studies ?? null);
 }
 
 function openStart() {
@@ -33,38 +35,44 @@ function openCreate() {
   lockScreen("profile");
 }
 
-function openApp() {
+function openApp(screen) {
   prepareProfileScreen();
-  unlockScreens("discover");
+  unlockScreens(screen);
 }
 
 function useDemo() {
-  if (saveData({ profile: demoProfile, loggedIn: true })) {
-    profile = demoProfile;
-    openApp();
+  if (saveProfile(demoProfile)) {
+    openApp("discover");
   } else {
     fillStartScreen(null, STORAGE_FULL);
   }
 }
 
+// Returns false if the browser cannot save it. The old profile then stays.
+function saveProfile(changedProfile) {
+  const isSaved = saveData({ profile: changedProfile, loggedIn: true });
+  if (isSaved) profile = changedProfile;
+  return isSaved;
+}
+
 function saveAccount(account) {
   const isNew = profile === null;
-  const changed = { ...profile, ...account };
-  if (!saveData({ profile: changed, loggedIn: true })) {
+  if (!saveProfile({ studies: null, ...profile, ...account })) {
     showAccountStatus(STORAGE_FULL);
     return;
   }
-  profile = changed;
-  if (isNew) {
-    openApp();
-  } else {
-    showAccountStatus("Your profile is saved.");
-  }
+  if (isNew) openApp("profile");
+  showAccountStatus(isNew ? "Your account is saved. Now add your studies below." : "Your profile is saved.");
+}
+
+function saveStudies(studies) {
+  const isSaved = saveProfile({ ...profile, studies });
+  showStudyStatus(isSaved ? "Your studies are saved." : STORAGE_FULL);
 }
 
 function continueWithProfile() {
   saveData({ profile, loggedIn: true });
-  openApp();
+  openApp("discover");
 }
 
 function logOut() {
@@ -81,6 +89,7 @@ function deleteProfile() {
 
 startStartScreen({ onCreate: openCreate, onDemo: useDemo, onContinue: continueWithProfile });
 startAccountForm(saveAccount);
+startStudyForm(saveStudies);
 cancelButton.addEventListener("click", openStart);
 document.querySelector("#log-out").addEventListener("click", logOut);
 document.querySelector("#delete-profile").addEventListener("click", deleteProfile);

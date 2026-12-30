@@ -121,21 +121,82 @@
           <p id="account-status" role="status"></p>
         </form>
       </section>
-      <section>
-        <h2>Your studies</h2>
-        <p class="placeholder">School, field of study, courses and what you know.</p>
-      </section>
-      <section>
-        <h2>How you study</h2>
-        <p class="placeholder">Habits, contact and study moments.</p>
-      </section>
-      <section>
-        <h2>Where you study</h2>
-        <p class="placeholder">Online apps, and the map with your radius and study places.</p>
-      </section>
-      <div id="account-actions" class="buttons">
-        <button type="button" id="log-out">Log out</button>
-        <button type="button" id="delete-profile">Delete profile</button>
+      <div id="profile-next-steps">
+        <section>
+          <h2>Your studies</h2>
+          <form id="study-form" novalidate>
+            <div class="field">
+              <label for="level">Level</label>
+              <select id="level" name="level" data-field="level" aria-describedby="level-error"></select>
+              <p id="level-error" class="error"></p>
+            </div>
+
+            <div class="field">
+              <label for="year">Year</label>
+              <select id="year" name="year" data-field="year" aria-describedby="year-error"></select>
+              <p id="year-error" class="error"></p>
+            </div>
+
+            <div class="field">
+              <label for="field">Field of study</label>
+              <select id="field" name="field" data-field="field" aria-describedby="field-error"></select>
+              <p id="field-error" class="error"></p>
+            </div>
+
+            <div class="field">
+              <label for="school">School</label>
+              <input id="school" name="school" data-field="school" autocomplete="off" aria-describedby="school-error">
+              <p id="school-error" class="error"></p>
+            </div>
+
+            <div class="field">
+              <label for="campus">Campus</label>
+              <input id="campus" name="campus" data-field="campus" autocomplete="off" aria-describedby="campus-error">
+              <p id="campus-error" class="error"></p>
+            </div>
+
+            <div class="field">
+              <label for="programme">Exact programme</label>
+              <input id="programme" name="programme" data-field="programme" autocomplete="off" aria-describedby="programme-error">
+              <p id="programme-error" class="error"></p>
+            </div>
+
+            <fieldset class="field">
+              <legend>Courses I am studying (1 to 8)</legend>
+              <p class="hint">Pick a suggestion or type your own course. Use the full name: abbreviations do not match with other students.</p>
+              <ul id="course-list" class="rows"></ul>
+              <button type="button" id="add-course" data-field="courses" aria-describedby="courses-error">Add course</button>
+              <p id="courses-error" class="error"></p>
+            </fieldset>
+
+            <fieldset class="field">
+              <legend>What I know and can explain (0 to 8)</legend>
+              <p class="hint">For example a course you passed, or something you learned outside school.</p>
+              <ul id="knowledge-list" class="rows"></ul>
+              <button type="button" id="add-knowledge" data-field="knowledge" aria-describedby="knowledge-error">Add topic</button>
+              <p id="knowledge-error" class="error"></p>
+            </fieldset>
+
+            <datalist id="course-suggestions"></datalist>
+
+            <div class="buttons">
+              <button type="submit">Save studies</button>
+            </div>
+            <p id="study-status" role="status"></p>
+          </form>
+        </section>
+        <section>
+          <h2>How you study</h2>
+          <p class="placeholder">Habits, contact and study moments.</p>
+        </section>
+        <section>
+          <h2>Where you study</h2>
+          <p class="placeholder">Online apps, and the map with your radius and study places.</p>
+        </section>
+        <div class="buttons">
+          <button type="button" id="log-out">Log out</button>
+          <button type="button" id="delete-profile">Delete profile</button>
+        </div>
       </div>
     </section>
   </main>
