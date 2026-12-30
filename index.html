@@ -12,7 +12,7 @@
 <body>
   <header class="site-header">
     <a class="logo" href="#discover">Blokmatch</a>
-    <nav class="site-nav" aria-label="Main">
+    <nav class="site-nav" aria-label="Main" hidden>
       <a href="#discover">Discover</a>
       <a href="#matches">Matches</a>
       <a href="#sessions">Sessions</a>
@@ -21,7 +21,21 @@
   </header>
 
   <main>
-    <section class="screen" id="screen-discover">
+    <section class="screen" id="screen-start" hidden>
+      <h1 tabindex="-1">Find your study partner</h1>
+      <p>Swipe on students who fit your courses, habits and location. Not a dating app.</p>
+      <p id="start-message" class="error" role="alert"></p>
+      <div id="start-new" class="buttons">
+        <button type="button" id="create-button">Create profile</button>
+        <button type="button" id="demo-button">Try the demo profile</button>
+      </div>
+      <div id="start-known" class="buttons" hidden>
+        <button type="button" id="continue-button"></button>
+      </div>
+      <p class="hint">There is no password: your profile is only saved in this browser.</p>
+    </section>
+
+    <section class="screen" id="screen-discover" hidden>
       <h1 tabindex="-1">Discover</h1>
       <p class="placeholder">Study profiles to swipe will appear here.</p>
     </section>
@@ -51,10 +65,61 @@
     </section>
 
     <section class="screen" id="screen-profile" hidden>
-      <h1 tabindex="-1">Your profile</h1>
+      <h1 tabindex="-1" id="profile-title">Your profile</h1>
       <section>
         <h2>About you</h2>
-        <p class="placeholder">Name, age, gender, pictures and bio.</p>
+        <p class="hint">This is a demo. Do not enter real personal data.</p>
+        <form id="account-form" novalidate>
+          <div class="field">
+            <label for="username">Username</label>
+            <input id="username" name="username" data-field="username" autocomplete="off" aria-describedby="username-error">
+            <p id="username-error" class="error"></p>
+          </div>
+
+          <div class="field">
+            <label for="age">Age</label>
+            <input id="age" name="age" data-field="age" inputmode="numeric" autocomplete="off" aria-describedby="age-error">
+            <p id="age-error" class="error"></p>
+          </div>
+
+          <fieldset class="field" aria-describedby="gender-error">
+            <legend>Gender</legend>
+            <label><input type="radio" name="gender" value="woman" data-field="gender"> Woman</label>
+            <label><input type="radio" name="gender" value="man"> Man</label>
+            <p id="gender-error" class="error"></p>
+          </fieldset>
+
+          <div class="field">
+            <label for="study-with">I want to study with</label>
+            <select id="study-with" name="studyWith" data-field="studyWith" aria-describedby="studyWith-error">
+              <option value="everyone">Everyone</option>
+              <option value="women">Only women</option>
+              <option value="men">Only men</option>
+            </select>
+            <p id="studyWith-error" class="error"></p>
+          </div>
+
+          <div class="field">
+            <label for="profile-picture">Profile picture (optional)</label>
+            <input type="file" id="profile-picture" data-field="profilePicture" accept="image/jpeg,image/png,image/webp" aria-describedby="profilePicture-error">
+            <p id="profilePicture-error" class="error"></p>
+            <ul id="profile-picture-list" class="pictures"></ul>
+          </div>
+
+          <div class="field">
+            <label for="pictures">Pictures (4 to 6)</label>
+            <input type="file" id="pictures" data-field="pictures" accept="image/jpeg,image/png,image/webp" multiple aria-describedby="pictures-hint pictures-error">
+            <p id="pictures-hint" class="hint">They can show anything, for example your desk or your hobby.</p>
+            <p id="pictures-error" class="error"></p>
+            <ul id="picture-list" class="pictures"></ul>
+          </div>
+
+          <div class="buttons">
+            <button type="submit" id="save-account">Save</button>
+            <button type="button" id="cancel-create">Cancel</button>
+          </div>
+          <p id="account-status" role="status"></p>
+        </form>
       </section>
       <section>
         <h2>Your studies</h2>
@@ -68,6 +133,10 @@
         <h2>Where you study</h2>
         <p class="placeholder">Online apps, and the map with your radius and study places.</p>
       </section>
+      <div id="account-actions" class="buttons">
+        <button type="button" id="log-out">Log out</button>
+        <button type="button" id="delete-profile">Delete profile</button>
+      </div>
     </section>
   </main>
 
