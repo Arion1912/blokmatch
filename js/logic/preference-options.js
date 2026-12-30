@@ -1,0 +1,81 @@
+// The fixed choices for how a student likes to study.
+
+export const LANGUAGES = [
+  { id: "dutch", label: "Dutch" },
+  { id: "french", label: "French" },
+  { id: "english", label: "English" },
+];
+
+export const LANGUAGE_LEVELS = [
+  { id: "none", label: "None" },
+  { id: "low", label: "Low" },
+  { id: "medium", label: "Medium" },
+  { id: "high", label: "High" },
+];
+
+export const GOALS = [
+  { id: "share-knowledge", label: "Share my knowledge" },
+  { id: "study-together", label: "Study together" },
+  { id: "own-work", label: "Focus on my own work" },
+];
+
+export const DIFFICULTIES = [
+  { id: "procrastination", label: "Procrastination" },
+  { id: "concentration", label: "Concentration" },
+  { id: "planning", label: "Planning" },
+  { id: "motivation", label: "Motivation" },
+  { id: "exam-stress", label: "Exam stress" },
+  { id: "understanding", label: "Understanding the material" },
+  { id: "remembering", label: "Remembering the material" },
+];
+
+export const HABITS = [
+  { id: "music", label: "Music" },
+  { id: "talking", label: "Talking" },
+  { id: "jokes", label: "Jokes" },
+  { id: "background-noise", label: "Background noise" },
+  { id: "snacks", label: "Snacks" },
+  { id: "breaks", label: "Frequent breaks" },
+  { id: "outdoors", label: "Studying outdoors" },
+  { id: "calls", label: "Calls" },
+];
+
+export const HABIT_CHOICES = [
+  { id: "neutral", label: "No preference" },
+  { id: "need", label: "I need this" },
+  { id: "bothers", label: "This bothers me" },
+];
+
+// The habits that bother someone who needs silence.
+export const SILENCE_HABITS = ["music", "talking", "background-noise"];
+
+export const CONTACT_CHOICES = [
+  { id: "call", label: "Call" },
+  { id: "text", label: "Text" },
+  { id: "questions", label: "Only when there is a question" },
+];
+
+export const DAYS = [
+  { id: "monday", label: "Monday" },
+  { id: "tuesday", label: "Tuesday" },
+  { id: "wednesday", label: "Wednesday" },
+  { id: "thursday", label: "Thursday" },
+  { id: "friday", label: "Friday" },
+  { id: "saturday", label: "Saturday" },
+  { id: "sunday", label: "Sunday" },
+];
+
+export const DAY_PARTS = [
+  { id: "morning", label: "Morning", startHour: 8, endHour: 12 },
+  { id: "afternoon", label: "Afternoon", startHour: 12, endHour: 17 },
+  { id: "evening", label: "Evening", startHour: 17, endHour: 22 },
+];
+
+// The id of a study moment, for example "monday-evening".
+export function getMomentId(dayId, partId) {
+  return `${dayId}-${partId}`;
+}
+
+export const MOMENT_IDS = DAYS.flatMap((day) =>
+  DAY_PARTS.map((part) => getMomentId(day.id, part.id))
+);
