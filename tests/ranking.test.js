@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { getSwipeResult, rankStudents } from "../js/logic/ranking.js";
+import { getMatches, getSwipeResult, rankStudents } from "../js/logic/ranking.js";
 import { createCourse, createStudent } from "./student-fixture.js";
 
 const courses = [createCourse("Databases")];
@@ -33,6 +33,16 @@ test("excluded and already swiped students are not in the list", () => {
     createStudent({ id: "new" }),
   ];
   assert.deepEqual(getOrder(students, { passed: "left", matched: "match" }), ["new"]);
+});
+
+test("matches: only results with a match, the best first, also if they no longer fit", () => {
+  const students = [
+    createStudent({ id: "low", preferences: { moments: ["friday-morning"] } }),
+    createStudent({ id: "high", studies: { courses } }),
+    createStudent({ id: "liked" }),
+  ];
+  const swipes = { low: "match", high: "match", liked: "right" };
+  assert.deepEqual(getMatches(me, students, swipes).map(({ student }) => student.id), ["high", "low"]);
 });
 
 test("nobody left gives an empty list", () => {

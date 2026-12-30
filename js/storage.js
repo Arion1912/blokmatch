@@ -2,16 +2,18 @@
 // The storage is a parameter, so that tests can use a fake one.
 
 import { findAccountErrors } from "./logic/account-rules.js";
+import { isChats } from "./logic/chat-rules.js";
 import { findLocationErrors } from "./logic/location-rules.js";
 import { upgradeProfile } from "./logic/older-profile.js";
 import { findPreferenceErrors } from "./logic/preference-rules.js";
 import { SWIPE_RESULTS } from "./logic/ranking.js";
+import { isSessionList } from "./logic/session-rules.js";
 import { findStudyErrors } from "./logic/study-rules.js";
 
 const KEY = "blokmatch";
 
 function emptyData() {
-  return { profile: null, loggedIn: false, swipes: {} };
+  return { profile: null, loggedIn: false, swipes: {}, sessions: [], chats: {} };
 }
 
 // A part of the profile is null until the user fills it in.
@@ -42,17 +44,21 @@ function isSwipes(swipes) {
   return isObject && Object.values(swipes).every((result) => SWIPE_RESULTS.includes(result));
 }
 
+function hasRightParts({ loggedIn, swipes, sessions, chats }) {
+  return typeof loggedIn === "boolean" && isSwipes(swipes) && isSessionList(sessions) && isChats(chats);
+}
+
 // Returns the saved data. If it is damaged, returns empty data and damaged: true.
 export function loadData(storage = window.localStorage) {
   const text = storage.getItem(KEY);
   if (text === null) return { ...emptyData(), damaged: false };
 
   try {
-    // Data from an older version has no swipes yet.
-    const { profile: savedProfile, loggedIn, swipes = {} } = JSON.parse(text);
-    const profile = upgradeProfile(savedProfile);
-    if (isProfile(profile) && typeof loggedIn === "boolean" && isSwipes(swipes)) {
-      return { profile, loggedIn, swipes, damaged: false };
+    // Data from an older version does not have all parts yet.
+    const data = { ...emptyData(), ...JSON.parse(text) };
+    const profile = upgradeProfile(data.profile);
+    if (isProfile(profile) && hasRightParts(data)) {
+      return { ...data, profile, damaged: false };
     }
   } catch {
     // The text is not JSON, or the profile has wrong types: treated as damaged below.
@@ -62,9 +68,9 @@ export function loadData(storage = window.localStorage) {
 
 // Returns false if the browser refuses, for example because the storage is full.
 // The browser then keeps the data that was already saved.
-export function saveData({ profile, loggedIn, swipes }, storage = window.localStorage) {
+export function saveData({ profile, loggedIn, swipes, sessions, chats }, storage = window.localStorage) {
   try {
-    storage.setItem(KEY, JSON.stringify({ profile, loggedIn, swipes }));
+    storage.setItem(KEY, JSON.stringify({ profile, loggedIn, swipes, sessions, chats }));
     return true;
   } catch {
     return false;
