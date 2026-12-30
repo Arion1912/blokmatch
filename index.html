@@ -16,7 +16,7 @@
       <a href="#discover">Discover</a>
       <a href="#matches">Matches</a>
       <a href="#sessions">Sessions</a>
-      <a href="#profile">Profile</a>
+      <a href="#profile">Profile <span id="avatar" class="avatar"></span></a>
     </nav>
   </header>
 
@@ -110,18 +110,26 @@
           </div>
 
           <div class="field">
-            <label for="profile-picture">Profile picture (optional)</label>
-            <input type="file" id="profile-picture" data-field="profilePicture" accept="image/jpeg,image/png,image/webp" aria-describedby="profilePicture-error">
+            <p class="field-title">Profile picture (optional)</p>
+            <label class="add-picture round">
+              <input type="file" id="profile-picture" data-field="profilePicture" accept="image/jpeg,image/png,image/webp" aria-label="Choose a profile picture" aria-describedby="profilePicture-error">
+              <span id="profile-picture-preview" class="plus"></span>
+            </label>
+            <button type="button" id="remove-profile-picture">Remove profile picture</button>
             <p id="profilePicture-error" class="error"></p>
-            <ul id="profile-picture-list" class="pictures"></ul>
           </div>
 
           <div class="field">
-            <label for="pictures">Pictures (4 to 6)</label>
-            <input type="file" id="pictures" data-field="pictures" accept="image/jpeg,image/png,image/webp" multiple aria-describedby="pictures-hint pictures-error">
+            <p class="field-title">Pictures (4 to 6)</p>
             <p id="pictures-hint" class="hint">They can show anything, for example your desk or your hobby.</p>
+            <div class="pictures">
+              <ul id="picture-list"></ul>
+              <label id="add-pictures" class="add-picture">
+                <input type="file" id="pictures" data-field="pictures" accept="image/jpeg,image/png,image/webp" multiple aria-label="Add pictures" aria-describedby="pictures-hint pictures-error">
+                <span class="plus">+</span>
+              </label>
+            </div>
             <p id="pictures-error" class="error"></p>
-            <ul id="picture-list" class="pictures"></ul>
           </div>
 
           <div class="buttons">
@@ -262,6 +270,22 @@
       </div>
     </section>
   </main>
+
+  <dialog id="crop-dialog" aria-labelledby="crop-title">
+    <form method="dialog">
+      <h2 id="crop-title">Cut out your profile picture</h2>
+      <p class="hint">Drag the circle, or move it with the arrow keys.</p>
+      <div id="crop-stage" class="crop-stage">
+        <div id="crop-circle" class="crop-circle" tabindex="0" role="group" aria-label="Circle, move it with the arrow keys"></div>
+      </div>
+      <label for="crop-size">Size of the circle</label>
+      <input type="range" id="crop-size" step="any">
+      <div class="buttons">
+        <button value="use">Use this part</button>
+        <button value="cancel">Cancel</button>
+      </div>
+    </form>
+  </dialog>
 
   <footer class="site-footer">
     <p>Blokmatch is a demo. All other students are fictional.</p>

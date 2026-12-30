@@ -39,10 +39,13 @@ This runs all files in `tests/` with `node:test`, the test tool that is part of 
 | `index.html` | the screens and their sections | `css/style.css`, `js/main.js` |
 | `css/style.css` | the layout | |
 | `assets/demo/` | drawings for the demo profile | |
-| `js/main.js` | starts the app and connects its parts | all files below, except `picture-file.js`, `form-fields.js`, the lists, `moment-table.js` and `logic/` |
+| `js/main.js` | starts the app and connects its parts | `js/navigation.js`, `js/start-screen.js`, `js/avatar.js`, the three forms, `js/demo-profile.js`, `js/storage.js` |
 | `js/navigation.js` | shows one screen at a time | |
 | `js/start-screen.js` | the buttons on the start screen | |
-| `js/account-form.js` | the form for the account and the pictures | `js/age-slider.js`, `js/form-fields.js`, `js/picture-file.js`, `js/logic/account-rules.js`, `js/logic/picture-rules.js` |
+| `js/account-form.js` | the form for the account | `js/age-slider.js`, `js/picture-fields.js`, `js/crop-dialog.js`, `js/form-fields.js`, `js/logic/account-rules.js` |
+| `js/picture-fields.js` | adding and removing pictures in the account form | `js/crop-dialog.js`, `js/picture-file.js`, `js/form-fields.js`, `js/logic/account-rules.js`, `js/logic/picture-rules.js` |
+| `js/crop-dialog.js` | the window to cut a circle out of a picture | `js/picture-file.js`, `js/logic/crop-rules.js` |
+| `js/avatar.js` | the round picture next to "Profile" | |
 | `js/age-slider.js` | the slider for the age | `js/logic/account-rules.js` |
 | `js/study-form.js` | the form for the studies | `js/course-list.js`, `js/knowledge-list.js`, `js/form-fields.js`, `js/logic/study-options.js`, `js/logic/study-rules.js` |
 | `js/course-list.js` | the courses in the studies form | `js/row-list.js`, `js/form-fields.js`, `js/logic/study-rules.js` |
@@ -61,6 +64,7 @@ This runs all files in `tests/` with `node:test`, the test tool that is part of 
 | `js/logic/study-rules.js` | checks the studies fields | `js/logic/checks.js`, `js/logic/study-options.js` |
 | `js/logic/preference-options.js` | the languages, goals, difficulties, habits and study moments | |
 | `js/logic/preference-rules.js` | checks how you study | `js/logic/checks.js`, `js/logic/preference-options.js` |
+| `js/logic/crop-rules.js` | calculates the part that is cut out of a picture | |
 | `js/logic/older-profile.js` | makes a profile from an older version fit | |
 | `js/logic/picture-rules.js` | checks a picture file, and calculates its new size | |
 | `tests/` | tests for `js/logic/`, `js/storage.js` and `js/demo-profile.js` | the files they test |

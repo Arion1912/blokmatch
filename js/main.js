@@ -1,6 +1,7 @@
 // Starts the app and connects its parts. Each part has its own file.
 
 import { fillAccountForm, showAccountStatus, startAccountForm } from "./account-form.js";
+import { showAvatar } from "./avatar.js";
 import { demoProfile } from "./demo-profile.js";
 import { lockScreen, startNavigation, unlockScreens } from "./navigation.js";
 import {
@@ -42,6 +43,7 @@ function openCreate() {
 }
 
 function openApp(screen) {
+  showAvatar(profile);
   prepareProfileScreen();
   unlockScreens(screen);
 }
@@ -68,6 +70,7 @@ function saveAccount(account) {
     return;
   }
   if (isNew) openApp("profile");
+  showAvatar(profile);
   showAccountStatus(isNew ? "Your account is saved. Now add your studies below." : "Your profile is saved.");
 }
 
@@ -107,6 +110,7 @@ document.querySelector("#log-out").addEventListener("click", logOut);
 document.querySelector("#delete-profile").addEventListener("click", deleteProfile);
 
 if (loggedIn) {
+  showAvatar(profile);
   prepareProfileScreen();
   startNavigation();
 } else {
