@@ -2,6 +2,7 @@
 // The storage is a parameter, so that tests can use a fake one.
 
 import { findAccountErrors } from "./logic/account-rules.js";
+import { findPreferenceErrors } from "./logic/preference-rules.js";
 import { findStudyErrors } from "./logic/study-rules.js";
 
 const KEY = "blokmatch";
@@ -10,17 +11,26 @@ function emptyData() {
   return { profile: null, loggedIn: false };
 }
 
+// A part of the profile is null until the user fills it in.
+function isPart(part, findErrors) {
+  return part === null || Object.keys(findErrors(part)).length === 0;
+}
+
 // Wrong types can make a rule throw an error. loadData catches that.
 function isProfile(profile) {
-  const { username, age, profilePicture, pictures, studies } = profile;
+  const { username, age, profilePicture, pictures, studies, preferences } = profile;
   const hasRightTypes =
     typeof username === "string" &&
     typeof age === "string" &&
     (profilePicture === null || typeof profilePicture === "string") &&
     Array.isArray(pictures) &&
     pictures.every((picture) => typeof picture === "string");
-  const hasRightStudies = studies === null || Object.keys(findStudyErrors(studies)).length === 0;
-  return hasRightTypes && hasRightStudies && Object.keys(findAccountErrors(profile)).length === 0;
+  return (
+    hasRightTypes &&
+    Object.keys(findAccountErrors(profile)).length === 0 &&
+    isPart(studies, findStudyErrors) &&
+    isPart(preferences, findPreferenceErrors)
+  );
 }
 
 // Returns the saved data. If it is damaged, returns empty data and damaged: true.
@@ -30,8 +40,8 @@ export function loadData(storage = window.localStorage) {
 
   try {
     const { profile: savedProfile, loggedIn } = JSON.parse(text);
-    // Profiles from before the studies part have no studies yet.
-    const profile = { studies: null, ...savedProfile };
+    // Older profiles do not have all parts yet.
+    const profile = { studies: null, preferences: null, ...savedProfile };
     if (isProfile(profile) && typeof loggedIn === "boolean") {
       return { profile, loggedIn, damaged: false };
     }

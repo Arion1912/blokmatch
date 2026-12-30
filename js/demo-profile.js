@@ -27,4 +27,22 @@ export const demoProfile = {
       { title: "French", description: "", level: "medium" },
     ],
   },
+  preferences: {
+    languages: { dutch: "high", french: "medium", english: "medium" },
+    goal: "study-together",
+    difficulties: ["procrastination", "Reading long texts"],
+    habits: {
+      music: "neutral",
+      talking: "need",
+      jokes: "neutral",
+      "background-noise": "bothers",
+      snacks: "need",
+      breaks: "neutral",
+      outdoors: "neutral",
+      calls: "bothers",
+    },
+    contact: "questions",
+    moments: ["monday-evening", "wednesday-afternoon", "saturday-morning"],
+    bio: "I study best with a clear plan and good snacks.",
+  },
 };

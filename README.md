@@ -10,7 +10,7 @@ I am building it as a portfolio project for the course AI in Programming.
 
 ## Status
 
-You can create, edit and delete a profile with an account and your studies, or try a demo profile. The other screens are still empty.
+You can create, edit and delete a profile with an account, your studies and how you like to study, or try a demo profile. The other screens are still empty.
 
 What the app must do is in the [specification](docs/specification.md).
 
@@ -39,22 +39,27 @@ This runs all files in `tests/` with `node:test`, the test tool that is part of 
 | `index.html` | the screens and their sections | `css/style.css`, `js/main.js` |
 | `css/style.css` | the layout | |
 | `assets/demo/` | drawings for the demo profile | |
-| `js/main.js` | starts the app and connects its parts | all files below, except `picture-file.js`, `form-fields.js`, the lists and `logic/` |
+| `js/main.js` | starts the app and connects its parts | all files below, except `picture-file.js`, `form-fields.js`, the lists, `moment-table.js` and `logic/` |
 | `js/navigation.js` | shows one screen at a time | |
 | `js/start-screen.js` | the buttons on the start screen | |
 | `js/account-form.js` | the form for the account and the pictures | `js/form-fields.js`, `js/picture-file.js`, `js/logic/account-rules.js`, `js/logic/picture-rules.js` |
 | `js/study-form.js` | the form for the studies | `js/course-list.js`, `js/knowledge-list.js`, `js/form-fields.js`, `js/logic/study-options.js`, `js/logic/study-rules.js` |
 | `js/course-list.js` | the courses in the studies form | `js/row-list.js`, `js/form-fields.js`, `js/logic/study-rules.js` |
 | `js/knowledge-list.js` | the knowledge topics in the studies form | `js/row-list.js`, `js/form-fields.js`, `js/logic/study-options.js`, `js/logic/study-rules.js` |
+| `js/preference-form.js` | the form for how you study | `js/difficulty-list.js`, `js/moment-table.js`, `js/form-fields.js`, `js/logic/preference-options.js`, `js/logic/preference-rules.js` |
+| `js/difficulty-list.js` | the typed difficulties in the preferences form | `js/row-list.js`, `js/form-fields.js`, `js/logic/checks.js`, `js/logic/preference-rules.js` |
+| `js/moment-table.js` | the table with study moments | `js/logic/preference-options.js` |
 | `js/row-list.js` | a list in a form where rows can be added and removed | |
 | `js/form-fields.js` | helpers for fields and their messages | |
 | `js/picture-file.js` | turns a picture file into a small JPEG | `js/logic/picture-rules.js` |
 | `js/demo-profile.js` | the fictional demo profile | `assets/demo/` |
-| `js/storage.js` | saves and loads the data | `js/logic/account-rules.js`, `js/logic/study-rules.js` |
+| `js/storage.js` | saves and loads the data | `js/logic/account-rules.js`, `js/logic/study-rules.js`, `js/logic/preference-rules.js` |
 | `js/logic/checks.js` | small checks that several rule files use | |
 | `js/logic/account-rules.js` | checks the account fields | `js/logic/checks.js` |
 | `js/logic/study-options.js` | the levels, years, fields and course suggestions | |
 | `js/logic/study-rules.js` | checks the studies fields | `js/logic/checks.js`, `js/logic/study-options.js` |
+| `js/logic/preference-options.js` | the languages, goals, difficulties, habits and study moments | |
+| `js/logic/preference-rules.js` | checks how you study | `js/logic/checks.js`, `js/logic/preference-options.js` |
 | `js/logic/picture-rules.js` | checks a picture file, and calculates its new size | |
 | `tests/` | tests for `js/logic/`, `js/storage.js` and `js/demo-profile.js` | the files they test |
 | `package.json` | the command for the tests | |

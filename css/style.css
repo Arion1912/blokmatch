@@ -107,11 +107,15 @@ button {
   font: inherit;
 }
 
-input[type="radio"] {
+input[type="radio"],
+input[type="checkbox"] {
+  width: 1.25rem;
+  height: 1.25rem;
   min-height: 0;
+  vertical-align: middle;
 }
 
-input:not([type="radio"]),
+input:not([type="radio"], [type="checkbox"]),
 select,
 textarea {
   width: 20rem;
@@ -136,6 +140,32 @@ textarea {
 
 .error:empty {
   display: none;
+}
+
+/* Several small fields next to each other, if there is room. */
+.choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+  gap: 0 1rem;
+}
+
+#moment-table {
+  width: 100%;
+  max-width: 40rem;
+  border-collapse: collapse;
+}
+
+#moment-table th,
+#moment-table td {
+  padding: 0;
+  border: 1px solid #cccccc;
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+#moment-table label {
+  display: block;
+  padding: 0.75rem 0;
 }
 
 .rows {

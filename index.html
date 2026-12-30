@@ -187,7 +187,59 @@
         </section>
         <section>
           <h2>How you study</h2>
-          <p class="placeholder">Habits, contact and study moments.</p>
+          <form id="preference-form" novalidate>
+            <fieldset class="field" aria-describedby="languages-error">
+              <legend>Languages</legend>
+              <p class="hint">You only see students who share a language with you at medium or high.</p>
+              <div id="language-choices" class="choices"></div>
+              <p id="languages-error" class="error"></p>
+            </fieldset>
+
+            <div class="field">
+              <label for="goal">My goal</label>
+              <select id="goal" name="goal" data-field="goal" aria-describedby="goal-error"></select>
+              <p id="goal-error" class="error"></p>
+            </div>
+
+            <fieldset class="field">
+              <legend>What I find difficult (0 to 5)</legend>
+              <div id="difficulty-choices"></div>
+              <ul id="difficulty-list" class="rows"></ul>
+              <button type="button" id="add-difficulty" data-field="difficulties" aria-describedby="difficulties-error">Add another difficulty</button>
+              <p id="difficulties-error" class="error"></p>
+            </fieldset>
+
+            <fieldset class="field" aria-describedby="habits-error">
+              <legend>Habits while studying</legend>
+              <button type="button" id="choose-silence">I need silence</button>
+              <p class="hint">This button marks music, talking and background noise as "This bothers me".</p>
+              <div id="habit-choices" class="choices"></div>
+              <p id="habits-error" class="error"></p>
+            </fieldset>
+
+            <div class="field">
+              <label for="contact">Contact while studying</label>
+              <select id="contact" name="contact" data-field="contact" aria-describedby="contact-error"></select>
+              <p id="contact-error" class="error"></p>
+            </div>
+
+            <fieldset class="field" aria-describedby="moments-error">
+              <legend>When I can study</legend>
+              <table id="moment-table"></table>
+              <p id="moments-error" class="error"></p>
+            </fieldset>
+
+            <div class="field">
+              <label for="bio">Short bio (optional, at most 200 characters)</label>
+              <textarea id="bio" name="bio" rows="4" data-field="bio" aria-describedby="bio-error"></textarea>
+              <p id="bio-error" class="error"></p>
+            </div>
+
+            <div class="buttons">
+              <button type="submit">Save preferences</button>
+            </div>
+            <p id="preference-status" role="status"></p>
+          </form>
         </section>
         <section>
           <h2>Where you study</h2>

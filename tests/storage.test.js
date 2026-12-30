@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { demoProfile } from "../js/demo-profile.js";
 import { deleteData, loadData, saveData } from "../js/storage.js";
 
 const profile = {
@@ -19,6 +20,7 @@ const profile = {
     courses: [{ name: "Anatomy", needsHelp: true, chapters: null }],
     knowledge: [],
   },
+  preferences: demoProfile.preferences,
 };
 
 // Behaves like localStorage, but lives only in memory.
@@ -41,17 +43,18 @@ test("saved data comes back", () => {
   assert.deepEqual(loadData(storage), { profile, loggedIn: true, damaged: false });
 });
 
-test("a profile without studies is valid", () => {
+test("a profile without studies and preferences is valid", () => {
   const storage = fakeStorage();
-  saveData({ profile: { ...profile, studies: null }, loggedIn: true }, storage);
+  saveData({ profile: { ...profile, studies: null, preferences: null }, loggedIn: true }, storage);
   assert.equal(loadData(storage).damaged, false);
 });
 
-test("a profile from before the studies part gets studies: null", () => {
-  const { studies, ...oldProfile } = profile;
+test("an older profile gets null for the missing parts", () => {
+  const { studies, preferences, ...oldProfile } = profile;
   const { profile: loaded, damaged } = loadData(fakeStorage(JSON.stringify({ profile: oldProfile, loggedIn: true })));
   assert.equal(damaged, false);
   assert.equal(loaded.studies, null);
+  assert.equal(loaded.preferences, null);
 });
 
 test("damaged data gives no profile and says so", () => {
@@ -65,6 +68,8 @@ test("damaged data gives no profile and says so", () => {
     JSON.stringify({ profile: { ...profile, pictures: "1234" }, loggedIn: true }),
     JSON.stringify({ profile: { ...profile, pictures: [1, 2, 3, 4] }, loggedIn: true }),
     JSON.stringify({ profile: { ...profile, studies: {} }, loggedIn: true }),
+    JSON.stringify({ profile: { ...profile, preferences: {} }, loggedIn: true }),
+    JSON.stringify({ profile: { ...profile, preferences: { ...profile.preferences, moments: "monday" } }, loggedIn: true }),
     JSON.stringify({ profile: { ...profile, studies: { ...profile.studies, courses: "x" } }, loggedIn: true }),
     JSON.stringify({ profile: { ...profile, studies: { ...profile.studies, knowledge: [null] } }, loggedIn: true }),
   ];
