@@ -1,6 +1,6 @@
 # Specification: Blokmatch
 
-Version 0.3, 30 December 2026.
+Version 0.4, 30 December 2026.
 
 Items marked **(proposal)** are not decided yet.
 
@@ -8,7 +8,7 @@ Items marked **(proposal)** are not decided yet.
 
 Blokmatch helps students find a study partner, at any school. It is not a dating app: the matching is about studying. Profiles do show pictures, age and gender, so that users know who they are dealing with.
 
-The user is a student in higher education, 18 or older, who wants to study together, get help with a course, or share knowledge.
+The user is a student of 18 or older, in secondary, higher or adult education in Flanders or Brussels, who wants to study together, get help with a course, or share knowledge.
 
 **Strong point:** the matching logic in section 4.
 
@@ -47,14 +47,14 @@ The user is a student in higher education, 18 or older, who wants to study toget
 | Pictures | files | required, 4 to 6 |
 | Short bio | typed | optional, at most 200 characters |
 | School and campus | typed | required, at most 80 characters each |
-| Level | choice | associate degree, professional bachelor, academic bachelor, master |
-| Year | choice | 1 to 5 |
-| Field of study | choice | fixed list, for example IT, Health, Business |
+| Level | choice | required, see "Studies" below |
+| Year | choice | required, depends on the level |
+| Field of study | choice | required, depends on the level |
 | Exact programme | typed | required, at most 80 characters |
-| Courses I am studying | choice, or "other course" typed | 1 to 8 courses |
-| For each course: chapters | from and to | optional, whole numbers from 1 to 50, from ≤ to |
+| Courses I am studying | suggestion or typed | 1 to 8 courses, names of 2 to 60 characters, no course twice |
+| For each course: chapters | typed, from and to | optional, whole numbers from 1 to 50, from ≤ to |
 | For each course: I need help | yes or no | |
-| Knowledge: title | typed | 0 to 8 topics, title of 2 to 60 characters |
+| Knowledge: title | suggestion or typed | 0 to 8 topics, title of 2 to 60 characters |
 | For each topic: description | typed | optional, at most 300 characters |
 | For each topic: level | choice | low, medium or high |
 | Languages | choice for each language | Dutch, French and English: none, low, medium or high. At least one is medium or high |
@@ -91,6 +91,28 @@ The user is a student in higher education, 18 or older, who wants to study toget
 - A picture can show anything, it does not have to be a face. It makes a profile more personal, but it does not prove who someone is.
 - Pictures are JPEG, PNG or WebP, at most 10 MB each. The app makes them smaller before saving, because `localStorage` has little space. If they still do not fit, the app says so and keeps the old profile.
 - Pictures stay in this browser. The fictional students get drawn or AI-made pictures, never photos of real people.
+
+### Studies
+
+| Level | Years | Fields |
+|---|---|---|
+| Secondary education (SO) | 3rd grade, 7th year | secondary list |
+| Associate degree (graduaat) | 1, 2, graduation | general list |
+| Professional bachelor (PBA) | 1, 2, 3, graduation | general list |
+| Academic bachelor (ABA) | 1, 2, 3, graduation | general list |
+| Bridging or preparatory programme | 1, 2 | general list |
+| Master (MA) | 1, 2, 3, graduation | general list |
+| Advanced programme (banaba, manama, postgraduate) | 1, 2, graduation | general list |
+| Adult education (CVO, Syntra) | 1, 2, 3 | general list |
+
+- "Graduation" means the last year, with a thesis or a final project.
+- Secondary education only has the 3rd grade and the 7th year, because users are at least 18.
+- **Secondary list:** the eight study domains of Flemish secondary education, plus "cross-domain" for programmes that belong to several domains.
+- **General list:** 14 groups, made for this app. It is a simplification, not the official list of study fields.
+- If the user changes the level, a year or field that no longer fits becomes empty.
+- Course suggestions depend on the field. The user can always type another name. The form asks for the full name, because abbreviations do not match.
+- Two course names are the same if they are equal without capitals and without spaces at the start and end.
+- A profile without studies is valid, but it is not complete.
 
 ### Location and privacy
 
