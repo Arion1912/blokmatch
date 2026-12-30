@@ -1,0 +1,11 @@
+{
+  "name": "blokmatch",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Find a study partner who fits your courses, habits and location.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  }
+}
