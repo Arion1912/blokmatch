@@ -1,5 +1,5 @@
 // A list of rows in a form, where the user can add and remove rows.
-// Used for the courses and for the knowledge topics.
+// Used for the courses, the knowledge topics and the typed choices.
 //
 // createRow gets a value (or null for an empty row) and a function to remove the
 // row. It returns an object with: element, focus, read and showErrors.

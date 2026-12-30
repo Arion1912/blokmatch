@@ -1,7 +1,7 @@
 // The form for how the user likes to study.
 
 import { fillCards, readCards } from "./choice-cards.js";
-import { difficultyList } from "./difficulty-list.js";
+import { createChoiceList } from "./choice-list.js";
 import { createField, fillSelect, showFieldError } from "./form-fields.js";
 import { createIcon } from "./icons.js";
 import { createLanguageSliders, fillLanguages, readLanguages } from "./language-sliders.js";
@@ -13,14 +13,13 @@ import {
   HABIT_CHOICES,
   SILENCE_HABITS,
 } from "./logic/preference-options.js";
-import { findPreferenceErrors } from "./logic/preference-rules.js";
+import { MAX_DIFFICULTIES, findPreferenceErrors } from "./logic/preference-rules.js";
 import { createMomentTable, fillMoments, readMoments } from "./moment-table.js";
 
 const FIELDS = ["languages", "goal", "difficulties", "habits", "contact", "moments", "bio"];
 
 const form = document.querySelector("#preference-form");
 const status = document.querySelector("#preference-status");
-const difficultyChoices = document.querySelector("#difficulty-choices");
 const contactCards = document.querySelector("#contact-cards");
 const { goal, bio } = form.elements;
 
@@ -51,29 +50,11 @@ function readHabits() {
   return Object.fromEntries(Object.entries(habitSelects).map(([id, select]) => [id, select.value]));
 }
 
-function createDifficultyChoices() {
-  for (const { id, label } of DIFFICULTIES) {
-    const checkbox = document.createElement("input");
-    checkbox.type = "checkbox";
-    checkbox.value = id;
-    const element = document.createElement("label");
-    element.append(checkbox, ` ${label}`);
-    difficultyChoices.append(element);
-  }
-}
-
-function fillDifficulties(difficulties) {
-  const fixedIds = DIFFICULTIES.map(({ id }) => id);
-  for (const checkbox of difficultyChoices.querySelectorAll("input")) {
-    checkbox.checked = difficulties.includes(checkbox.value);
-  }
-  difficultyList.fill(difficulties.filter((difficulty) => !fixedIds.includes(difficulty)));
-}
-
-function readDifficulties() {
-  const checked = Array.from(difficultyChoices.querySelectorAll("input:checked"));
-  return [...checked.map((checkbox) => checkbox.value), ...difficultyList.read()];
-}
+const difficultyList = createChoiceList({
+  name: "difficulty",
+  choices: DIFFICULTIES,
+  max: MAX_DIFFICULTIES,
+});
 
 function chooseSilence() {
   for (const id of SILENCE_HABITS) {
@@ -91,7 +72,7 @@ function readPreferences() {
   return {
     languages: readLanguages(),
     goal: goal.value,
-    difficulties: readDifficulties(),
+    difficulties: difficultyList.read(),
     habits: readHabits(),
     contact: readCards(contactCards),
     moments: readMoments(),
@@ -103,7 +84,7 @@ function readPreferences() {
 export function fillPreferenceForm(preferences) {
   fillLanguages(preferences?.languages);
   fillSelect(goal, GOALS, preferences?.goal ?? "", "Choose a goal");
-  fillDifficulties(preferences?.difficulties ?? []);
+  difficultyList.fill(preferences?.difficulties ?? []);
   fillHabits(preferences?.habits);
   fillCards(contactCards, "contact", CONTACT_CHOICES, preferences?.contact);
   fillMoments(preferences?.moments ?? []);
@@ -119,7 +100,6 @@ export function showPreferenceStatus(text) {
 // onSave gets the preferences, only if everything in them is right.
 export function startPreferenceForm(onSave) {
   createLanguageSliders();
-  createDifficultyChoices();
   createHabitSelects();
   createMomentTable();
   document.querySelector("#choose-silence").addEventListener("click", chooseSilence);

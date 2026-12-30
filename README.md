@@ -54,9 +54,9 @@ This runs all files in `tests/` with `node:test`, the test tool that is part of 
 | `js/study-form.js` | the form for the studies | `js/choice-cards.js`, `js/course-list.js`, `js/knowledge-list.js`, `js/form-fields.js`, `js/logic/study-options.js`, `js/logic/study-rules.js` |
 | `js/course-list.js` | the courses in the studies form | `js/row-list.js`, `js/form-fields.js`, `js/logic/study-rules.js` |
 | `js/knowledge-list.js` | the knowledge topics in the studies form | `js/row-list.js`, `js/form-fields.js`, `js/logic/study-options.js`, `js/logic/study-rules.js` |
-| `js/preference-form.js` | the form for how you study | `js/choice-cards.js`, `js/icons.js`, `js/language-sliders.js`, `js/difficulty-list.js`, `js/moment-table.js`, `js/form-fields.js`, `js/logic/preference-options.js`, `js/logic/preference-rules.js` |
+| `js/preference-form.js` | the form for how you study | `js/choice-cards.js`, `js/icons.js`, `js/language-sliders.js`, `js/choice-list.js`, `js/moment-table.js`, `js/form-fields.js`, `js/logic/preference-options.js`, `js/logic/preference-rules.js` |
 | `js/language-sliders.js` | the language sliders with a flag and a face | `assets/flags/`, `js/logic/preference-options.js` |
-| `js/difficulty-list.js` | the typed difficulties in the preferences form | `js/row-list.js`, `js/form-fields.js`, `js/logic/checks.js`, `js/logic/preference-rules.js` |
+| `js/choice-list.js` | choices with checkboxes, plus typed ones | `js/row-list.js`, `js/form-fields.js`, `js/logic/checks.js` |
 | `js/moment-table.js` | the table with study moments | `js/logic/preference-options.js` |
 | `js/row-list.js` | a list in a form where rows can be added and removed | |
 | `js/form-fields.js` | helpers for fields and their messages | |

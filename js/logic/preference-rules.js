@@ -1,7 +1,7 @@
 // The rules for how a student likes to study (specification, section 3).
 // Only checks values: this file does not know the page or the storage.
 
-import { checkChoice, checkName, hasDoubles, onlyErrors } from "./checks.js";
+import { checkChoice, checkMixedList, getLabel, onlyErrors } from "./checks.js";
 import {
   CONTACT_CHOICES,
   DIFFICULTIES,
@@ -34,17 +34,12 @@ function checkLanguages(languages) {
 // A difficulty is the id of a fixed choice, or text that the user typed.
 // Returns the text to show.
 export function getDifficultyLabel(difficulty) {
-  return DIFFICULTIES.find(({ id }) => id === difficulty)?.label ?? difficulty;
+  return getLabel(DIFFICULTIES, difficulty);
 }
 
 function checkDifficulties(difficulties) {
-  if (difficulties.length > MAX_DIFFICULTIES) {
-    return `Choose at most ${MAX_DIFFICULTIES} difficulties. You have ${difficulties.length}.`;
-  }
-  const labels = difficulties.map(getDifficultyLabel);
-  if (labels.some((label) => checkName(label) !== null)) return "Check the difficulties above.";
-  if (hasDoubles(labels)) return "You added the same difficulty twice.";
-  return null;
+  const words = { max: MAX_DIFFICULTIES, one: "difficulty", many: "difficulties" };
+  return checkMixedList(DIFFICULTIES, difficulties, words);
 }
 
 function checkHabits(habits) {

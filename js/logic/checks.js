@@ -22,6 +22,21 @@ export function checkName(name) {
   return null;
 }
 
+// For lists where the user picks fixed options and types other ones.
+// A value is the id of an option, or typed text. Returns the text to show.
+export function getLabel(options, value) {
+  return options.find(({ id }) => id === value)?.label ?? value;
+}
+
+// one and many are the words for the message, for example "app" and "apps".
+export function checkMixedList(options, values, { max, one, many }) {
+  if (values.length > max) return `Choose at most ${max} ${many}. You have ${values.length}.`;
+  const labels = values.map((value) => getLabel(options, value));
+  if (labels.some((label) => checkName(label) !== null)) return `Check the ${many} above.`;
+  if (hasDoubles(labels)) return `You added the same ${one} twice.`;
+  return null;
+}
+
 // "Databases" and " databases " are the same text.
 export function isSameText(textA, textB) {
   return textA.trim().toLowerCase() === textB.trim().toLowerCase();
