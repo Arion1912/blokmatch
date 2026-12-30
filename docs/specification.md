@@ -1,6 +1,6 @@
 # Specification: Blokmatch
 
-Version 0.4, 30 December 2026.
+Version 0.5, 30 December 2026.
 
 Items marked **(proposal)** are not decided yet.
 
@@ -58,10 +58,10 @@ The user is a student of 18 or older, in secondary, higher or adult education in
 | For each topic: description | typed | optional, at most 300 characters |
 | For each topic: level | choice | low, medium or high |
 | Languages | choice for each language | Dutch, French and English: none, low, medium or high. At least one is medium or high |
-| Goal | choice | share knowledge, study together, or focus on my own work |
-| Study difficulties | choice, or typed | optional, for example procrastination, concentration, planning |
-| Habits | choice for each habit | "I need this", "this bothers me" or "no preference" |
-| Contact while studying | choice | call, text, or only when there is a question |
+| Goal | choice | required: share knowledge, study together, or focus on my own work |
+| Study difficulties | choice, or typed | 0 to 5, none twice, typed ones of 2 to 60 characters |
+| Habits | choice for each habit | "I need this", "this bothers me" or "no preference", which is the default |
+| Contact while studying | choice | required: call, text, or only when there is a question |
 | Availability | choice | 1 or more study moments |
 | Way of studying | choice | online, in person, or both |
 | Apps | choice, or "other app" typed | at least 1 if online is possible |
@@ -70,6 +70,8 @@ The user is a student of 18 or older, in secondary, higher or adult education in
 **Choosing or typing:** what the app has to compare is a choice. What only a person reads is typed. The one exception is the title of a knowledge topic, because knowledge is too varied for a fixed list.
 
 **Habits:** music, talking, jokes, background noise, snacks, frequent breaks, studying outdoors, calls. The shortcut "I need silence" marks music, talking and background noise as "this bothers me".
+
+**Difficulties to choose from:** procrastination, concentration, planning, motivation, exam stress, understanding the material, remembering the material. They do not change the score. The card shows the difficulties that both students have.
 
 **Study moments:** each day of the week has a morning (08:00 to 12:00), an afternoon (12:00 to 17:00) and an evening (17:00 to 22:00). That makes 21 moments.
 
@@ -112,7 +114,7 @@ The user is a student of 18 or older, in secondary, higher or adult education in
 - If the user changes the level, a year or field that no longer fits becomes empty.
 - Course suggestions depend on the field. The user can always type another name. The form asks for the full name, because abbreviations do not match.
 - Two course names are the same if they are equal without capitals and without spaces at the start and end.
-- A profile without studies is valid, but it is not complete.
+- A profile without studies or without study preferences is valid, but it is not complete.
 
 ### Location and privacy
 
