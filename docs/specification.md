@@ -1,6 +1,8 @@
 # Specification: Blokmatch
 
-Version 0.2, 29 December 2026.
+Version 0.3, 30 December 2026.
+
+Items marked **(proposal)** are not decided yet.
 
 ## 1. Goal and users
 
@@ -14,7 +16,7 @@ The user is a student in higher education, 18 or older, who wants to study toget
 
 ### Must have
 
-1. **Profile.** Create, view and edit your own study profile. Clearing it resets the app to the sample data.
+1. **Start screen and profile.** Create, view, edit and delete your own study profile, or try the demo profile. See section 3.
 2. **Swipe page.** One study profile at a time. Right means interested, left means not interested. Buttons and arrow keys do the same. If a profile has several pictures, you can browse them on the card.
 3. **Map.** Choose your home point, your radius and your study places.
 4. **Matches.** A list of matches. Each match shows why you fit: shared moments, subjects, places or apps, and the score.
@@ -37,12 +39,12 @@ The user is a student in higher education, 18 or older, who wants to study toget
 
 | Field | Input | Rule |
 |---|---|---|
-| First name | typed | required, 1 to 30 characters |
+| Username | typed | required, 3 to 20 characters: letters, digits, dot, hyphen and underscore |
 | Age | typed | required, whole number from 18 to 99 |
 | Gender | choice | required, woman or man |
 | I want to study with | choice | everyone, only women, or only men |
-| Profile picture | file | required |
-| Extra pictures | files | optional, at most 3 |
+| Profile picture | file | optional, separate from the pictures below |
+| Pictures | files | required, 4 to 6 |
 | Short bio | typed | optional, at most 200 characters |
 | School and campus | typed | required, at most 80 characters each |
 | Level | choice | associate degree, professional bachelor, academic bachelor, master |
@@ -52,21 +54,34 @@ The user is a student in higher education, 18 or older, who wants to study toget
 | Courses I am studying | choice, or "other course" typed | 1 to 8 courses |
 | For each course: chapters | from and to | optional, whole numbers from 1 to 50, from ≤ to |
 | For each course: I need help | yes or no | |
-| Courses I know | choice, or "other course" typed | 0 to 8, each with level low, medium or high |
+| Knowledge: title | typed | 0 to 8 topics, title of 2 to 60 characters |
+| For each topic: description | typed | optional, at most 300 characters |
+| For each topic: level | choice | low, medium or high |
+| Languages | choice for each language | Dutch, French and English: none, low, medium or high. At least one is medium or high |
 | Goal | choice | share knowledge, study together, or focus on my own work |
-| Study difficulties | typed | optional, at most 200 characters |
+| Study difficulties | choice, or typed | optional, for example procrastination, concentration, planning |
 | Habits | choice for each habit | "I need this", "this bothers me" or "no preference" |
 | Contact while studying | choice | call, text, or only when there is a question |
 | Availability | choice | 1 or more study moments |
 | Way of studying | choice | online, in person, or both |
-| Apps | choice | at least 1 if online is possible |
+| Apps | choice, or "other app" typed | at least 1 if online is possible |
 | Home point, radius, places | map | required if in person is possible |
+
+**Choosing or typing:** what the app has to compare is a choice. What only a person reads is typed. The one exception is the title of a knowledge topic, because knowledge is too varied for a fixed list.
 
 **Habits:** music, talking, jokes, background noise, snacks, frequent breaks, studying outdoors, calls. The shortcut "I need silence" marks music, talking and background noise as "this bothers me".
 
 **Study moments:** each day of the week has a morning (08:00 to 12:00), an afternoon (12:00 to 17:00) and an evening (17:00 to 22:00). That makes 21 moments.
 
 **Shown on the card but not used in the score:** pictures, age, gender, bio, school, campus, level, year, exact programme, difficulties and contact while studying.
+
+### Start screen and account
+
+- There is no password. Without a server the app cannot keep a password safe. See [decision 0002](decisions/0002-everything-in-the-browser.md).
+- On the first visit the user chooses "Create profile" or "Try the demo profile".
+- There is one profile per browser. After "Log out" the start screen shows "Continue as" with the username.
+- "Delete profile" asks for confirmation and then removes everything.
+- The profile is filled in step by step: account, studies, knowledge and goal, habits and moments, way of studying.
 
 ### Age, gender and pictures
 
@@ -92,6 +107,7 @@ The user is a student in higher education, 18 or older, who wants to study toget
 
 A student is excluded if at least one of these is true:
 
+- **Language:** there is no language that both know at level medium or high.
 - **Time:** there is no shared study moment.
 - **Subject:** there is no shared field of study, no shared course, and neither can help the other.
 - **Way of studying:** there is no place that both can reach, and no shared online option.
@@ -100,7 +116,8 @@ A student is excluded if at least one of these is true:
 Definitions:
 
 - **Same course:** the names are equal after removing spaces at the start and end, and ignoring capitals.
-- **Can help:** student A can help student B if B needs help with a course that A knows at level medium or high, and A's goal is not "focus on my own work".
+- **Can help:** student A can help student B if B needs help with a course that matches a knowledge topic of A at level medium or high, and A's goal is not "focus on my own work".
+- **Matching titles:** the app compares the title of A's topic with the name of B's course. It ignores capitals and spaces at the start and end. It counts the largest number of characters, spaces included, that appear in both titles in the same order. That number divided by the length of the longest title is the similarity. At 80% or more, the titles match **(proposal for the limit)**. The description is only for people to read.
 - **Reachable place:** both want to study in person, at least one of them picked the place, and it lies inside both radiuses. A distance exactly equal to the radius counts as inside. Distance is measured in a straight line.
 - **Shared online option:** both want to study online and have at least one app in common.
 - **Gender preference:** "everyone" fits every gender. "Only women" fits only women, and "only men" fits only men.
@@ -110,12 +127,24 @@ Definitions:
 | Different field, no shared course, but A can help B | not excluded |
 | Same field, no shared course | not excluded |
 | Same course, but no shared moment | excluded |
+| Both know English at level medium | not excluded |
+| A knows Dutch high and English low, B knows English high | excluded |
 | Place at 5.0 km, radiuses 5 km and 10 km | reachable |
 | Place at 5.1 km, radiuses 5 km and 10 km | not reachable |
 | No reachable place, but both use Discord and want online | not excluded |
 | A is a man, and B only wants to study with women | excluded, for both |
 | A is a man, and both chose "everyone" | not excluded |
 | Ages 18 and 45, everything else fits | not excluded |
+
+| Title 1 | Title 2 | Characters in order | Similarity | Match |
+|---|---|---|---|---|
+| Statistics | statistcs | 9 of 10 | 90% | yes |
+| Databases | Database | 8 of 9 | 89% | yes |
+| Statistics | Statics | 7 of 10 | 70% | no |
+| Java | JavaScript | 4 of 10 | 40% | no |
+| Mathematics | Math | 4 of 11 | 36% | no |
+
+The last row is a known limit: abbreviations do not match.
 
 ### Rule 2: the score
 
@@ -142,7 +171,7 @@ The score goes from 0 to 100. It is the sum of four parts.
 ### Rule 3: the order on the swipe page
 
 - Excluded students are not shown.
-- The highest score comes first. Equal scores are ordered by first name, then by id.
+- The highest score comes first. Equal scores are ordered by username, then by id.
 - A student you already swiped does not come back.
 - If nobody is left, the page says so and suggests a larger radius or more study moments.
 
@@ -170,7 +199,7 @@ A session has a match, a date, a start and end time, a course, a place or app, a
 ## 6. Data
 
 - Everything is stored in `localStorage`, in this browser only.
-- On the first visit the app shows a sample profile and fictional students.
+- On the first visit the start screen shows a few fictional students, and the demo profile is one click away.
 - If the stored data is damaged, the app starts again with the sample data and says so.
 - The app asks the user not to enter real personal data.
 - Text typed by the user is always shown as plain text.
