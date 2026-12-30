@@ -1,5 +1,7 @@
 # Blokmatch
 
+**Try it online:** https://arion1912.github.io/blokmatch/
+
 Blokmatch helps students find a study partner. It is not a dating app: you swipe on study profiles, and the order depends on how well you can study together. It works across schools, based on field of study, courses, study habits, availability and location.
 
 I am building it as a portfolio project for the course AI in Programming.
@@ -10,8 +12,7 @@ I am building it as a portfolio project for the course AI in Programming.
 
 The screens and the navigation are there, but they are still empty.
 
-- Online version: not available yet
-- Specification: [docs/specification.md](docs/specification.md)
+What the app must do is in the [specification](docs/specification.md).
 
 ## Start the project
 
