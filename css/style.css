@@ -1,5 +1,11 @@
 /* Basic layout only. Colours and fonts are chosen in the design phase. */
 
+:root {
+  --accent: #2f5d62;
+  --accent-soft: #e3eeec;
+  --line: #cccccc;
+}
+
 * {
   box-sizing: border-box;
 }
@@ -85,7 +91,7 @@ h1:focus {
   border: 0;
 }
 
-.field > label,
+.field > label:not(.check),
 legend {
   display: block;
   margin-bottom: 0.25rem;
@@ -140,6 +146,42 @@ textarea {
 
 .error:empty {
   display: none;
+}
+
+/* Sliders */
+
+input[type="range"] {
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.slider {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  max-width: 30rem;
+}
+
+.slider input {
+  flex: 1;
+  min-width: 0;
+}
+
+.slider button {
+  width: 2.75rem;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: white;
+  font-size: 1.25rem;
+}
+
+.slider-value {
+  display: block;
+  max-width: 30rem;
+  color: var(--accent);
+  font-size: 2rem;
+  font-weight: 700;
+  text-align: center;
 }
 
 /* Several small fields next to each other, if there is room. */

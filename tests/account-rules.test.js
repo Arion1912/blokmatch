@@ -7,6 +7,7 @@ function account(changes = {}) {
   return {
     username: "noor_studies",
     age: "20",
+    isAdult: true,
     gender: "woman",
     studyWith: "everyone",
     pictures: ["1", "2", "3", "4"],
@@ -54,6 +55,11 @@ test("age: empty, text, negative and decimal numbers are refused", () => {
   for (const age of ["", "abc", "-20", "20.5", "2e1"]) {
     assertOnlyError("age", { age });
   }
+});
+
+test("the user must confirm being 18 or older", () => {
+  assertOnlyError("isAdult", { isAdult: false });
+  assertOnlyError("isAdult", { isAdult: undefined });
 });
 
 test("gender: only woman and man", () => {

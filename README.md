@@ -42,7 +42,8 @@ This runs all files in `tests/` with `node:test`, the test tool that is part of 
 | `js/main.js` | starts the app and connects its parts | all files below, except `picture-file.js`, `form-fields.js`, the lists, `moment-table.js` and `logic/` |
 | `js/navigation.js` | shows one screen at a time | |
 | `js/start-screen.js` | the buttons on the start screen | |
-| `js/account-form.js` | the form for the account and the pictures | `js/form-fields.js`, `js/picture-file.js`, `js/logic/account-rules.js`, `js/logic/picture-rules.js` |
+| `js/account-form.js` | the form for the account and the pictures | `js/age-slider.js`, `js/form-fields.js`, `js/picture-file.js`, `js/logic/account-rules.js`, `js/logic/picture-rules.js` |
+| `js/age-slider.js` | the slider for the age | `js/logic/account-rules.js` |
 | `js/study-form.js` | the form for the studies | `js/course-list.js`, `js/knowledge-list.js`, `js/form-fields.js`, `js/logic/study-options.js`, `js/logic/study-rules.js` |
 | `js/course-list.js` | the courses in the studies form | `js/row-list.js`, `js/form-fields.js`, `js/logic/study-rules.js` |
 | `js/knowledge-list.js` | the knowledge topics in the studies form | `js/row-list.js`, `js/form-fields.js`, `js/logic/study-options.js`, `js/logic/study-rules.js` |
@@ -53,13 +54,14 @@ This runs all files in `tests/` with `node:test`, the test tool that is part of 
 | `js/form-fields.js` | helpers for fields and their messages | |
 | `js/picture-file.js` | turns a picture file into a small JPEG | `js/logic/picture-rules.js` |
 | `js/demo-profile.js` | the fictional demo profile | `assets/demo/` |
-| `js/storage.js` | saves and loads the data | `js/logic/account-rules.js`, `js/logic/study-rules.js`, `js/logic/preference-rules.js` |
+| `js/storage.js` | saves and loads the data | `js/logic/older-profile.js`, `js/logic/account-rules.js`, `js/logic/study-rules.js`, `js/logic/preference-rules.js` |
 | `js/logic/checks.js` | small checks that several rule files use | |
 | `js/logic/account-rules.js` | checks the account fields | `js/logic/checks.js` |
 | `js/logic/study-options.js` | the levels, years, fields and course suggestions | |
 | `js/logic/study-rules.js` | checks the studies fields | `js/logic/checks.js`, `js/logic/study-options.js` |
 | `js/logic/preference-options.js` | the languages, goals, difficulties, habits and study moments | |
 | `js/logic/preference-rules.js` | checks how you study | `js/logic/checks.js`, `js/logic/preference-options.js` |
+| `js/logic/older-profile.js` | makes a profile from an older version fit | |
 | `js/logic/picture-rules.js` | checks a picture file, and calculates its new size | |
 | `tests/` | tests for `js/logic/`, `js/storage.js` and `js/demo-profile.js` | the files they test |
 | `package.json` | the command for the tests | |

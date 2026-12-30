@@ -2,6 +2,7 @@
 export const demoProfile = {
   username: "demo_student",
   age: "20",
+  isAdult: true,
   gender: "woman",
   studyWith: "everyone",
   profilePicture: "assets/demo/avatar.svg",

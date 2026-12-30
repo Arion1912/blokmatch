@@ -20,7 +20,7 @@ function checkUsername(username) {
   return null;
 }
 
-// The age is text, because it comes from an input field.
+// The age is text, because it comes from a field of the form.
 function checkAge(age) {
   if (age === "") return "Enter your age.";
   if (!/^\d+$/.test(age)) return "Enter your age as a whole number.";
@@ -45,6 +45,7 @@ export function findAccountErrors(account) {
   return onlyErrors({
     username: checkUsername(account.username),
     age: checkAge(account.age),
+    isAdult: account.isAdult === true ? null : `Confirm that you are ${MIN_AGE} or older.`,
     gender: GENDERS.includes(account.gender) ? null : "Choose your gender.",
     studyWith: STUDY_WITH.includes(account.studyWith) ? null : "Choose who you want to study with.",
     pictures: checkPictures(account.pictures),

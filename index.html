@@ -78,8 +78,18 @@
 
           <div class="field">
             <label for="age">Age</label>
-            <input id="age" name="age" data-field="age" inputmode="numeric" autocomplete="off" aria-describedby="age-error">
+            <output id="age-value" class="slider-value" for="age"></output>
+            <div class="slider">
+              <button type="button" id="age-down" aria-label="One year younger">−</button>
+              <input type="range" id="age" name="age" data-field="age" aria-describedby="age-error">
+              <button type="button" id="age-up" aria-label="One year older">+</button>
+            </div>
             <p id="age-error" class="error"></p>
+          </div>
+
+          <div class="field">
+            <label class="check"><input type="checkbox" name="isAdult" data-field="isAdult" aria-describedby="isAdult-error"> I am 18 or older</label>
+            <p id="isAdult-error" class="error"></p>
           </div>
 
           <fieldset class="field" aria-describedby="gender-error">

@@ -2,6 +2,7 @@
 // The storage is a parameter, so that tests can use a fake one.
 
 import { findAccountErrors } from "./logic/account-rules.js";
+import { upgradeProfile } from "./logic/older-profile.js";
 import { findPreferenceErrors } from "./logic/preference-rules.js";
 import { findStudyErrors } from "./logic/study-rules.js";
 
@@ -40,8 +41,7 @@ export function loadData(storage = window.localStorage) {
 
   try {
     const { profile: savedProfile, loggedIn } = JSON.parse(text);
-    // Older profiles do not have all parts yet.
-    const profile = { studies: null, preferences: null, ...savedProfile };
+    const profile = upgradeProfile(savedProfile);
     if (isProfile(profile) && typeof loggedIn === "boolean") {
       return { profile, loggedIn, damaged: false };
     }

@@ -6,6 +6,7 @@ import { deleteData, loadData, saveData } from "../js/storage.js";
 const profile = {
   username: "noor_studies",
   age: "20",
+  isAdult: true,
   gender: "woman",
   studyWith: "everyone",
   profilePicture: null,
@@ -50,7 +51,7 @@ test("a profile without studies and preferences is valid", () => {
 });
 
 test("an older profile gets null for the missing parts", () => {
-  const { studies, preferences, ...oldProfile } = profile;
+  const { studies, preferences, isAdult, ...oldProfile } = profile;
   const { profile: loaded, damaged } = loadData(fakeStorage(JSON.stringify({ profile: oldProfile, loggedIn: true })));
   assert.equal(damaged, false);
   assert.equal(loaded.studies, null);

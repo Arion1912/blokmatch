@@ -1,5 +1,6 @@
 // The form for the account part of the profile. Used to create and to edit.
 
+import { fillAge, startAgeSlider } from "./age-slider.js";
 import { showFieldError } from "./form-fields.js";
 import { MAX_PICTURES, findAccountErrors } from "./logic/account-rules.js";
 import { findFileError } from "./logic/picture-rules.js";
@@ -18,7 +19,7 @@ let profilePicture = null;
 let pictures = [];
 
 function showErrors(errors) {
-  for (const field of ["username", "age", "gender", "studyWith", "profilePicture", "pictures"]) {
+  for (const field of ["username", "age", "isAdult", "gender", "studyWith", "profilePicture", "pictures"]) {
     showFieldError(field, errors[field] ?? "");
   }
 }
@@ -119,7 +120,8 @@ function readAccount() {
   const values = new FormData(form);
   return {
     username: values.get("username").trim(),
-    age: values.get("age").trim(),
+    age: values.get("age"),
+    isAdult: form.elements.isAdult.checked,
     gender: values.get("gender") ?? "",
     studyWith: values.get("studyWith"),
     profilePicture,
@@ -130,11 +132,12 @@ function readAccount() {
 // Fills the form with a profile, or makes it empty for a new one.
 export function fillAccountForm(profile) {
   form.reset();
+  fillAge(profile?.age);
   profilePicture = profile?.profilePicture ?? null;
   pictures = profile?.pictures ?? [];
   if (profile !== null) {
     form.elements.username.value = profile.username;
-    form.elements.age.value = profile.age;
+    form.elements.isAdult.checked = profile.isAdult;
     form.elements.gender.value = profile.gender;
     form.elements.studyWith.value = profile.studyWith;
   }
@@ -149,6 +152,7 @@ export function showAccountStatus(text) {
 
 // onSave gets the account, only if everything in it is right.
 export function startAccountForm(onSave) {
+  startAgeSlider();
   profilePictureInput.addEventListener("change", addProfilePicture);
   picturesInput.addEventListener("change", addPictures);
   form.addEventListener("submit", (event) => {
