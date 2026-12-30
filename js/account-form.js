@@ -1,5 +1,6 @@
 // The form for the account part of the profile. Used to create and to edit.
 
+import { showFieldError } from "./form-fields.js";
 import { MAX_PICTURES, findAccountErrors } from "./logic/account-rules.js";
 import { findFileError } from "./logic/picture-rules.js";
 import { readPicture } from "./picture-file.js";
@@ -16,15 +17,9 @@ const pictureList = document.querySelector("#picture-list");
 let profilePicture = null;
 let pictures = [];
 
-function showError(field, text) {
-  document.querySelector(`#${field}-error`).textContent = text;
-  const input = document.querySelector(`[data-field="${field}"]`);
-  input.setAttribute("aria-invalid", String(text !== ""));
-}
-
 function showErrors(errors) {
   for (const field of ["username", "age", "gender", "studyWith", "profilePicture", "pictures"]) {
-    showError(field, errors[field] ?? "");
+    showFieldError(field, errors[field] ?? "");
   }
 }
 
@@ -100,7 +95,7 @@ async function addProfilePicture() {
 
   if (sources.length > 0) profilePicture = sources[0];
   showPictures();
-  showError("profilePicture", problems.join(" "));
+  showFieldError("profilePicture", problems.join(" "));
 }
 
 async function addPictures() {
@@ -117,7 +112,7 @@ async function addPictures() {
   }
   pictures = [...pictures, ...sources];
   showPictures();
-  showError("pictures", problems.join(" "));
+  showFieldError("pictures", problems.join(" "));
 }
 
 function readAccount() {
