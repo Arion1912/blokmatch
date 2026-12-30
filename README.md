@@ -36,8 +36,17 @@ This runs all files in `tests/` with `node:test`, the test tool that is part of 
 
 | File | Task | Uses |
 |---|---|---|
-| `index.html` | the screens and their sections | `css/style.css`, `js/main.js` |
-| `css/style.css` | the layout | |
+| `index.html` | the screens and their sections | the files in `css/`, `js/main.js` |
+| `css/base.css` | colours, text and what every screen uses | |
+| `css/layout.css` | header, navigation, screens and footer | |
+| `css/forms.css` | fields, buttons, sliders and choice cards | |
+| `css/languages.css` | the language sliders with the moving face | |
+| `css/places.css` | the map and the list of places | |
+| `css/pictures.css` | picture frames, the avatar and the crop dialog | |
+| `css/student-card.css` | the card of a student | |
+| `css/discover.css` | the swipe buttons and the match dialog | |
+| `css/matches.css` | the list of matches and the chat | |
+| `css/start.css` | the first screen | |
 | `assets/demo/` | drawings for the demo profile and the pictures of students | |
 | `assets/students/` | drawn portraits of the fictional students | |
 | `assets/flags/` | flags for the languages | |

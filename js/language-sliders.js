@@ -1,5 +1,5 @@
 // A slider for each language, with a flag above it and a face below it.
-// The face changes with the level: css/style.css moves its parts with --mood.
+// The face changes with the level: css/languages.css moves its parts with --mood.
 
 import { LANGUAGES, LANGUAGE_LEVELS } from "./logic/preference-options.js";
 

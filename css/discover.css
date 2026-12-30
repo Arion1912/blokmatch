@@ -1,0 +1,88 @@
+/* Discover */
+
+/* A card that leaves does not make the page wider. */
+#screen-discover {
+  overflow-x: clip;
+}
+
+#swipe-card {
+  max-width: 26rem;
+  margin: 0 auto;
+}
+
+/* Sticky: a card can be longer than the screen, and the buttons stay in view. */
+.swipe-buttons {
+  position: sticky;
+  bottom: 0.75rem;
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+  max-width: 26rem;
+  margin: 1rem auto;
+}
+
+.swipe-buttons button {
+  flex: 1;
+  border: 2px solid var(--accent);
+  border-radius: 1.5rem;
+  background: white;
+  font-weight: 700;
+}
+
+.swipe-buttons .icon {
+  vertical-align: middle;
+}
+
+#swipe-right {
+  background: var(--accent);
+  color: white;
+}
+
+#swipe-right .icon {
+  stroke: white;
+}
+
+.swipe-hint {
+  text-align: center;
+}
+
+#match-dialog {
+  width: min(22rem, calc(100% - 2rem));
+  border: 0;
+  border-radius: 1.25rem;
+}
+
+#match-dialog::backdrop {
+  background: rgb(0 0 0 / 0.6);
+}
+
+.match {
+  text-align: center;
+}
+
+.match .buttons {
+  justify-content: center;
+}
+
+.match img {
+  border-radius: 50%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #match-dialog[open] {
+    animation: appear 0.3s ease-out;
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .student-card {
+    transition: none;
+  }
+}

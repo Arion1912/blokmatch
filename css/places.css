@@ -1,0 +1,18 @@
+/* Study places */
+
+#study-map {
+  height: 24rem;
+  max-height: 45vh;
+  margin-bottom: 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  isolation: isolate;
+}
+
+#place-list {
+  max-height: 20rem;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}

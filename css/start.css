@@ -1,0 +1,21 @@
+.start-students {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.start-students li {
+  width: 8.5rem;
+  font-size: 0.875rem;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.start-students img {
+  display: block;
+  width: 6rem;
+  margin: 0 auto 0.5rem;
+  border-radius: 50%;
+}
