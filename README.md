@@ -53,7 +53,7 @@ This runs all files in `tests/` with `node:test`, the test tool that is part of 
 | `assets/flags/` | flags for the languages | |
 | `lib/leaflet/` | the map library, with its license | |
 | `assets/icons/` | the icons in one file, with their license | |
-| `js/main.js` | starts the app and connects its parts | `js/navigation.js`, `js/start-screen.js`, `js/avatar.js`, the four forms, `js/swipe-page.js`, `js/matches-page.js`, `js/match-notice.js`, `js/sessions-page.js`, `js/demo-profile.js`, `js/students.js`, `js/storage.js`, `js/logic/answers.js` |
+| `js/main.js` | starts the app and connects its parts | `js/navigation.js`, `js/start-screen.js`, `js/avatar.js`, the four forms, `js/profile-steps.js`, `js/swipe-page.js`, `js/matches-page.js`, `js/match-notice.js`, `js/sessions-page.js`, `js/demo-profile.js`, `js/students.js`, `js/storage.js`, `js/logic/answers.js`, `js/logic/profile-steps.js` |
 | `js/navigation.js` | shows one screen at a time | |
 | `js/start-screen.js` | the start screen | `js/students.js` |
 | `js/swipe-page.js` | the Discover screen | `js/student-card.js`, `js/card-drag.js`, `js/students.js`, `js/logic/ranking.js` |
@@ -70,6 +70,7 @@ This runs all files in `tests/` with `node:test`, the test tool that is part of 
 | `js/crop-dialog.js` | the window to cut a circle out of a picture | `js/picture-file.js`, `js/logic/crop-rules.js` |
 | `js/avatar.js` | the round picture next to "Profile" | |
 | `js/age-slider.js` | the slider for the age | `js/logic/account-rules.js` |
+| `js/profile-steps.js` | shows the steps of the profile and goes to the next one | `js/logic/profile-steps.js` |
 | `js/icons.js` | makes an icon | `assets/icons/` |
 | `js/choice-cards.js` | cards with an icon to choose one option | `js/icons.js` |
 | `js/study-form.js` | the form for the studies | `js/choice-cards.js`, `js/course-list.js`, `js/knowledge-list.js`, `js/form-fields.js`, `js/logic/study-options.js`, `js/logic/study-rules.js` |
@@ -103,6 +104,7 @@ This runs all files in `tests/` with `node:test`, the test tool that is part of 
 | `js/logic/score.js` | calculates the score from 0 to 100 | |
 | `js/logic/ranking.js` | the order on the swipe page, and what is a match | `js/logic/shared.js`, `js/logic/exclusion.js`, `js/logic/score.js` |
 | `js/logic/session-rules.js` | checks a study session | `js/logic/location-rules.js`, `js/logic/preference-options.js` |
+| `js/logic/profile-steps.js` | finds the next empty step of the profile | |
 | `js/logic/answers.js` | when the other student answers a swipe | |
 | `js/logic/chat-rules.js` | checks a message and chooses a reply | |
 | `js/logic/reasons.js` | explains what two students have in common | `js/logic/location-rules.js`, `js/logic/preference-options.js` |

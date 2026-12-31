@@ -5,6 +5,7 @@ import { showAvatar } from "./avatar.js";
 import { demoProfile } from "./demo-profile.js";
 import { fillLocationForm, showLocationStatus, startLocationForm } from "./location-form.js";
 import { acceptAnswers, getAnswered, getAnswerTime, getNextAnswerTime } from "./logic/answers.js";
+import { getNextStep } from "./logic/profile-steps.js";
 import { hideMatchNotice, showMatchNotice, startMatchNotice } from "./match-notice.js";
 import { chooseMatch, showMatchesPage, showMatchList, startMatchesPage } from "./matches-page.js";
 import { lockScreen, startNavigation, unlockScreens } from "./navigation.js";
@@ -13,11 +14,12 @@ import {
   showPreferenceStatus,
   startPreferenceForm,
 } from "./preference-form.js";
+import { goToStep, showSteps } from "./profile-steps.js";
 import { planSessionWith, showNewMatches, showSessionsPage, startSessionsPage } from "./sessions-page.js";
 import { fillStartScreen, startStartScreen } from "./start-screen.js";
 import { deleteData, loadData, saveData } from "./storage.js";
 import { students } from "./students.js";
-import { showSwipePage, startSwipePage } from "./swipe-page.js";
+import { showSwipePage, showWelcome, startSwipePage } from "./swipe-page.js";
 import { fillStudyForm, showStudyStatus, startStudyForm } from "./study-form.js";
 
 const STORAGE_FULL = "This does not fit in the storage of your browser. Nothing was saved. Try fewer pictures.";
@@ -54,6 +56,7 @@ function prepareProfileScreen() {
   profileTitle.textContent = isNew ? "Create your profile" : "Your profile";
   cancelButton.hidden = !isNew;
   nextSteps.hidden = isNew;
+  showSteps(profile);
   fillAccountForm(profile);
   fillStudyForm(profile?.studies ?? null);
   fillPreferenceForm(profile?.preferences ?? null);
@@ -93,30 +96,44 @@ function saveProfile(profile) {
   return isSaved;
 }
 
-function saveAccount(account) {
-  const isNew = data.profile === null;
-  const newParts = { studies: null, preferences: null, location: null };
-  if (!saveProfile({ ...newParts, ...data.profile, ...account })) {
-    showAccountStatus(STORAGE_FULL);
+// Saves one step of the profile and goes to the next empty one. The user stays
+// here if the profile was already complete.
+function saveStep(changes, showStatus, savedText) {
+  const oldProfile = data.profile;
+  if (!saveProfile({ ...oldProfile, ...changes })) {
+    showStatus(STORAGE_FULL);
     return;
   }
-  if (isNew) openApp("profile");
-  showAccountStatus(isNew ? "Your account is saved. Now add your studies below." : "Your profile is saved.");
+  if (oldProfile === null) openApp("profile");
+  showStatus(savedText);
+  showSteps(data.profile);
+  if (getNextStep(oldProfile) === null) return;
+
+  const nextStep = getNextStep(data.profile);
+  if (nextStep !== null) {
+    goToStep(nextStep, `${savedText} This is the next step.`);
+    return;
+  }
+  showWelcome(data.profile.username);
+  window.location.hash = "discover";
+}
+
+function saveAccount(account) {
+  const emptySteps = { studies: null, preferences: null, location: null };
+  const changes = data.profile === null ? { ...emptySteps, ...account } : account;
+  saveStep(changes, showAccountStatus, "Your account is saved.");
 }
 
 function saveStudies(studies) {
-  const isSaved = saveProfile({ ...data.profile, studies });
-  showStudyStatus(isSaved ? "Your studies are saved." : STORAGE_FULL);
+  saveStep({ studies }, showStudyStatus, "Your studies are saved.");
 }
 
 function savePreferences(preferences) {
-  const isSaved = saveProfile({ ...data.profile, preferences });
-  showPreferenceStatus(isSaved ? "Your preferences are saved." : STORAGE_FULL);
+  saveStep({ preferences }, showPreferenceStatus, "Your preferences are saved.");
 }
 
 function saveLocation(location) {
-  const isSaved = saveProfile({ ...data.profile, location });
-  showLocationStatus(isSaved ? "Your study places are saved." : STORAGE_FULL);
+  saveStep({ location }, showLocationStatus, "Your study places are saved.");
 }
 
 // A match is only shown when the other student has answered.

@@ -70,6 +70,7 @@
 
     <section class="screen" id="screen-discover" hidden>
       <h1 tabindex="-1">Discover</h1>
+      <p id="welcome" class="welcome" role="status"></p>
       <div id="swipe-area" hidden>
         <div id="swipe-card"></div>
         <div class="swipe-buttons">
@@ -178,8 +179,9 @@
 
     <section class="screen" id="screen-profile" hidden>
       <h1 tabindex="-1" id="profile-title">Your profile</h1>
-      <section class="panel">
-        <h2>About you</h2>
+      <section class="panel" data-step="account">
+        <p class="step"></p>
+        <h2 tabindex="-1">About you</h2>
         <p class="hint">This is a demo. Do not enter real personal data.</p>
         <form id="account-form" novalidate>
           <div class="field">
@@ -252,8 +254,10 @@
         </form>
       </section>
       <div id="profile-next-steps">
-        <section class="panel">
-          <h2>Your studies</h2>
+        <p id="step-message" role="status"></p>
+        <section class="panel" data-step="studies">
+          <p class="step"></p>
+          <h2 tabindex="-1">Your studies</h2>
           <form id="study-form" novalidate>
             <div class="field">
               <label for="level">Level</label>
@@ -316,8 +320,9 @@
             <p id="study-status" role="status"></p>
           </form>
         </section>
-        <section class="panel">
-          <h2>How you study</h2>
+        <section class="panel" data-step="preferences">
+          <p class="step"></p>
+          <h2 tabindex="-1">How you study</h2>
           <form id="preference-form" novalidate>
             <fieldset class="field" aria-describedby="languages-error">
               <legend>Languages</legend>
@@ -372,8 +377,9 @@
             <p id="preference-status" role="status"></p>
           </form>
         </section>
-        <section class="panel">
-          <h2>Where you study</h2>
+        <section class="panel" data-step="location">
+          <p class="step"></p>
+          <h2 tabindex="-1">Where you study</h2>
           <form id="location-form" novalidate>
             <div class="field">
               <p id="way-title" class="field-title">Way of studying</p>

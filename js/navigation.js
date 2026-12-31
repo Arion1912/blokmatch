@@ -66,6 +66,8 @@ export function startNavigation(firstLockedScreen = null) {
   lockedScreen = firstLockedScreen;
   showRequestedScreen();
   window.addEventListener("hashchange", () => {
-    if (lockedScreen === null) openRequestedScreen();
+    // The code can open a screen before the browser reports the new address.
+    const isOpen = !document.getElementById(ID_PREFIX + getRequestedScreen()).hidden;
+    if (lockedScreen === null && !isOpen) openRequestedScreen();
   });
 }

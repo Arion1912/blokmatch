@@ -13,6 +13,7 @@ const area = document.querySelector("#swipe-area");
 const cardPlace = document.querySelector("#swipe-card");
 const message = document.querySelector("#swipe-message");
 const messageText = document.querySelector("#swipe-message-text");
+const welcome = document.querySelector("#welcome");
 const status = document.querySelector("#swipe-status");
 
 let candidates = [];
@@ -50,6 +51,7 @@ async function swipe(isRight) {
     return;
   }
 
+  welcome.textContent = "";
   isBusy = true;
   await throwCard(card, isRight);
   isBusy = false;
@@ -70,8 +72,14 @@ function swipeWithKeys(event) {
   swipe(event.key === "ArrowRight");
 }
 
+// Shown when the profile is complete, until the first swipe.
+export function showWelcome(username) {
+  welcome.textContent = `Hello, ${username}! Congratulations, your profile is ready. Good luck finding your study partner!`;
+}
+
 // Calculates the list again. Used when the profile or the swipes change.
 export function showSwipePage(profile, swipes) {
+  welcome.textContent = "";
   status.textContent = "";
   const missing = Object.keys(PARTS).filter((part) => profile[part] === null);
   if (missing.length > 0) {

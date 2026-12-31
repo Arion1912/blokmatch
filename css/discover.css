@@ -4,6 +4,13 @@
   text-align: center;
 }
 
+.welcome {
+  max-width: 40rem;
+  margin: 0 auto 1.25rem;
+  font-size: 1.125rem;
+  text-align: center;
+}
+
 /* A card that leaves does not make the page wider. */
 #screen-discover {
   overflow-x: clip;

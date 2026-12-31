@@ -121,8 +121,9 @@ main {
   }
 }
 
-/* The title only gets focus from the navigation code, not from the keyboard. */
-h1:focus {
+/* Titles only get focus from the code, not from the keyboard. */
+h1:focus,
+h2:focus {
   outline: none;
 }
 

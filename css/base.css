@@ -95,8 +95,19 @@ a {
   box-shadow: var(--shadow);
 }
 
-.panel > h2:first-child {
+.panel > h2:first-child,
+.step + h2 {
   margin-top: 0;
+}
+
+.step {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.step.is-done {
+  color: var(--green);
 }
 
 .rows {
