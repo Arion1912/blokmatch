@@ -25,11 +25,11 @@ export const demoProfile = {
     ],
     knowledge: [
       { title: "Web Development", description: "HTML, CSS and JavaScript.", level: "high" },
-      { title: "French", description: "", level: "medium" },
+      { title: "French", description: "", level: "high" },
     ],
   },
   preferences: {
-    languages: { dutch: "fluent", french: "medium", english: "good" },
+    languages: { dutch: "good", french: "fluent", english: "good" },
     goal: "study-together",
     difficulties: ["procrastination", "Reading long texts"],
     habits: {

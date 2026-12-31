@@ -26,6 +26,29 @@ for (const student of students) {
   });
 }
 
+const BRUSSELS = ["Brussels", "Molenbeek", "Anderlecht", "Sint-Gillis", "Jette"];
+const LANGUAGE_BORDER = ["Halle", "Schepdaal", "Kortrijk"];
+
+function assertBrusselsLanguages({ dutch, french }) {
+  assert.equal(french, "fluent");
+  assert.ok(["medium", "good"].includes(dutch), `Dutch is ${dutch}`);
+}
+
+for (const { username, studies, preferences } of [...students, demoProfile]) {
+  test(`the languages of ${username} fit a school in ${studies.campus}`, () => {
+    const { languages } = preferences;
+    if (BRUSSELS.includes(studies.campus)) {
+      assertBrusselsLanguages(languages);
+      return;
+    }
+    assert.equal(languages.dutch, "fluent");
+    const knowsFrench = studies.knowledge.some(({ title }) => title === "French");
+    if (!knowsFrench && !LANGUAGE_BORDER.includes(studies.campus)) {
+      assert.ok(["none", "little", "medium"].includes(languages.french), `French is ${languages.french}`);
+    }
+  });
+}
+
 test("the demo profile finds students with and without a match", () => {
   const totals = rankStudents(demoProfile, students, {}).map(({ score }) => score.total);
   assert.ok(totals.some((total) => total >= 50));
