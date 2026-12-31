@@ -43,7 +43,7 @@ function chooseMatch(id) {
   }
   if (match === undefined) return;
   cardPlace.replaceChildren(createStudentCard(match));
-  showChat(match.student, data.chats[id] ?? [], data.profile.location.apps);
+  showChat(match.student, data.chats[id] ?? []);
 }
 
 // Shows the list again. The chosen match stays chosen.

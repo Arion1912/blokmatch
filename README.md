@@ -57,7 +57,7 @@ This runs all files in `tests/` with `node:test`, the test tool that is part of 
 | `js/start-screen.js` | the start screen | `js/students.js` |
 | `js/swipe-page.js` | the Discover screen | `js/student-card.js`, `js/card-drag.js`, `js/students.js`, `js/logic/ranking.js` |
 | `js/matches-page.js` | the Matches screen | `js/chat.js`, `js/student-card.js`, `js/students.js`, `js/logic/ranking.js` |
-| `js/chat.js` | the chat with one match | `js/form-fields.js`, `js/logic/chat-rules.js`, `js/logic/location-rules.js` |
+| `js/chat.js` | the chat with one match | `js/form-fields.js`, `js/logic/chat-rules.js` |
 | `js/sessions-page.js` | the Sessions screen | `js/session-form.js`, `js/session-list.js`, `js/students.js`, `js/logic/ranking.js`, `js/logic/session-rules.js` |
 | `js/session-form.js` | the form to plan or edit a session | `js/form-fields.js`, `js/logic/session-rules.js` |
 | `js/session-list.js` | shows sessions in a list | `js/icons.js`, `js/logic/session-rules.js` |
@@ -101,7 +101,7 @@ This runs all files in `tests/` with `node:test`, the test tool that is part of 
 | `js/logic/score.js` | calculates the score from 0 to 100 | |
 | `js/logic/ranking.js` | the order on the swipe page, and what is a match | `js/logic/shared.js`, `js/logic/exclusion.js`, `js/logic/score.js` |
 | `js/logic/session-rules.js` | checks a study session | `js/logic/location-rules.js`, `js/logic/preference-options.js` |
-| `js/logic/chat-rules.js` | checks a message and chooses a reply | `js/logic/checks.js` |
+| `js/logic/chat-rules.js` | checks a message and chooses a reply | |
 | `js/logic/reasons.js` | explains what two students have in common | `js/logic/location-rules.js`, `js/logic/preference-options.js` |
 | `js/logic/crop-rules.js` | calculates the part that is cut out of a picture | |
 | `js/logic/older-profile.js` | makes a profile from an older version fit | |

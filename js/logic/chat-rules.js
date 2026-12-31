@@ -1,8 +1,6 @@
 // The rules for the small chat (specification, section 5). The other student is
 // not real, so the app chooses a reply.
 
-import { checkName } from "./checks.js";
-
 const MAX_MESSAGE_LENGTH = 200;
 
 const REPLIES = [
@@ -12,7 +10,6 @@ const REPLIES = [
   "Great, see you then!",
 ];
 const QUESTION_REPLY = "Good question. Let us look at it together in a session.";
-const CONTACT_REPLY = "Thanks! I will send you a message there.";
 
 export function checkMessage(text) {
   const { length } = text.trim();
@@ -21,28 +18,19 @@ export function checkMessage(text) {
   return null;
 }
 
-export function checkContactName(name) {
-  return checkName(name);
-}
-
-export function createContactText(app, name) {
-  return `You can find me on ${app} as ${name.trim()}.`;
-}
-
 // The replies come in a fixed order, so that a test can check them.
-function chooseReply(text, messages, isContact) {
-  if (isContact) return CONTACT_REPLY;
+function chooseReply(text, messages) {
   if (text.trim().endsWith("?")) return QUESTION_REPLY;
   const count = messages.filter(({ from }) => from === "me").length;
   return REPLIES[count % REPLIES.length];
 }
 
 // Returns the messages with the new one and the simulated reply.
-export function addMessage(messages, text, isContact = false) {
+export function addMessage(messages, text) {
   return [
     ...messages,
     { from: "me", text: text.trim() },
-    { from: "them", text: chooseReply(text, messages, isContact) },
+    { from: "them", text: chooseReply(text, messages) },
   ];
 }
 
