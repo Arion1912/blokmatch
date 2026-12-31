@@ -58,3 +58,58 @@
 .swipe-hint {
   text-align: center;
 }
+
+/* On a wide screen the student has two frames next to each other. The page uses
+   the full width, so that there is room to drag them to the left or the right. */
+@media (orientation: landscape) and (min-width: 48rem) {
+  main:has(#screen-discover:not([hidden])) {
+    max-width: none;
+    padding: 0;
+  }
+
+  #screen-discover {
+    padding: 1rem;
+  }
+
+  #screen-discover h1 {
+    margin: 0 0 1rem;
+  }
+
+  #swipe-card {
+    max-width: 58rem;
+  }
+
+  #swipe-card .student-card {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+    overflow: visible;
+    border: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  #swipe-card .card-pictures,
+  #swipe-card .card-text {
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 1.25rem;
+    background: white;
+    box-shadow: 0 6px 24px rgb(38 42 40 / 0.12);
+  }
+
+  #swipe-card .card-text {
+    padding: 1.5rem;
+  }
+
+  /* The picture gets the height of the text next to it. */
+  #swipe-card .card-pictures {
+    min-height: 26rem;
+  }
+
+  #swipe-card .card-picture {
+    position: absolute;
+    height: 100%;
+    aspect-ratio: auto;
+  }
+}
