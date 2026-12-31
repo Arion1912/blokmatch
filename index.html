@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Blokmatch</title>
+  <title>BlokMatch</title>
   <meta name="description" content="Find a study partner who fits your courses, habits and location.">
   <meta name="theme-color" content="#335c49">
-  <link rel="icon" href="data:,">
+  <link rel="icon" type="image/png" href="assets/logo/icon.png">
   <link rel="stylesheet" href="lib/leaflet/leaflet.css">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/layout.css">
@@ -24,7 +24,7 @@
 </head>
 <body>
   <header class="site-header">
-    <a class="logo" href="#discover"><svg class="icon" aria-hidden="true"><use href="assets/icons/icons.svg#book-open"></use></svg> Blokmatch</a>
+    <a class="logo" href="#discover"><img src="assets/logo/emblem.png" alt="" width="48" height="48"> BlokMatch</a>
     <nav class="site-nav" aria-label="Main" hidden>
       <a href="#discover"><svg class="icon" aria-hidden="true"><use href="assets/icons/icons.svg#compass"></use></svg> Discover</a>
       <a href="#matches"><svg class="icon" aria-hidden="true"><use href="assets/icons/icons.svg#handshake"></use></svg> Matches</a>
@@ -45,6 +45,7 @@
   <main>
     <section class="screen" id="screen-start" hidden>
       <div class="hero">
+        <img class="hero-logo" src="assets/logo/logo.png" alt="BlokMatch" width="560" height="659">
         <h1 tabindex="-1">Find your study partner</h1>
         <p>Swipe on students who fit your courses, habits and location. Not a dating app.</p>
         <p id="start-message" class="error" role="alert"></p>
@@ -71,6 +72,7 @@
     <section class="screen" id="screen-discover" hidden>
       <h1 tabindex="-1">Discover</h1>
       <p id="welcome" class="welcome" role="status"></p>
+      <p id="swipe-status" class="swipe-status" role="status"></p>
       <div id="swipe-area" hidden>
         <div id="swipe-card"></div>
         <div class="swipe-buttons">
@@ -83,7 +85,6 @@
         <p id="swipe-message-text"></p>
         <a href="#profile">Go to your profile</a>
       </div>
-      <p id="swipe-status" class="swipe-hint" role="status"></p>
     </section>
 
     <section class="screen" id="screen-matches" hidden>
@@ -469,7 +470,7 @@
   </dialog>
 
   <footer class="site-footer">
-    <p>Blokmatch is a demo. All other students are fictional.</p>
+    <p>BlokMatch is a demo. All other students are fictional.</p>
   </footer>
 </body>
 </html>

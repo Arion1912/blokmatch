@@ -1,6 +1,6 @@
 # Instructions for agents
 
-Blokmatch is a web app that helps students find a study partner. It is a school project and a demo: everything runs in the browser.
+BlokMatch is a web app that helps students find a study partner. It is a school project and a demo: everything runs in the browser.
 
 ## Where things are
 

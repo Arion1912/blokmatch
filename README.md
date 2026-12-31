@@ -1,8 +1,8 @@
-# Blokmatch
+# BlokMatch
 
 **Try it online:** https://arion1912.github.io/blokmatch/
 
-Blokmatch helps students find a study partner. It is not a dating app: you swipe on study profiles, and the order depends on how well you can study together. It works across schools, based on field of study, courses, study habits, availability and location.
+BlokMatch helps students find a study partner. It is not a dating app: you swipe on study profiles, and the order depends on how well you can study together. It works across schools, based on field of study, courses, study habits, availability and location.
 
 I am building it as a portfolio project for the course AI in Programming.
 
@@ -52,6 +52,8 @@ This runs all files in `tests/` with `node:test`, the test tool that is part of 
 | `assets/students/` | drawn portraits of the fictional students | |
 | `assets/flags/` | flags for the languages | |
 | `lib/leaflet/` | the map library, with its license | |
+| `assets/logo/` | the logo, its round part and the icon in the browser tab | |
+| `assets/background.svg` | the pattern behind the pages | |
 | `assets/icons/` | the icons in one file, with their license | |
 | `js/main.js` | starts the app and connects its parts | `js/navigation.js`, `js/start-screen.js`, `js/avatar.js`, the four forms, `js/profile-steps.js`, `js/swipe-page.js`, `js/matches-page.js`, `js/match-notice.js`, `js/sessions-page.js`, `js/demo-profile.js`, `js/students.js`, `js/storage.js`, `js/logic/answers.js`, `js/logic/profile-steps.js` |
 | `js/navigation.js` | shows one screen at a time | |
@@ -120,18 +122,19 @@ This runs all files in `tests/` with `node:test`, the test tool that is part of 
 
 ## Good to know
 
-Blokmatch is a demo that runs completely in the browser. All other students in the app are fictional, and their swipes and messages are simulated.
+BlokMatch is a demo that runs completely in the browser. All other students in the app are fictional, and their swipes and messages are simulated.
 
 ## Sources
 
+- The logo in `assets/logo/` is my own design. I drew it on paper and used Google Gemini to turn a photo of my drawing into a digital picture. Claude only made the background transparent.
 - The drawings in `assets/demo/` and `assets/students/`, the flags in `assets/flags/` and the face in `index.html` were made for this project with AI (Claude Opus 5.6). They fall under the license of this project.
-- The icons in `assets/icons/` come from [Lucide](https://lucide.dev) 1.97.0 (ISC License, a part under the MIT License). The full text is in `assets/icons/LICENSE.txt`.
+- The icons in `assets/icons/` and `assets/background.svg` come from [Lucide](https://lucide.dev) 1.97.0 (ISC License, a part under the MIT License). The full text is in `assets/icons/LICENSE.txt`.
 - The map uses [Leaflet](https://leafletjs.com) 1.9.4 (BSD 2-Clause License, see `lib/leaflet/LICENSE`). It is copied into this project, so nothing has to be installed.
 - The map pictures, and the names and positions of the libraries in `js/logic/places.js`, come from [OpenStreetMap](https://www.openstreetmap.org/copyright), © OpenStreetMap contributors (Open Database License). Where OpenStreetMap only says "Bibliotheek", the name of the town was added by hand.
 
 ## AI use
 
-I build this project with an agent: Claude Code (agent harness) with Claude Opus 5.6 (model). The idea and the decisions are mine. The agent wrote the first draft of the documentation, based on my description, the code, the tests and the drawings.
+I build this project with an agent: Claude Code (agent harness) with Claude Opus 5.6 (model). The idea and the decisions are mine. The agent wrote the first draft of the documentation, based on my description, the code, the tests and the drawings. Google Gemini worked out the logo that I drew on paper.
 
 ## License
 

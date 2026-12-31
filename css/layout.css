@@ -22,12 +22,6 @@
   text-decoration: none;
 }
 
-.logo .icon {
-  width: 1.75rem;
-  height: 1.75rem;
-  stroke: var(--yellow);
-}
-
 .site-nav {
   display: flex;
   gap: 0.25rem;

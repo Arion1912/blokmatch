@@ -11,6 +11,12 @@
   text-align: center;
 }
 
+.swipe-status {
+  max-width: 26rem;
+  margin: 0 auto 1rem;
+  text-align: center;
+}
+
 /* A card that leaves does not make the page wider. */
 #screen-discover {
   overflow-x: clip;

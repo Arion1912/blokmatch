@@ -1,7 +1,7 @@
 /* Colours, text and what every screen uses. */
 
 :root {
-  /* The colours of Blokmatch, chosen by the author. */
+  /* The colours of BlokMatch, chosen by the author. */
   --green: #335c49;
   --sage: #7d9b84;
   --yellow: #e8b23a;
@@ -34,7 +34,7 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  background: var(--paper);
+  background: var(--paper) url("../assets/background.svg");
   color: var(--ink);
   font-family: system-ui, sans-serif;
   line-height: 1.5;

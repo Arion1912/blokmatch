@@ -24,7 +24,7 @@ function checkUsername(username) {
 function checkAge(age) {
   if (age === "") return "Enter your age.";
   if (!/^\d+$/.test(age)) return "Enter your age as a whole number.";
-  if (Number(age) < MIN_AGE) return `You must be at least ${MIN_AGE} to use Blokmatch.`;
+  if (Number(age) < MIN_AGE) return `You must be at least ${MIN_AGE} to use BlokMatch.`;
   if (Number(age) > MAX_AGE) return `Enter an age up to ${MAX_AGE}.`;
   return null;
 }
