@@ -1,10 +1,10 @@
-# Specification: Blokmatch
+# Specification: BlokMatch
 
-Version 0.10, 30 December 2026.
+Version 0.11, 31 December 2026.
 
 ## 1. Goal and users
 
-Blokmatch helps students find a study partner, at any school. It is not a dating app: the matching is about studying. Profiles do show pictures, age and gender, so that users know who they are dealing with.
+BlokMatch helps students find a study partner, at any school. It is not a dating app: the matching is about studying. Profiles do show pictures, age and gender, so that users know who they are dealing with.
 
 The user is a student of 18 or older, in secondary, higher or adult education in Flanders or Brussels, who wants to study together, get help with a course, or share knowledge.
 
@@ -19,7 +19,7 @@ The user is a student of 18 or older, in secondary, higher or adult education in
 3. **Map.** Choose your home point, your radius and your study places.
 4. **Matches.** A list of matches. Each match shows why you fit: shared moments, subjects, places or apps, and the score.
 5. **Study sessions.** Add, view, edit and delete a study session with a match.
-6. **Small chat.** Short messages with a match, meant for sharing contact details and moving to another app.
+6. **Small chat.** Short messages with a match.
 7. **Saved data.** Everything is still there after a reload.
 
 ### Maybe
@@ -88,7 +88,10 @@ The user is a student of 18 or older, in secondary, higher or adult education in
 - On the first visit the user chooses "Create profile" or "Try the demo profile".
 - There is one profile per browser. After "Log out" the start screen shows "Continue as" with the username.
 - "Delete profile" asks for confirmation and then removes everything.
-- The profile is filled in step by step: account, studies, knowledge and goal, habits and moments, way of studying.
+- The profile has four steps: about you, your studies, how you study, and where you study.
+- After saving a step, the page goes to the first step that is still empty.
+- When the last empty step is saved, the profile is complete. The app then opens the swipe page and congratulates the user by username.
+- After a change in a complete profile, the user stays where they are.
 
 ### Age, gender and pictures
 
@@ -225,6 +228,11 @@ The score goes from 0 to 100. It is the sum of four parts.
 
 It is a match if you swipe right and the other student is interested too. The other students are simulated: they are interested if the score is 50 or higher. A score of 49 gives no match, a score of 50 does.
 
+- The other student answers after a random time of 5 to 20 seconds. The user can continue swiping.
+- A match gives a message on every page. If the other student is not interested, the user hears nothing.
+- The score at the moment of the swipe counts.
+- If the app is closed or the user is logged out, the answer is there when the user comes back.
+
 ### Rule 5: study sessions
 
 A session has a match, a date, a start and end time, a course, a place or app, and an optional note of at most 200 characters.
@@ -242,12 +250,12 @@ A session has a match, a date, a start and end time, a course, a place or app, a
 
 - It is only available after a match.
 - A message has 1 to 200 characters. A message with only spaces is refused.
-- "Share contact" puts an app and a username in the chat. The username has 2 to 60 characters.
 - Replies are simulated, and the page says so.
 
 ## 6. Data
 
 - There are 30 fictional students, near libraries in Brussels and every province of Flanders. They have drawn portraits.
+- The languages of a fictional student fit the place of the school. In Brussels, French is fluent and Dutch is medium or good. In Flanders, Dutch is fluent and French is medium at most. French can be better near Brussels or the language border (Halle, Schepdaal and Kortrijk), or if the student can explain French.
 - Everything is stored in `localStorage`, in this browser only.
 - On the first visit the start screen shows a few fictional students, and the demo profile is one click away.
 - If the stored data is damaged, the app starts again with the sample data and says so.
@@ -257,6 +265,7 @@ A session has a match, a date, a start and end time, a course, a place or app, a
 
 ## 7. Quality
 
+- On a wide screen, a student on the swipe page has two frames: the pictures on the left and the text on the right. They move together.
 - Works on a phone from 360 px wide and on a laptop, in Chrome and Firefox.
 - Every wrong or empty input gives a clear message next to the field.
 - Everything works with the keyboard.
