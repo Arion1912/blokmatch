@@ -34,24 +34,34 @@ function createListItem({ student, score }) {
   return item;
 }
 
-function chooseMatch(id) {
-  const match = matches.find(({ student }) => student.id === id);
-  chosenId = match === undefined ? null : id;
-  detail.hidden = match === undefined;
+function markChosen() {
   for (const button of list.querySelectorAll("button")) {
     button.setAttribute("aria-pressed", String(button.dataset.id === chosenId));
   }
+}
+
+export function chooseMatch(id) {
+  const match = matches.find(({ student }) => student.id === id);
+  chosenId = match === undefined ? null : id;
+  detail.hidden = match === undefined;
+  markChosen();
   if (match === undefined) return;
   cardPlace.replaceChildren(createStudentCard(match));
   showChat(match.student, data.chats[id] ?? []);
 }
 
-// Shows the list again. The chosen match stays chosen.
-export function showMatchesPage(changedData) {
+// Shows only the list again, so that a message the user is typing stays.
+export function showMatchList(changedData) {
   data = changedData;
   matches = getMatches(data.profile, students, data.swipes);
   emptyMessage.hidden = matches.length > 0;
   list.replaceChildren(...matches.map(createListItem));
+  markChosen();
+}
+
+// The chosen match stays chosen.
+export function showMatchesPage(changedData) {
+  showMatchList(changedData);
   chooseMatch(chosenId);
 }
 

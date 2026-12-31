@@ -1,0 +1,41 @@
+/* The message about a new match, above every screen. */
+
+.match-notice {
+  position: fixed;
+  z-index: 20;
+  top: 0.75rem;
+  right: 0.75rem;
+  left: 0.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  max-width: 34rem;
+  margin: 0 auto;
+  padding: 0.75rem;
+  border: 2px solid var(--yellow);
+  border-radius: var(--radius);
+  background: white;
+  box-shadow: 0 8px 30px rgb(38 42 40 / 0.3);
+  animation: drop-in 0.45s cubic-bezier(0.3, 1.6, 0.6, 1);
+}
+
+.match-notice img {
+  border-radius: 50%;
+}
+
+.match-notice p {
+  flex: 1 1 10rem;
+  margin: 0;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+/* The second number of the animation is larger than 1, so the message moves a
+   little too far first. */
+@keyframes drop-in {
+  from {
+    opacity: 0;
+    transform: translateY(-5rem);
+  }
+}

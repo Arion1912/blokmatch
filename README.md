@@ -44,19 +44,21 @@ This runs all files in `tests/` with `node:test`, the test tool that is part of 
 | `css/places.css` | the map and the list of places | |
 | `css/pictures.css` | picture frames, the avatar and the crop dialog | |
 | `css/student-card.css` | the card of a student | |
-| `css/discover.css` | the swipe buttons and the match dialog | |
+| `css/discover.css` | the swipe buttons | |
 | `css/matches.css` | the list of matches and the chat | |
+| `css/match-notice.css` | the message about a new match | |
 | `css/start.css` | the first screen | |
 | `assets/demo/` | drawings for the demo profile and the pictures of students | |
 | `assets/students/` | drawn portraits of the fictional students | |
 | `assets/flags/` | flags for the languages | |
 | `lib/leaflet/` | the map library, with its license | |
 | `assets/icons/` | the icons in one file, with their license | |
-| `js/main.js` | starts the app and connects its parts | `js/navigation.js`, `js/start-screen.js`, `js/avatar.js`, the four forms, `js/swipe-page.js`, `js/matches-page.js`, `js/sessions-page.js`, `js/demo-profile.js`, `js/storage.js` |
+| `js/main.js` | starts the app and connects its parts | `js/navigation.js`, `js/start-screen.js`, `js/avatar.js`, the four forms, `js/swipe-page.js`, `js/matches-page.js`, `js/match-notice.js`, `js/sessions-page.js`, `js/demo-profile.js`, `js/students.js`, `js/storage.js`, `js/logic/answers.js` |
 | `js/navigation.js` | shows one screen at a time | |
 | `js/start-screen.js` | the start screen | `js/students.js` |
 | `js/swipe-page.js` | the Discover screen | `js/student-card.js`, `js/card-drag.js`, `js/students.js`, `js/logic/ranking.js` |
 | `js/matches-page.js` | the Matches screen | `js/chat.js`, `js/student-card.js`, `js/students.js`, `js/logic/ranking.js` |
+| `js/match-notice.js` | the message about a new match, on every page | |
 | `js/chat.js` | the chat with one match | `js/form-fields.js`, `js/logic/chat-rules.js` |
 | `js/sessions-page.js` | the Sessions screen | `js/session-form.js`, `js/session-list.js`, `js/students.js`, `js/logic/ranking.js`, `js/logic/session-rules.js` |
 | `js/session-form.js` | the form to plan or edit a session | `js/form-fields.js`, `js/logic/session-rules.js` |
@@ -101,6 +103,7 @@ This runs all files in `tests/` with `node:test`, the test tool that is part of 
 | `js/logic/score.js` | calculates the score from 0 to 100 | |
 | `js/logic/ranking.js` | the order on the swipe page, and what is a match | `js/logic/shared.js`, `js/logic/exclusion.js`, `js/logic/score.js` |
 | `js/logic/session-rules.js` | checks a study session | `js/logic/location-rules.js`, `js/logic/preference-options.js` |
+| `js/logic/answers.js` | when the other student answers a swipe | |
 | `js/logic/chat-rules.js` | checks a message and chooses a reply | |
 | `js/logic/reasons.js` | explains what two students have in common | `js/logic/location-rules.js`, `js/logic/preference-options.js` |
 | `js/logic/crop-rules.js` | calculates the part that is cut out of a picture | |

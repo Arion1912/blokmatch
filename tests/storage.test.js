@@ -41,14 +41,14 @@ function fakeStorage(text = null) {
 }
 
 test("the first visit gives no profile and is not damaged", () => {
-  assert.deepEqual(loadData(fakeStorage()), { profile: null, loggedIn: false, swipes: {}, sessions: [], chats: {}, damaged: false });
+  assert.deepEqual(loadData(fakeStorage()), { profile: null, loggedIn: false, swipes: {}, waiting: {}, sessions: [], chats: {}, damaged: false });
 });
 
 test("saved data comes back", () => {
   const storage = fakeStorage();
   const swipes = { noor_codes: "match", "lina-b": "left" };
   const chats = { noor_codes: [{ from: "me", text: "Hello" }] };
-  const data = { profile, loggedIn: true, swipes, sessions: [session], chats };
+  const data = { profile, loggedIn: true, swipes, waiting: { "yassin.net": 5000 }, sessions: [session], chats };
   assert.equal(saveData(data, storage), true);
   assert.deepEqual(loadData(storage), { ...data, damaged: false });
 });
@@ -68,10 +68,10 @@ test("an older profile gets null for the missing parts", () => {
   assert.equal(loaded.location, null);
 });
 
-test("older data without swipes, sessions and chats gets empty ones", () => {
+test("older data without swipes, waiting, sessions and chats gets empty ones", () => {
   const loaded = loadData(fakeStorage(JSON.stringify({ profile, loggedIn: true })));
   assert.equal(loaded.damaged, false);
-  assert.deepEqual([loaded.swipes, loaded.sessions, loaded.chats], [{}, [], {}]);
+  assert.deepEqual([loaded.swipes, loaded.waiting, loaded.sessions, loaded.chats], [{}, {}, [], {}]);
 });
 
 test("damaged data gives no profile and says so", () => {
@@ -85,6 +85,7 @@ test("damaged data gives no profile and says so", () => {
     JSON.stringify({ profile, loggedIn: true, sessions: [{ ...session, note: 5 }] }),
     JSON.stringify({ profile, loggedIn: true, chats: [] }),
     JSON.stringify({ profile, loggedIn: true, chats: { noor_codes: [{ from: "you", text: "Hello" }] } }),
+    JSON.stringify({ profile, loggedIn: true, waiting: { noor_codes: "soon" } }),
     JSON.stringify({ profile, loggedIn: true, swipes: null }),
     JSON.stringify({ profile, loggedIn: true, swipes: ["match"] }),
     JSON.stringify({ profile, loggedIn: true, swipes: { noor_codes: "maybe" } }),
@@ -102,7 +103,7 @@ test("damaged data gives no profile and says so", () => {
     JSON.stringify({ profile: { ...profile, studies: { ...profile.studies, knowledge: [null] } }, loggedIn: true }),
   ];
   for (const text of damagedTexts) {
-    const expected = { profile: null, loggedIn: false, swipes: {}, sessions: [], chats: {}, damaged: true };
+    const expected = { profile: null, loggedIn: false, swipes: {}, waiting: {}, sessions: [], chats: {}, damaged: true };
     assert.deepEqual(loadData(fakeStorage(text)), expected, text);
   }
 });

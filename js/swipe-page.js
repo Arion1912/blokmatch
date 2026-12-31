@@ -14,9 +14,6 @@ const cardPlace = document.querySelector("#swipe-card");
 const message = document.querySelector("#swipe-message");
 const messageText = document.querySelector("#swipe-message-text");
 const status = document.querySelector("#swipe-status");
-const matchDialog = document.querySelector("#match-dialog");
-const matchText = document.querySelector("#match-text");
-const matchPicture = document.querySelector("#match-picture");
 
 let candidates = [];
 let saveSwipe = null;
@@ -42,14 +39,6 @@ function showNextCard() {
   cardPlace.replaceChildren(card);
 }
 
-function showMatch({ username, profilePicture }) {
-  matchText.textContent = `You and ${username} want to study together.`;
-  matchPicture.src = profilePicture;
-  // Closing with Escape keeps the empty value, so the user stays here.
-  matchDialog.returnValue = "";
-  matchDialog.showModal();
-}
-
 async function swipe(isRight) {
   if (isBusy || candidates.length === 0) return;
   const card = cardPlace.firstElementChild;
@@ -67,8 +56,8 @@ async function swipe(isRight) {
   candidates = candidates.slice(1);
   window.scrollTo(0, 0);
   showNextCard();
-  status.textContent = result === "right" ? `${student.username} is not interested this time.` : "";
-  if (result === "match") showMatch(student);
+  // The text is the same for "right" and "match": the answer comes later.
+  status.textContent = isRight ? `Sent! If ${student.username} is interested too, you get a message.` : "";
 }
 
 // Only on this screen, and not together with keys such as Alt (back in the browser).
@@ -76,7 +65,7 @@ function swipeWithKeys(event) {
   const isKey = event.key === "ArrowLeft" || event.key === "ArrowRight";
   const hasOtherKey = event.altKey || event.ctrlKey || event.metaKey || event.shiftKey;
   if (!isKey || hasOtherKey || event.repeat) return;
-  if (screen.hidden || area.hidden || matchDialog.open) return;
+  if (screen.hidden || area.hidden) return;
   event.preventDefault();
   swipe(event.key === "ArrowRight");
 }
@@ -101,7 +90,4 @@ export function startSwipePage(onSwipe) {
   document.querySelector("#swipe-left").addEventListener("click", () => swipe(false));
   document.querySelector("#swipe-right").addEventListener("click", () => swipe(true));
   document.addEventListener("keydown", swipeWithKeys);
-  matchDialog.addEventListener("close", () => {
-    if (matchDialog.returnValue === "matches") window.location.hash = "matches";
-  });
 }

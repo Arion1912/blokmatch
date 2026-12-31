@@ -2,6 +2,7 @@
 // The storage is a parameter, so that tests can use a fake one.
 
 import { findAccountErrors } from "./logic/account-rules.js";
+import { isWaiting } from "./logic/answers.js";
 import { isChats } from "./logic/chat-rules.js";
 import { findLocationErrors } from "./logic/location-rules.js";
 import { upgradeProfile } from "./logic/older-profile.js";
@@ -13,7 +14,7 @@ import { findStudyErrors } from "./logic/study-rules.js";
 const KEY = "blokmatch";
 
 function emptyData() {
-  return { profile: null, loggedIn: false, swipes: {}, sessions: [], chats: {} };
+  return { profile: null, loggedIn: false, swipes: {}, waiting: {}, sessions: [], chats: {} };
 }
 
 // A part of the profile is null until the user fills it in.
@@ -44,8 +45,14 @@ function isSwipes(swipes) {
   return isObject && Object.values(swipes).every((result) => SWIPE_RESULTS.includes(result));
 }
 
-function hasRightParts({ loggedIn, swipes, sessions, chats }) {
-  return typeof loggedIn === "boolean" && isSwipes(swipes) && isSessionList(sessions) && isChats(chats);
+function hasRightParts({ loggedIn, swipes, waiting, sessions, chats }) {
+  return (
+    typeof loggedIn === "boolean" &&
+    isSwipes(swipes) &&
+    isWaiting(waiting) &&
+    isSessionList(sessions) &&
+    isChats(chats)
+  );
 }
 
 // Returns the saved data. If it is damaged, returns empty data and damaged: true.
@@ -68,9 +75,10 @@ export function loadData(storage = window.localStorage) {
 
 // Returns false if the browser refuses, for example because the storage is full.
 // The browser then keeps the data that was already saved.
-export function saveData({ profile, loggedIn, swipes, sessions, chats }, storage = window.localStorage) {
+export function saveData(data, storage = window.localStorage) {
+  const { profile, loggedIn, swipes, waiting, sessions, chats } = data;
   try {
-    storage.setItem(KEY, JSON.stringify({ profile, loggedIn, swipes, sessions, chats }));
+    storage.setItem(KEY, JSON.stringify({ profile, loggedIn, swipes, waiting, sessions, chats }));
     return true;
   } catch {
     return false;

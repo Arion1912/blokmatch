@@ -51,38 +51,3 @@
 .swipe-hint {
   text-align: center;
 }
-
-#match-dialog {
-  width: min(22rem, calc(100% - 2rem));
-  padding: 1.5rem;
-}
-
-#match-title {
-  margin-top: 0;
-  color: var(--green);
-  font-size: 1.75rem;
-}
-
-.match {
-  text-align: center;
-}
-
-.match .buttons {
-  justify-content: center;
-}
-
-.match img {
-  border-radius: 50%;
-}
-
-/* The second number is larger than 1, so the dialog jumps a little too far first. */
-#match-dialog[open] {
-  animation: jump-open 0.45s cubic-bezier(0.3, 1.6, 0.6, 1);
-}
-
-@keyframes jump-open {
-  from {
-    opacity: 0;
-    transform: scale(0.6);
-  }
-}

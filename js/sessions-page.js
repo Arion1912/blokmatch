@@ -3,6 +3,7 @@
 import { getMatches } from "./logic/ranking.js";
 import { isPast, sortSessions, toNowText } from "./logic/session-rules.js";
 import {
+  addMatchChoices,
   openNewSession,
   openSession,
   setSessionData,
@@ -51,12 +52,23 @@ function showLists() {
   showSessionList(pastList, past, { getName, onDelete: deleteSession });
 }
 
+function showFormPart(matches) {
+  formPart.hidden = matches.length === 0;
+  noMatches.hidden = matches.length > 0;
+}
+
+// Used when a match comes in, maybe while the user fills in the form.
+export function showNewMatches({ profile, swipes }) {
+  const matches = getMatches(profile, students, swipes);
+  showFormPart(matches);
+  addMatchChoices(matches);
+}
+
 // Shows everything again and makes the form empty.
 export function showSessionsPage({ profile, swipes, sessions: changedSessions }) {
   sessions = changedSessions;
   const matches = getMatches(profile, students, swipes);
-  formPart.hidden = matches.length === 0;
-  noMatches.hidden = matches.length > 0;
+  showFormPart(matches);
   setSessionData(profile, matches, sessions);
   openNewSession();
   showLists();

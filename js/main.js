@@ -4,16 +4,19 @@ import { fillAccountForm, showAccountStatus, startAccountForm } from "./account-
 import { showAvatar } from "./avatar.js";
 import { demoProfile } from "./demo-profile.js";
 import { fillLocationForm, showLocationStatus, startLocationForm } from "./location-form.js";
-import { showMatchesPage, startMatchesPage } from "./matches-page.js";
+import { acceptAnswers, getAnswered, getAnswerTime, getNextAnswerTime } from "./logic/answers.js";
+import { hideMatchNotice, showMatchNotice, startMatchNotice } from "./match-notice.js";
+import { chooseMatch, showMatchesPage, showMatchList, startMatchesPage } from "./matches-page.js";
 import { lockScreen, startNavigation, unlockScreens } from "./navigation.js";
 import {
   fillPreferenceForm,
   showPreferenceStatus,
   startPreferenceForm,
 } from "./preference-form.js";
-import { planSessionWith, showSessionsPage, startSessionsPage } from "./sessions-page.js";
+import { planSessionWith, showNewMatches, showSessionsPage, startSessionsPage } from "./sessions-page.js";
 import { fillStartScreen, startStartScreen } from "./start-screen.js";
 import { deleteData, loadData, saveData } from "./storage.js";
+import { students } from "./students.js";
 import { showSwipePage, startSwipePage } from "./swipe-page.js";
 import { fillStudyForm, showStudyStatus, startStudyForm } from "./study-form.js";
 
@@ -23,7 +26,9 @@ const profileTitle = document.querySelector("#profile-title");
 const cancelButton = document.querySelector("#cancel-create");
 const nextSteps = document.querySelector("#profile-next-steps");
 
-// data has everything that is saved: profile, loggedIn, swipes, sessions and chats.
+let answerTimer = null;
+
+// data has everything that is saved: profile, loggedIn, swipes, waiting, sessions and chats.
 let { damaged, ...data } = loadData();
 
 // Returns false if the browser cannot save the changes. The old data then stays.
@@ -56,6 +61,7 @@ function prepareProfileScreen() {
 }
 
 function openStart() {
+  hideMatchNotice();
   fillStartScreen(data.profile);
   lockScreen("start");
 }
@@ -69,6 +75,7 @@ function openApp(screen) {
   showPages();
   prepareProfileScreen();
   unlockScreens(screen);
+  checkAnswers();
 }
 
 function useDemo() {
@@ -112,13 +119,36 @@ function saveLocation(location) {
   showLocationStatus(isSaved ? "Your study places are saved." : STORAGE_FULL);
 }
 
+// A match is only shown when the other student has answered.
 function saveSwipe(studentId, result) {
-  const isSaved = save({ swipes: { ...data.swipes, [studentId]: result } });
-  if (isSaved && result === "match") {
-    showMatchesPage(data);
-    showSessionsPage(data);
-  }
+  const isMatch = result === "match";
+  const waiting = isMatch
+    ? { ...data.waiting, [studentId]: getAnswerTime(Date.now(), Math.random) }
+    : data.waiting;
+  const isSaved = save({ swipes: { ...data.swipes, [studentId]: isMatch ? "right" : result }, waiting });
+  if (isSaved) checkAnswers();
   return isSaved;
+}
+
+// Shows the answers that came in, and waits for the next one.
+function checkAnswers() {
+  clearTimeout(answerTimer);
+  if (!data.loggedIn) return;
+  const answeredIds = getAnswered(data.waiting, Date.now());
+  if (answeredIds.length > 0) {
+    // If the storage is full, the answers wait until the next swipe or visit.
+    if (!save(acceptAnswers(data, answeredIds))) return;
+    showMatchList(data);
+    showNewMatches(data);
+    showMatchNotice(answeredIds.map((id) => students.find((student) => student.id === id)));
+  }
+  const nextTime = getNextAnswerTime(data.waiting);
+  if (nextTime !== null) answerTimer = setTimeout(checkAnswers, nextTime - Date.now());
+}
+
+function openMatch(studentId) {
+  chooseMatch(studentId);
+  window.location.hash = "matches";
 }
 
 function saveMessages(studentId, messages) {
@@ -161,6 +191,7 @@ startLocationForm(saveLocation);
 startSwipePage(saveSwipe);
 startMatchesPage({ onMessages: saveMessages, onPlan: planSession });
 startSessionsPage(saveSessions);
+startMatchNotice(openMatch);
 cancelButton.addEventListener("click", openStart);
 document.querySelector("#log-out").addEventListener("click", logOut);
 document.querySelector("#delete-profile").addEventListener("click", deleteProfile);
@@ -169,6 +200,7 @@ if (data.loggedIn) {
   showPages();
   prepareProfileScreen();
   startNavigation();
+  checkAnswers();
 } else {
   fillStartScreen(data.profile, damaged ? "Your saved data was damaged, so you start again." : "");
   startNavigation("start");

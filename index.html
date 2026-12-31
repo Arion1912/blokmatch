@@ -17,6 +17,7 @@
   <link rel="stylesheet" href="css/student-card.css">
   <link rel="stylesheet" href="css/discover.css">
   <link rel="stylesheet" href="css/matches.css">
+  <link rel="stylesheet" href="css/match-notice.css">
   <link rel="stylesheet" href="css/start.css">
   <script src="lib/leaflet/leaflet.js" defer></script>
   <script type="module" src="js/main.js"></script>
@@ -31,6 +32,15 @@
       <a href="#profile"><span id="avatar" class="avatar"></span> Profile</a>
     </nav>
   </header>
+
+  <div aria-live="polite">
+    <div id="match-notice" class="match-notice" hidden>
+      <img id="match-notice-picture" src="data:," alt="" width="48" height="48">
+      <p id="match-notice-text"></p>
+      <button type="button" id="match-notice-open" class="primary">See match</button>
+      <button type="button" id="match-notice-close">Close</button>
+    </div>
+  </div>
 
   <main>
     <section class="screen" id="screen-start" hidden>
@@ -435,18 +445,6 @@
       <p class="language-level"></p>
     </div>
   </template>
-
-  <dialog id="match-dialog" aria-labelledby="match-title">
-    <form method="dialog" class="match">
-      <h2 id="match-title">It is a match!</h2>
-      <img id="match-picture" src="data:," alt="" width="160" height="160">
-      <p id="match-text"></p>
-      <div class="buttons">
-        <button value="">Keep swiping</button>
-        <button value="matches" class="primary">See my matches</button>
-      </div>
-    </form>
-  </dialog>
 
   <dialog id="crop-dialog" aria-labelledby="crop-title">
     <form method="dialog">

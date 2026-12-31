@@ -47,10 +47,14 @@ function showMatchOptions(courseName, spotId) {
   momentHint.textContent = moments.length === 0 ? "" : `You are both free on: ${moments.join(", ")}.`;
 }
 
+function showMatchChoices(matchId) {
+  const options = matches.map(({ student }) => ({ id: student.id, label: student.username }));
+  fillSelect(matchSelect, options, matchId, "Choose a match");
+}
+
 // session is a saved session, or only { matchId } for a new one.
 function fillForm(session) {
-  const options = matches.map(({ student }) => ({ id: student.id, label: student.username }));
-  fillSelect(matchSelect, options, session.matchId ?? "", "Choose a match");
+  showMatchChoices(session.matchId ?? "");
   showMatchOptions(session.course ?? "", session.spot ?? "");
   date.min = toDateText(new Date());
   date.value = session.date ?? "";
@@ -85,6 +89,12 @@ export function setSessionData(changedMe, changedMatches, changedSessions) {
 }
 
 // The form is long, so on a phone the message can be outside the screen.
+// Adds new matches to the choices. What the user filled in stays.
+export function addMatchChoices(changedMatches) {
+  matches = changedMatches;
+  showMatchChoices(matchSelect.value);
+}
+
 export function showSessionStatus(text) {
   status.textContent = text;
   status.scrollIntoView({ block: "center" });
