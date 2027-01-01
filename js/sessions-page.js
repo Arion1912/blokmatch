@@ -1,7 +1,7 @@
 // The Sessions screen: planned sessions, past sessions and the form.
 
 import { getMatches } from "./logic/ranking.js";
-import { isPast, sortSessions, toNowText } from "./logic/session-rules.js";
+import { hasStarted, isPast, sortSessions, toNowText } from "./logic/session-rules.js";
 import {
   addMatchChoices,
   openNewSession,
@@ -48,8 +48,10 @@ function showLists() {
   const past = sorted.filter((session) => isPast(session, now)).reverse();
   plannedEmpty.hidden = planned.length > 0;
   pastPart.hidden = past.length === 0;
-  showSessionList(plannedList, planned, { getName, onEdit: openSession, onDelete: deleteSession });
-  showSessionList(pastList, past, { getName, onDelete: deleteSession });
+  const canEdit = (session) => !hasStarted(session, now);
+  const actions = { getName, canEdit, onEdit: openSession, onDelete: deleteSession };
+  showSessionList(plannedList, planned, actions);
+  showSessionList(pastList, past, actions);
 }
 
 function showFormPart(matches) {

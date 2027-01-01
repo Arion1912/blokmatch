@@ -1,6 +1,6 @@
 # Specification: BlokMatch
 
-Version 0.11, 31 December 2026.
+Version 0.12, 1 January 2027.
 
 ## 1. Goal and users
 
@@ -243,7 +243,8 @@ A session has a match, a date, a start and end time, a course, a place or app, a
 - The place is reachable for both, or the app is shared.
 - Two sessions may not overlap. A session may start at the moment another one ends.
 - The course is a choice from the courses of both students together.
-- A session is past when its end is over. Past sessions stay visible. The user can delete them, but not edit them.
+- A session is past when its end is over. Past sessions stay visible.
+- A session can be edited until it starts. After that, the user can only delete it.
 - A planned session stays if the user changes the profile, even if it no longer fits. The app only checks it again when the user edits it.
 
 ## 5. Chat

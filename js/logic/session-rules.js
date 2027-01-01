@@ -70,6 +70,11 @@ export function getSpotLabel(spotId) {
   return place === undefined ? value : `${place.name}, ${place.town}`;
 }
 
+// A session that has started can no longer be edited.
+export function hasStarted({ date, start }, now) {
+  return `${date}T${start}` < now;
+}
+
 export function isPast(session, now) {
   return `${session.date}T${session.end}` <= now;
 }
@@ -102,7 +107,7 @@ function checkStart(session, sessions, moments, now) {
   const { date, start, end } = session;
   if (!isTime(start)) return "Choose a start time.";
   if (!isDate(date)) return null;
-  if (`${date}T${start}` < now) return "The start is in the past.";
+  if (hasStarted(session, now)) return "The start is in the past.";
   if (!moments.includes(getMomentAt(date, start))) {
     return `You are not both free then. You are both free on: ${moments.map(getMomentLabel).join(", ")}.`;
   }

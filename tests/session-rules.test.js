@@ -6,6 +6,7 @@ import {
   getMomentAt,
   getNextId,
   getSpotOptions,
+  hasStarted,
   isDate,
   isPast,
   isTime,
@@ -136,6 +137,12 @@ test("places and apps have a readable name", () => {
 test("a session is past when its end is over", () => {
   assert.equal(isPast(createSession(), `${MONDAY}T19:59`), false);
   assert.equal(isPast(createSession(), `${MONDAY}T20:00`), true);
+});
+
+test("a session can be edited until its start, that minute included", () => {
+  assert.equal(hasStarted(createSession(), `${MONDAY}T17:59`), false);
+  assert.equal(hasStarted(createSession(), `${MONDAY}T18:00`), false);
+  assert.equal(hasStarted(createSession(), `${MONDAY}T18:01`), true);
 });
 
 test("sessions are ordered by date and start", () => {

@@ -30,12 +30,12 @@ function createButton(icon, text, label, onClick) {
   return button;
 }
 
-function createSessionItem(session, { getName, onEdit, onDelete }) {
+function createSessionItem(session, { getName, canEdit, onEdit, onDelete }) {
   const name = getName(session.matchId);
   const day = formatDate(session.date);
   const buttons = document.createElement("div");
   buttons.className = "buttons";
-  if (onEdit !== undefined) {
+  if (canEdit(session)) {
     buttons.append(createButton("pencil", "Edit", `Edit the session with ${name} on ${day}`, () => onEdit(session)));
   }
   const deleteLabel = `Delete the session with ${name} on ${day}`;
@@ -56,7 +56,7 @@ function createSessionItem(session, { getName, onEdit, onDelete }) {
   return item;
 }
 
-// getName turns a student id into a name. Without onEdit there is no edit button.
+// getName turns a student id into a name. canEdit says which sessions get an edit button.
 export function showSessionList(list, sessions, actions) {
   list.replaceChildren(...sessions.map((session) => createSessionItem(session, actions)));
 }
