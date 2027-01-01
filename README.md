@@ -4,11 +4,18 @@
 
 BlokMatch helps students find a study partner. It is not a dating app: you swipe on study profiles, and the order depends on how well you can study together. It works across schools, based on field of study, courses, study habits, availability and location.
 
-I am building it as a portfolio project for the course AI in Programming.
+It is for students of 18 or older in Flanders and Brussels. I made it as a portfolio project for the course AI in Programming.
 
-**What should make it stand out:** the matching logic. It finds people who can really study together: at the same time, on a shared subject, and in a place that both can reach.
+**What makes it stand out:** the matching logic. It finds people who can really study together, in four steps:
 
-## Status
+1. **Who fits at all?** Two students need a language, a study moment, and a place or app in common. They also need the same field or course, or one of them can help the other. And each must fit who the other wants to study with.
+2. **How well?** A score from 0 to 100: subject 40, place or app 20, habits 30 and time 10.
+3. **In which order?** The highest score comes first.
+4. **Why?** The card shows what you share, which habits clash and how the score is made.
+
+Students type what they know themselves, so a typing mistake such as "Statistcs" must not hide somebody who can help with Statistics. The app compares these titles by their characters in the same order, see [decision 0003](docs/decisions/0003-matching-titles.md). The rules are in `js/logic/`, apart from the page, and each rule has tests.
+
+## What you can do
 
 You can create, edit and delete a profile with an account, your studies, how you like to study and where, or try a demo profile. On Discover you swipe on fictional students, with a score and the reasons why you fit. With a match you can plan, edit and delete study sessions, and send messages in a small chat with simulated replies.
 
@@ -123,7 +130,13 @@ This runs all files in `tests/` with `node:test`, the test tool that is part of 
 
 ## Good to know
 
-BlokMatch is a demo that runs completely in the browser. All other students in the app are fictional, and their swipes and messages are simulated.
+BlokMatch is a demo that runs completely in the browser. All other students in the app are fictional, and their swipes and messages are simulated. What that means, and what a real app would do on a server, is in [decision 0002](docs/decisions/0002-everything-in-the-browser.md).
+
+Known limits:
+
+- Use the app in one tab. If it is open in two tabs, the last one that saves overwrites the other.
+- The map needs an internet connection.
+- Abbreviations do not match, and different courses with almost the same name do.
 
 ## Sources
 
@@ -135,7 +148,9 @@ BlokMatch is a demo that runs completely in the browser. All other students in t
 
 ## AI use
 
-I build this project with an agent: Claude Code (agent harness) with Claude Opus 5.6 (model). The idea and the decisions are mine. The agent wrote the first draft of the documentation, based on my description, the code, the tests and the drawings. Google Gemini worked out the logo that I drew on paper.
+I built this project with an agent: Claude Code (agent harness) with Claude Opus 5.6 (model). The idea and the decisions are mine. The agent wrote the code, the tests, the drawings and the first draft of the documentation, based on my description. It also reviewed the code, and I decided for each point if it had to change. Each commit says what the agent did, and what was checked or not.
+
+I asked a separate AI chat to explain a part of the code to me. Google Gemini worked out the logo that I drew on paper.
 
 ## License
 
