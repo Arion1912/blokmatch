@@ -117,6 +117,7 @@ This runs all files in `tests/` with `node:test`, the test tool that is part of 
 | `package.json` | the command for the tests | |
 | `AGENTS.md` | instructions for coding agents | |
 | `CLAUDE.md` | makes Claude Code read `AGENTS.md` | `AGENTS.md` |
+| `.claude/skills/check-before-commit/` | my own skill: an agent checks the changes before a commit | `README.md`, `docs/specification.md` |
 | `docs/specification.md` | what the app must do | |
 | `docs/decisions/` | why we chose something | |
 

@@ -29,5 +29,6 @@ BlokMatch is a web app that helps students find a study partner. It is a school 
 
 ## Commits
 
+- Use the skill `check-before-commit` (in `.claude/skills/`) before every commit.
 - One change per commit. The message says what changed and why.
 - Add what the agent did, what was checked, and what was not checked.

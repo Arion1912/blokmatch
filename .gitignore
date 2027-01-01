@@ -9,6 +9,7 @@ node_modules/
 *werklog*
 
 # Editor and system files
+.claude/settings.local.json
 .vscode/
 .DS_Store
 Thumbs.db
