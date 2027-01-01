@@ -63,7 +63,7 @@ This runs all files in `tests/` with `node:test`, the test tool that is part of 
 | `js/match-notice.js` | the message about a new match, on every page | |
 | `js/chat.js` | the chat with one match | `js/form-fields.js`, `js/logic/chat-rules.js` |
 | `js/sessions-page.js` | the Sessions screen | `js/session-form.js`, `js/session-list.js`, `js/students.js`, `js/logic/ranking.js`, `js/logic/session-rules.js` |
-| `js/session-form.js` | the form to plan or edit a session | `js/form-fields.js`, `js/logic/session-rules.js` |
+| `js/session-form.js` | the form to plan or edit a session | `js/form-fields.js`, `js/logic/session-rules.js`, `js/logic/preference-options.js` |
 | `js/session-list.js` | shows sessions in a list | `js/icons.js`, `js/logic/session-rules.js` |
 | `js/student-card.js` | makes the card of a student | `js/icons.js`, `js/logic/reasons.js`, `js/logic/score.js`, `js/logic/study-options.js` |
 | `js/card-drag.js` | drags a card with a finger or a mouse | |
@@ -89,7 +89,7 @@ This runs all files in `tests/` with `node:test`, the test tool that is part of 
 | `js/form-fields.js` | helpers for fields and their messages | |
 | `js/picture-file.js` | turns a picture file into a small JPEG | `js/logic/picture-rules.js` |
 | `js/demo-profile.js` | the fictional demo profile | `assets/demo/` |
-| `js/students.js` | the 30 fictional students | `assets/students/`, `assets/demo/` |
+| `js/students.js` | the 30 fictional students | `assets/students/`, `assets/demo/`, `js/logic/location-rules.js`, `js/logic/preference-options.js` |
 | `js/storage.js` | saves and loads the data | `js/logic/older-profile.js`, and the files in `js/logic/` with rules for the saved data |
 | `js/logic/checks.js` | small checks that several rule files use | |
 | `js/logic/account-rules.js` | checks the account fields | `js/logic/checks.js` |
@@ -105,7 +105,7 @@ This runs all files in `tests/` with `node:test`, the test tool that is part of 
 | `js/logic/exclusion.js` | decides who cannot study together, and why | |
 | `js/logic/score.js` | calculates the score from 0 to 100 | |
 | `js/logic/ranking.js` | the order on the swipe page, and what is a match | `js/logic/shared.js`, `js/logic/exclusion.js`, `js/logic/score.js` |
-| `js/logic/session-rules.js` | checks a study session | `js/logic/location-rules.js`, `js/logic/preference-options.js` |
+| `js/logic/session-rules.js` | checks a study session | `js/logic/location-rules.js`, `js/logic/preference-options.js`, `js/logic/checks.js` |
 | `js/logic/profile-steps.js` | finds the next empty step of the profile | |
 | `js/logic/answers.js` | when the other student answers a swipe | |
 | `js/logic/chat-rules.js` | checks a message and chooses a reply | |
