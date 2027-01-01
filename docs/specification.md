@@ -230,6 +230,7 @@ It is a match if you swipe right and the other student is interested too. The ot
 
 - The other student answers after a random time of 5 to 20 seconds. The user can continue swiping.
 - A match gives a message on every page. If the other student is not interested, the user hears nothing.
+- An answer from a student who is not in the app gives no message.
 - The score at the moment of the swipe counts.
 - If the app is closed or the user is logged out, the answer is there when the user comes back.
 

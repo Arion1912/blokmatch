@@ -1,6 +1,13 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { acceptAnswers, getAnswered, getAnswerTime, getNextAnswerTime, isWaiting } from "../js/logic/answers.js";
+import {
+  acceptAnswers,
+  findStudents,
+  getAnswered,
+  getAnswerTime,
+  getNextAnswerTime,
+  isWaiting,
+} from "../js/logic/answers.js";
 
 test("the answer comes after 5 to 20 seconds", () => {
   assert.equal(getAnswerTime(1000, () => 0), 6000);
@@ -20,6 +27,12 @@ test("an answer makes a match, and the others keep waiting", () => {
     swipes: { noor: "match", karim: "right", lina: "left" },
     waiting: { karim: 2000 },
   });
+});
+
+test("an answer from a student who is not in the app is left out", () => {
+  const [noor, karim] = [{ id: "noor" }, { id: "karim" }];
+  assert.deepEqual(findStudents(["karim", "nobody", "noor"], [noor, karim]), [karim, noor]);
+  assert.deepEqual(findStudents(["nobody"], [noor, karim]), []);
 });
 
 test("the next answer is the earliest one", () => {

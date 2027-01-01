@@ -4,7 +4,7 @@ import { fillAccountForm, showAccountStatus, startAccountForm } from "./account-
 import { showAvatar } from "./avatar.js";
 import { demoProfile } from "./demo-profile.js";
 import { fillLocationForm, showLocationStatus, startLocationForm } from "./location-form.js";
-import { acceptAnswers, getAnswered, getAnswerTime, getNextAnswerTime } from "./logic/answers.js";
+import { acceptAnswers, findStudents, getAnswered, getAnswerTime, getNextAnswerTime } from "./logic/answers.js";
 import { getNextStep } from "./logic/profile-steps.js";
 import { hideMatchNotice, showMatchNotice, startMatchNotice } from "./match-notice.js";
 import { chooseMatch, showMatchesPage, showMatchList, startMatchesPage } from "./matches-page.js";
@@ -157,7 +157,8 @@ function checkAnswers() {
     if (!save(acceptAnswers(data, answeredIds))) return;
     showMatchList(data);
     showNewMatches(data);
-    showMatchNotice(answeredIds.map((id) => students.find((student) => student.id === id)));
+    const newMatches = findStudents(answeredIds, students);
+    if (newMatches.length > 0) showMatchNotice(newMatches);
   }
   const nextTime = getNextAnswerTime(data.waiting);
   if (nextTime !== null) answerTimer = setTimeout(checkAnswers, nextTime - Date.now());

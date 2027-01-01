@@ -17,6 +17,12 @@ export function getAnswered(waiting, now) {
     .sort((a, b) => waiting[a] - waiting[b]);
 }
 
+// The students with these ids, in the same order. A student who is not in the
+// app (any more) is left out.
+export function findStudents(ids, students) {
+  return ids.map((id) => students.find((student) => student.id === id)).filter((student) => student !== undefined);
+}
+
 // Turns the answered swipes into matches and stops waiting for them.
 export function acceptAnswers({ swipes, waiting }, answeredIds) {
   const matches = Object.fromEntries(answeredIds.map((id) => [id, "match"]));
