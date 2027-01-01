@@ -97,13 +97,13 @@ export function setSessionData(changedMe, changedMatches, changedSessions) {
   sessions = changedSessions;
 }
 
-// The form is long, so on a phone the message can be outside the screen.
 // Adds new matches to the choices. What the user filled in stays.
 export function addMatchChoices(changedMatches) {
   matches = changedMatches;
   showMatchChoices(matchSelect.value);
 }
 
+// The form is long, so on a phone the message can be outside the screen.
 export function showSessionStatus(text) {
   status.textContent = text;
   status.scrollIntoView({ block: "center" });

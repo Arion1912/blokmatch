@@ -1,7 +1,7 @@
 // The rules for how a student likes to study (specification, section 3).
 // Only checks values: this file does not know the page or the storage.
 
-import { checkChoice, checkMixedList, getLabel, onlyErrors } from "./checks.js";
+import { checkChoice, checkMixedList, onlyErrors } from "./checks.js";
 import {
   CONTACT_CHOICES,
   DIFFICULTIES,
@@ -29,12 +29,6 @@ function checkLanguages(languages) {
   }
   const hasGoodLanguage = LANGUAGES.some(({ id }) => isGoodLevel(languages[id]));
   return hasGoodLanguage ? null : "Choose medium or better for at least 1 language.";
-}
-
-// A difficulty is the id of a fixed choice, or text that the user typed.
-// Returns the text to show.
-export function getDifficultyLabel(difficulty) {
-  return getLabel(DIFFICULTIES, difficulty);
 }
 
 function checkDifficulties(difficulties) {

@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { findPreferenceErrors, getDifficultyLabel, isGoodLevel } from "../js/logic/preference-rules.js";
+import { findPreferenceErrors, isGoodLevel } from "../js/logic/preference-rules.js";
 
 const neutralHabits = {
   music: "neutral",
@@ -75,11 +75,6 @@ test("typed difficulties: 2 and 60 characters are allowed, 1 and 61 are not", ()
 
 test("a typed difficulty that is also a fixed choice counts as a double", () => {
   assertOnlyError("difficulties", { difficulties: ["exam-stress", " exam STRESS "] });
-});
-
-test("a difficulty shows its label, or the typed text", () => {
-  assert.equal(getDifficultyLabel("exam-stress"), "Exam stress");
-  assert.equal(getDifficultyLabel("Reading long texts"), "Reading long texts");
 });
 
 test("every habit needs a known answer", () => {
