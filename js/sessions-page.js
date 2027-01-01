@@ -4,9 +4,11 @@ import { getMatches } from "./logic/ranking.js";
 import { hasStarted, isPast, sortSessions, toNowText } from "./logic/session-rules.js";
 import {
   addMatchChoices,
+  isEditing,
   openNewSession,
   openSession,
   setSessionData,
+  setSessions,
   showSessionStatus,
   startSessionForm,
 } from "./session-form.js";
@@ -29,15 +31,27 @@ function getName(studentId) {
   return students.find(({ id }) => id === studentId)?.username ?? "a former student";
 }
 
+// Returns false if the browser cannot save the changed sessions.
+function changeSessions(changedSessions) {
+  if (!saveSessions(changedSessions)) return false;
+  sessions = changedSessions;
+  setSessions(sessions);
+  showLists();
+  return true;
+}
+
+// The form only becomes empty if it was open for the deleted session.
 function deleteSession(session) {
   if (!window.confirm("Delete this session? You cannot undo this.")) return;
-  const isSaved = saveSessions(sessions.filter(({ id }) => id !== session.id));
+  const isSaved = changeSessions(sessions.filter(({ id }) => id !== session.id));
+  if (isSaved && isEditing(session.id)) openNewSession();
   showSessionStatus(isSaved ? "The session is deleted." : STORAGE_FULL);
 }
 
 function saveSession(session) {
   const others = sessions.filter(({ id }) => id !== session.id);
-  const isSaved = saveSessions([...others, session]);
+  const isSaved = changeSessions([...others, session]);
+  if (isSaved) openNewSession();
   showSessionStatus(isSaved ? "Your session is saved." : STORAGE_FULL);
 }
 
@@ -80,8 +94,8 @@ export function planSessionWith(studentId) {
   openNewSession(studentId);
 }
 
-// onChange gets all sessions. It saves them, shows the page again and returns
-// false if the browser cannot save them.
+// onChange gets all sessions and saves them. It returns false if the browser
+// cannot do that.
 export function startSessionsPage(onChange) {
   saveSessions = onChange;
   startSessionForm(saveSession);

@@ -81,6 +81,15 @@ export function openSession(session) {
   date.focus({ preventScroll: true });
 }
 
+export function isEditing(sessionId) {
+  return editedId === sessionId;
+}
+
+// Gives the form the changed sessions. What the user filled in stays.
+export function setSessions(changedSessions) {
+  sessions = changedSessions;
+}
+
 // Gives the form new data. Used before openNewSession or openSession.
 export function setSessionData(changedMe, changedMatches, changedSessions) {
   me = changedMe;

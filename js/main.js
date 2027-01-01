@@ -174,9 +174,7 @@ function saveMessages(studentId, messages) {
 }
 
 function saveSessions(sessions) {
-  const isSaved = save({ sessions });
-  if (isSaved) showSessionsPage(data);
-  return isSaved;
+  return save({ sessions });
 }
 
 function planSession(studentId) {
