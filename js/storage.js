@@ -7,6 +7,7 @@ import { isChats } from "./logic/chat-rules.js";
 import { findLocationErrors } from "./logic/location-rules.js";
 import { upgradeProfile } from "./logic/older-profile.js";
 import { findPreferenceErrors } from "./logic/preference-rules.js";
+import { getNextStep } from "./logic/profile-steps.js";
 import { SWIPE_RESULTS } from "./logic/ranking.js";
 import { isSessionList } from "./logic/session-rules.js";
 import { findStudyErrors } from "./logic/study-rules.js";
@@ -45,6 +46,12 @@ function isSwipes(swipes) {
   return isObject && Object.values(swipes).every((result) => SWIPE_RESULTS.includes(result));
 }
 
+// Matches are compared with the whole profile, so they need a complete one.
+function hasPossibleMatches(profile, { swipes, waiting }) {
+  const hasMatches = Object.values(swipes).includes("match") || Object.keys(waiting).length > 0;
+  return !hasMatches || getNextStep(profile) === null;
+}
+
 function hasRightParts({ loggedIn, swipes, waiting, sessions, chats }) {
   return (
     typeof loggedIn === "boolean" &&
@@ -64,7 +71,7 @@ export function loadData(storage = window.localStorage) {
     // Data from an older version does not have all parts yet.
     const data = { ...emptyData(), ...JSON.parse(text) };
     const profile = upgradeProfile(data.profile);
-    if (isProfile(profile) && hasRightParts(data)) {
+    if (isProfile(profile) && hasRightParts(data) && hasPossibleMatches(profile, data)) {
       return { ...data, profile, damaged: false };
     }
   } catch {

@@ -258,7 +258,7 @@ A session has a match, a date, a start and end time, a course, a place or app, a
 - The languages of a fictional student fit the place of the school. In Brussels, French is fluent and Dutch is medium or good. In Flanders, Dutch is fluent and French is medium at most. French can be better near Brussels or the language border (Halle, Schepdaal and Kortrijk), or if the student can explain French.
 - Everything is stored in `localStorage`, in this browser only.
 - On the first visit the start screen shows a few fictional students, and the demo profile is one click away.
-- If the stored data is damaged, the app starts again with the sample data and says so.
+- If the stored data is damaged, the app starts again with the sample data and says so. A match, or a swipe that waits for an answer, with an incomplete profile is also damaged data.
 - The app asks the user not to enter real personal data.
 - Text typed by the user is always shown as plain text.
 - Study places are fictional or public, never a private business without permission.

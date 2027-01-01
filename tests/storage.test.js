@@ -108,6 +108,23 @@ test("damaged data gives no profile and says so", () => {
   }
 });
 
+// Regression test: this data gave an empty page, because a match was compared
+// with a part of the profile that was not there.
+test("a match with an incomplete profile is damaged data", () => {
+  for (const part of ["studies", "preferences", "location"]) {
+    const incomplete = { ...profile, [part]: null };
+    const match = { profile: incomplete, loggedIn: true, swipes: { noor_codes: "match" } };
+    const waiting = { profile: incomplete, loggedIn: true, swipes: { noor_codes: "right" }, waiting: { noor_codes: 5000 } };
+    assert.equal(loadData(fakeStorage(JSON.stringify(match))).damaged, true, `match without ${part}`);
+    assert.equal(loadData(fakeStorage(JSON.stringify(waiting))).damaged, true, `waiting without ${part}`);
+  }
+});
+
+test("an incomplete profile with only a swipe to the left is valid", () => {
+  const data = { profile: { ...profile, studies: null }, loggedIn: true, swipes: { noor_codes: "left" } };
+  assert.equal(loadData(fakeStorage(JSON.stringify(data))).damaged, false);
+});
+
 test("a full storage returns false and keeps the old data", () => {
   const storage = fakeStorage();
   saveData({ profile, loggedIn: true }, storage);
